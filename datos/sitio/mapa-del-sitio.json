@@ -76,8 +76,8 @@
         "titulo": "Blog 2026",
         "seccion": "blog",
         "fecha": "20-09-2026",
-        "actualizada": "13-11-2026",
-        "resumen": "02ec7e7d"
+        "actualizada": "10-12-2026",
+        "resumen": "7b887ebc"
     },
     {
         "url": "/web/blog/diario.html",
@@ -166,6 +166,14 @@
         "fecha": "06-11-2026",
         "actualizada": "13-11-2026",
         "resumen": "bf36d148"
+    },
+    {
+        "url": "/web/notas_rol/ragna/sesion-04.html",
+        "titulo": "Sesión 4 — De vuelta en Sirevia",
+        "seccion": "notas de rol",
+        "fecha": "21-11-2026",
+        "actualizada": "21-11-2026",
+        "resumen": "3089ecb6"
     },
     {
         "url": "/web/notas_rol/ragna/mapa_mapamundi.html",

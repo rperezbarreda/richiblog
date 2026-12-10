@@ -50,7 +50,9 @@
             "color": "rojo",
             "token": "",
             "ilustracion": "",
-            "equipo": [],
+            "equipo": [
+                "Su caballo, Kaín (hasta la sesión 4 se llamaba Trueno)."
+            ],
             "notas": [
                 "Escolta de Sigil, junto con Sozil."
             ]
@@ -132,8 +134,9 @@
             "tipo": "otras cosas",
             "de": 3,
             "quien": "Thenarys",
-            "efecto": "Thenarys cree que es el suyo: hay que devolvérselo a Rise",
-            "imagen": "/imagenes/notas_rol/ragna/botin/colgante-de-la-esposa-de-rise.webp"
+            "efecto": "Se lo devolvimos a Rise en la sesión 4: era de su mujer, Lydia",
+            "imagen": "/imagenes/notas_rol/ragna/botin/colgante-de-la-esposa-de-rise.webp",
+            "gastado": true
         },
         {
             "que": "Pergamino: Mano de mago",
@@ -225,8 +228,8 @@
             "tipo": "armas",
             "de": 3,
             "quien": "el carro",
-            "valor": 25,
-            "efecto": "Las de los bandidos, para vender",
+            "valor": 15,
+            "efecto": "Las de los bandidos, para vender (10 po de ellas se las dimos a la guardia de Chitxia)",
             "imagen": "/imagenes/notas_rol/ragna/botin/armas-y-armaduras-varias.webp"
         },
         {
@@ -236,6 +239,52 @@
             "quien": "el carro",
             "efecto": "En muy buen estado",
             "imagen": "/imagenes/notas_rol/ragna/botin/piel-y-garras-de-lobo.webp"
+        },
+        {
+            "que": "Runa de gigante",
+            "tipo": "objetos mágicos",
+            "de": 3,
+            "quien": "Denelia",
+            "efecto": "Parece que absorbe nuestra magia. A Sigil le recuerda a los cristales del Reino Pólico"
+        },
+        {
+            "que": "Polvo de invisibilidad",
+            "tipo": "objetos mágicos",
+            "de": 4,
+            "efecto": "Todo el grupo invisible durante 1d4+1 minutos",
+            "descripcion": "La recompensa de Rise por acabar con los bandidos."
+        },
+        {
+            "que": "Bolsa de contención",
+            "tipo": "objetos mágicos",
+            "de": 4,
+            "quien": "Mellissa",
+            "rareza": "poco común",
+            "valor": 700,
+            "descripcion": "Se la compró a Bedouin por 700 po. Por dentro es mucho más grande que por fuera: cabe en ella hasta 500 libras (64 pies cúbicos), y pesa siempre 15 libras."
+        },
+        {
+            "que": "Gema que absorbe la magia",
+            "tipo": "objetos mágicos",
+            "de": 4,
+            "quien": "Denelia",
+            "efecto": "Como la gema robada del cementerio de gigantes. Se la compró a Bedouin"
+        },
+        {
+            "que": "Flor contra el frío",
+            "tipo": "pociones",
+            "de": 4,
+            "quien": "Denelia",
+            "cantidad": 1,
+            "inicial": 1,
+            "efecto": "Quien la consume se vuelve resistente al frío"
+        },
+        {
+            "que": "Banderín de los Kaelenor",
+            "tipo": "otras cosas",
+            "de": 4,
+            "quien": "Thenarys",
+            "efecto": "Del Reino de Cardem. Se lo cambió a Bedouin por el de los Wavecrest"
         }
     ],
     "misiones": [
@@ -260,7 +309,10 @@
                 {
                     "que": "Llevar la mercancía recuperada de vuelta a la Gran Caravana.",
                     "de": 3,
-                    "quien": "Sigil"
+                    "quien": "Sigil",
+                    "estado": "completada",
+                    "hasta": 4,
+                    "obtenida": "Le devolvimos sus mercancías a Tovin, Borin y Elvira"
                 }
             ]
         },
@@ -291,6 +343,14 @@
                 {
                     "que": "Devolver a Chitxia lo que robaron los bandidos, y a Rise el colgante de su mujer (lo tiene Thenarys).",
                     "de": 2,
+                    "quien": "Rise",
+                    "estado": "completada",
+                    "hasta": 4,
+                    "obtenida": "Polvo de invisibilidad"
+                },
+                {
+                    "que": "Averiguar qué le pasó a Lydia, la mujer de Rise, a la que capturaron los bandidos.",
+                    "de": 4,
                     "quien": "Rise"
                 }
             ]
@@ -305,6 +365,41 @@
                 {
                     "que": "Descubrir de dónde llegan los pergaminos de los bandidos (y quién manda el de Geas).",
                     "de": 3
+                }
+            ]
+        },
+        {
+            "nombre": "Desliz",
+            "cosas": [
+                {
+                    "que": "Investigar qué pasa en Desliz: Porkman ha dejado de exportar el hierro de sus minas.",
+                    "de": 4,
+                    "quien": "Apaaka"
+                },
+                {
+                    "que": "Averiguar si de verdad se han visto esqueletos en las minas de Desliz (¿tiene que ver con la tumba de gigantes expoliada?).",
+                    "de": 4,
+                    "quien": "Apaaka"
+                },
+                {
+                    "que": "Encontrar el cargamento de hierro que Borin pidió a Desliz y que no ha llegado.",
+                    "de": 4,
+                    "quien": "Borin"
+                }
+            ]
+        },
+        {
+            "nombre": "Sirevia",
+            "cosas": [
+                {
+                    "que": "Descubrir qué planean en secreto en el bosque los cazadores de Ruukus.",
+                    "de": 4,
+                    "quien": "Reeni"
+                },
+                {
+                    "que": "Llevarle a Zara el resto de pieles para que le haga una capa a Thenarys.",
+                    "de": 4,
+                    "quien": "Zara"
                 }
             ]
         },
@@ -329,6 +424,15 @@
                 {
                     "que": "Descubrir qué hay encerrado en el hielo perpetuo de gigantes de la sala de las puertas.",
                     "de": 3
+                },
+                {
+                    "que": "Descubrir qué es la runa de gigante que absorbe nuestra magia, y qué quiere la voz del sueño de Denelia.",
+                    "de": 4
+                },
+                {
+                    "que": "Bedouin busca una corona hecha con cristales del Reino Pólico.",
+                    "de": 4,
+                    "quien": "Bedouin"
                 }
             ]
         }
@@ -364,6 +468,15 @@
             "resumen": "La entrada secreta: Gracias al águila, el grupo encuentra la entrada secreta de la guarida y avanza por una pasarela sobre la cueva, donde Mellissa desactiva un cable trampa.\nDisfrazados de bandidos: Mita descubre la armería, el grupo se disfraza con la ropa de los bandidos y llega hasta unas enormes puertas con runas gigantes de protección.\nNuevos reclutas: Haciéndose pasar por reclutas, Mellissa y Faëlar engañan al líder, que les manda a Desliz a recoger una caja de un encapuchado con el nombre en clave Mier.\nLa sala de las puertas gigantes: El grupo recupera la mercancía robada de la caravana, unas joyas y varios pergaminos, y encuentra algo encerrado en hielo perpetuo y las inscripciones de un gigante sobre Vorrak.\nSacando la mercancía: Mellissa saca la mercancía a escondidas hasta el carromato mientras el resto espera, disfrazado, a algún bandido importante que no llega.\nEl plan del osobúho: Por la noche aparece el osobúho y el grupo decide atraerlo con ayuda de Mita hasta el campamento de los bandidos.\nCaos en la cueva: Con el osobúho agrandado por Faëlar y la Bola de fuego de Thenarys caen casi todos los bandidos; capturan al líder y Mellissa mata a su lobo, que parecía controlado mentalmente.\nEl botín de los bandidos: Entre el botín, una cimitarra +1, y en el despacho, las rutas de los mercaderes de Sirevia y cartas sobre un pergamino de Geas; a Sigil no le suena Mier.\nDe vuelta a Chitxia: El líder capturado se suicida durante la noche, Denelia descubre que Thenarys es un elfo marino del Reino Carsa y el grupo sube de nivel.",
             "resumen_auto": false,
             "ruta": "/web/notas_rol/ragna/mapa_mapamundi.html?sesion=3"
+        },
+        {
+            "numero": 4,
+            "fecha": "21-11-2026",
+            "titulo": "De vuelta en Sirevia",
+            "url": "/web/notas_rol/ragna/sesion-04.html",
+            "pdf": "",
+            "resumen": "De vuelta a Chitxia: De vuelta a Chitxia, Thenarys se percata de que en dirección al pueblo hay huellas de un carro que ha pasado hace poco.\nEn casa de Rise: De camino, Thenarys, queriendo tener un vínculo mejor con su montura, decide cambiarle el nombre a su caballo: de Trueno pasa a llamarse Kaín.\nLo que descubrimos: Su mujer se llamaba Lydia: al parecer la capturaron los bandidos, y no sabemos qué ha podido ocurrirle.\nCamino de noche a Sirevia: Emprendemos la marcha hacia Sirevia aprovechando la noche; de camino, Denelia le explica al resto lo que hemos descubierto del mercader tabaxi.\nLa pesadilla de Denelia: Denelia tiene una pesadilla: sueña que tiene una daga entre las manos y una voz en su cabeza le pide que la devuelva.\nLlegada a Sirevia: Por fin llegamos a Sirevia tras levantar el campamento.\nDe vuelta en la Gran Caravana: Regresamos a la Gran Caravana.\nEl Suspiro del Yeti: Llegamos a El Suspiro del Yeti, una posada muy popular en Sirevia y más acogedora que El Sueño del Elemental.\nProblemas en la herrería: Al salir a la calle vemos que Borin tiene problemas en su herrería: otra enana, Her (una mercader local, nos dice Mellissa), le está recriminando que tenga tanto hierro cuando hay escasez en la región.\nLa audiencia con Apaaka: En el ayuntamiento, Sigil es muy desagradable con el guardia de la entrada, pero conseguimos audiencia con Apaaka.\nLo que descubrimos: Hay problemas en Sirevia entre Apaaka y la facción de los cazadores, a los que no les gustan nada los forasteros e intentan echarlos como sea: el guardia corrupto que nos paró, o que nadie hiciera nada cuando nos…\nPreparativos para el viaje: Tras la reunión volvemos a la tienda de Sigil, y Mellissa le echa la bronca por su comportamiento.\nLo que se oye entre los cazadores: Cuando Faëlar termina con sus cosas, va a la taberna de los cazadores, El Sueño del Elemental, para recabar información útil para el viaje.\nEn casa de los Vindahl: Ya en su casa, Mellissa habla con su familia de nuestra misión: estaban muy preocupados por ella.\nDetrás del templo de Helm: Nos reunimos todos, y Reeni llega al poco para hablar con nosotros en privado.\nLo que descubrimos: Los cazadores, liderados por Ruukus, se reúnen en el bosque para planear algo en secreto.\nBedouin, el mercader tabaxi: De camino a El Suspiro del Yeti, Faëlar vuelve a advertir al grupo: en su bosque, los tabaxi son gente maldita por Lomonia a vagar con esa forma animal, y lo mejor es mantener las distancias porque podrían robarnos el…\nUna charla a solas con Sigil: Cuando nos vamos todos, Thenarys se dirige a la tienda de Sigil para hablar con él en privado.",
+            "resumen_auto": true
         }
     ],
     "dinero": {

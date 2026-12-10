@@ -16,7 +16,8 @@
             "categorias": [
                 "Sirevia",
                 "Bandidos Colmillo de Lobo",
-                "Chitxia"
+                "Chitxia",
+                "Desliz"
             ]
         },
         {
@@ -154,17 +155,19 @@
         {
             "nombre": "Apaaka",
             "categoria": "Sirevia",
-            "que": "Humana?",
-            "donde": "",
-            "relacion": "desconocida",
+            "que": "Humana",
+            "donde": "Ayuntamiento de Sirevia",
+            "relacion": "aliado",
             "estado": "viva",
-            "token": "",
-            "ilustracion": "",
+            "token": "/imagenes/notas_rol/ragna/apaaka_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/apaaka.webp",
             "notas": [
                 "Líder de Sirevia.",
-                "Por algún motivo deja campar a sus anchas a bandidos."
+                "Tiene problemas con la facción de los cazadores, que quiere echar a los forasteros.",
+                "Nos pidió investigar qué pasa en Desliz; ella se encarga de los bandidos que quedan."
             ],
-            "primera": 1
+            "primera": 1,
+            "token_mini": "/imagenes/notas_rol/ragna/apaaka_tkn-mini.webp"
         },
         {
             "nombre": "Terkus",
@@ -212,7 +215,8 @@
                 "Anciano líder del pueblo de Chitxia.",
                 "Deprimido tras quedar viudo.",
                 "Nos pidió ayuda con sus planctaciones a cambio de dejarnos un carro.",
-                "Seguidor de Mielikki."
+                "Seguidor de Mielikki.",
+                "Le devolvimos el medallón de su mujer, Lydia, a la que capturaron los bandidos."
             ],
             "primera": 1,
             "token_mini": "/imagenes/notas_rol/ragna/rise_tkn-mini.webp"
@@ -300,15 +304,145 @@
         {
             "nombre": "Sozil",
             "categoria": "Gran Caravana",
-            "que": "Semiorco",
+            "que": "Dracónido",
             "donde": "Gran Caravana",
             "relacion": "aliado",
-            "estado": "desaparecido",
-            "token": "",
-            "ilustracion": "",
+            "estado": "vivo",
+            "token": "/imagenes/notas_rol/ragna/sozil_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/sozil.webp",
             "notas": [
-                "Escolta de Sigil"
-            ]
+                "Escolta de Sigil, junto con Thenarys.",
+                "Volvió a la caravana y ayudó a devolver las mercancías robadas."
+            ],
+            "token_mini": "/imagenes/notas_rol/ragna/sozil_tkn-mini.webp",
+            "primera": 1
+        },
+        {
+            "nombre": "Oruukus",
+            "categoria": "Sirevia",
+            "que": "Humano",
+            "donde": "Sirevia",
+            "relacion": "neutral",
+            "estado": "vivo",
+            "notas": [
+                "Comandante de la guardia de Sirevia.",
+                "Hijo de Ruukus; no se lleva bien con su padre.",
+                "Se llevó al guardia corrupto que quería acusarnos de contrabando."
+            ],
+            "token": "/imagenes/notas_rol/ragna/oruukus_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/oruukus.webp",
+            "token_mini": "/imagenes/notas_rol/ragna/oruukus_tkn-mini.webp",
+            "primera": 4
+        },
+        {
+            "nombre": "Fal'hum",
+            "categoria": "Sirevia",
+            "que": "Orco",
+            "donde": "El Suspiro del Yeti",
+            "relacion": "neutral",
+            "estado": "vivo",
+            "notas": [
+                "Regenta El Suspiro del Yeti, la posada más popular de Sirevia."
+            ],
+            "token": "/imagenes/notas_rol/ragna/fal-hum_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/fal-hum.webp",
+            "token_mini": "/imagenes/notas_rol/ragna/fal-hum_tkn-mini.webp",
+            "primera": 4
+        },
+        {
+            "nombre": "Her",
+            "categoria": "Sirevia",
+            "que": "Enana",
+            "donde": "Sirevia",
+            "relacion": "neutral",
+            "estado": "vivo",
+            "notas": [
+                "Mercader local de Sirevia.",
+                "Le recriminó a Borin que tuviera tanto hierro con la escasez que hay."
+            ],
+            "token": "/imagenes/notas_rol/ragna/her_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/her.webp",
+            "token_mini": "/imagenes/notas_rol/ragna/her_tkn-mini.webp",
+            "primera": 4
+        },
+        {
+            "nombre": "Bedouin",
+            "categoria": "Sirevia",
+            "que": "Tabaxi (zorro del desierto)",
+            "donde": "El Suspiro del Yeti",
+            "relacion": "neutral",
+            "estado": "vivo",
+            "notas": [
+                "Mercader ambulante: busca objetos mágicos o interesantes.",
+                "Anda buscando una corona hecha con cristales del Reino Pólico.",
+                "Nos vendió una bolsa de contención, una gema que absorbe la magia y una flor contra el frío."
+            ],
+            "token": "/imagenes/notas_rol/ragna/bedouin_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/bedouin.webp",
+            "token_mini": "/imagenes/notas_rol/ragna/bedouin_tkn-mini.webp",
+            "primera": 4
+        },
+        {
+            "nombre": "Porkman",
+            "categoria": "Desliz",
+            "que": "Desconocido",
+            "donde": "Desliz",
+            "relacion": "desconocida",
+            "estado": "vivo",
+            "notas": [
+                "Gobernante de Desliz, muy avaricioso.",
+                "Ha dejado de exportar el hierro de sus minas."
+            ],
+            "primera": 4,
+            "token": "",
+            "ilustracion": ""
+        },
+        {
+            "nombre": "Zara",
+            "categoria": "Mercader de la Gran Caravana",
+            "que": "Elfa",
+            "donde": "Gran Caravana",
+            "relacion": "aliado",
+            "estado": "vivo",
+            "notas": [
+                "Mercader de telas y pieles.",
+                "Le ofreció a Thenarys hacerle una capa con las pieles que hemos conseguido."
+            ],
+            "token": "/imagenes/notas_rol/ragna/zara_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/zara.webp",
+            "token_mini": "/imagenes/notas_rol/ragna/zara_tkn-mini.webp",
+            "primera": 4
+        },
+        {
+            "nombre": "Lira",
+            "categoria": "Gran Caravana",
+            "que": "Elfa",
+            "donde": "Gran Caravana",
+            "relacion": "aliado",
+            "estado": "vivo",
+            "notas": [
+                "Bardo de la caravana y única miembro de su grupo, Las Siete Cuerdas.",
+                "Se hace cargo de la tienda de Denelia mientras estamos fuera."
+            ],
+            "token": "/imagenes/notas_rol/ragna/lira_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/lira.webp",
+            "token_mini": "/imagenes/notas_rol/ragna/lira_tkn-mini.webp",
+            "primera": 4
+        },
+        {
+            "nombre": "Lydia",
+            "categoria": "Chitxia",
+            "que": "Humana",
+            "donde": "Chitxia",
+            "relacion": "aliado",
+            "estado": "desaparecido",
+            "notas": [
+                "Mujer de Rise.",
+                "La capturaron los bandidos; no sabemos qué ha sido de ella."
+            ],
+            "primera": 4,
+            "token": "",
+            "ilustracion": ""
         }
     ]
 }
