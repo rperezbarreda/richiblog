@@ -26,6 +26,12 @@
                 "Familia de Mellissa",
                 "Familia de Faëlar"
             ]
+        },
+        {
+            "nombre": "Por los caminos",
+            "categorias": [
+                "Mercaderes ambulantes"
+            ]
         }
     ],
     "personajes": [
@@ -69,7 +75,8 @@
             "token": "/imagenes/notas_rol/ragna/borin_tkn.webp",
             "ilustracion": "/imagenes/notas_rol/ragna/borin.webp",
             "notas": [
-                "Herrero en la caravana de Sigil."
+                "Herrero en la caravana de Sigil.",
+                "Le hizo a Mellissa una armadura nueva."
             ],
             "token_mini": "/imagenes/notas_rol/ragna/borin_tkn-mini.webp",
             "primera": 1
@@ -248,7 +255,8 @@
             "token": "/imagenes/notas_rol/ragna/isa-vindahl_tkn.webp",
             "ilustracion": "/imagenes/notas_rol/ragna/isa-vindahl.webp",
             "notas": [
-                "Madre de Mellissa"
+                "Madre de Mellissa",
+                "Le pidió a Mellissa que le compre vino si pasa por Verek."
             ],
             "token_mini": "/imagenes/notas_rol/ragna/isa-vindahl_tkn-mini.webp",
             "primera": 1
@@ -367,7 +375,7 @@
         },
         {
             "nombre": "Bedouin",
-            "categoria": "Sirevia",
+            "categoria": "Mercaderes ambulantes",
             "que": "Tabaxi (zorro del desierto)",
             "donde": "El Suspiro del Yeti",
             "relacion": "neutral",
@@ -406,7 +414,7 @@
             "estado": "vivo",
             "notas": [
                 "Mercader de telas y pieles.",
-                "Le ofreció a Thenarys hacerle una capa con las pieles que hemos conseguido."
+                "Le hizo a Thenarys una capa de pieles contra el frío."
             ],
             "token": "/imagenes/notas_rol/ragna/zara_tkn.webp",
             "ilustracion": "/imagenes/notas_rol/ragna/zara.webp",
@@ -422,7 +430,8 @@
             "estado": "vivo",
             "notas": [
                 "Bardo de la caravana y única miembro de su grupo, Las Siete Cuerdas.",
-                "Se hace cargo de la tienda de Denelia mientras estamos fuera."
+                "Se hace cargo de la tienda de Denelia mientras estamos fuera.",
+                "Vende en la tienda de Denelia los pergaminos que le dejó."
             ],
             "token": "/imagenes/notas_rol/ragna/lira_tkn.webp",
             "ilustracion": "/imagenes/notas_rol/ragna/lira.webp",
@@ -443,6 +452,22 @@
             "primera": 4,
             "token": "",
             "ilustracion": ""
+        },
+        {
+            "nombre": "Hilton",
+            "categoria": "Mercaderes ambulantes",
+            "que": "Aarakocra",
+            "donde": "Vivesecha, cerca de Verek",
+            "relacion": "neutral",
+            "estado": "vivo",
+            "notas": [
+                "Comerciante de criaturas mágicas: lleva un basilisco y una bestia trémula dormidos en jaulas.",
+                "Quiso comprarnos a Mita.",
+                "Nos dejó la jaula del gauth zombi: le debemos 1500 po, que cobrará en la caravana de Ragna."
+            ],
+            "token": "",
+            "ilustracion": "",
+            "primera": 5
         }
     ]
 }

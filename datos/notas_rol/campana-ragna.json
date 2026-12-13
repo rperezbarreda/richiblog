@@ -27,7 +27,8 @@
             "token": "",
             "ilustracion": "",
             "equipo": [
-                "Una piedra mensajera que le dio Sigil, para hablar a distancia."
+                "Una piedra mensajera que le dio Sigil, para hablar a distancia.",
+                "Una armadura nueva, hecha por Borin."
             ],
             "notas": []
         },
@@ -39,7 +40,9 @@
             "color": "morado",
             "token": "",
             "ilustracion": "",
-            "equipo": [],
+            "equipo": [
+                "Su caballo, Güero."
+            ],
             "notas": []
         },
         {
@@ -79,7 +82,7 @@
         },
         {
             "que": "Provisiones",
-            "cantidad": 6,
+            "cantidad": 17,
             "tipo": "otras cosas",
             "quien": "el carro",
             "imagen": "/imagenes/notas_rol/ragna/botin/x6-provisiones.webp",
@@ -237,8 +240,9 @@
             "tipo": "otras cosas",
             "de": 3,
             "quien": "el carro",
-            "efecto": "En muy buen estado",
-            "imagen": "/imagenes/notas_rol/ragna/botin/piel-y-garras-de-lobo.webp"
+            "efecto": "Zara hizo con ellas la capa de Thenarys",
+            "imagen": "/imagenes/notas_rol/ragna/botin/piel-y-garras-de-lobo.webp",
+            "gastado": true
         },
         {
             "que": "Runa de gigante",
@@ -268,7 +272,7 @@
             "tipo": "objetos mágicos",
             "de": 4,
             "quien": "Denelia",
-            "efecto": "Como la gema robada del cementerio de gigantes. Se la compró a Bedouin"
+            "efecto": "Absorbió parte de la magia del gauth y luego la soltó de golpe: un Orbe cromático de nivel 5. Ahora es azulada"
         },
         {
             "que": "Flor contra el frío",
@@ -285,6 +289,21 @@
             "de": 4,
             "quien": "Thenarys",
             "efecto": "Del Reino de Cardem. Se lo cambió a Bedouin por el de los Wavecrest"
+        },
+        {
+            "que": "Capa de pieles de Zara",
+            "tipo": "objetos mágicos",
+            "de": 5,
+            "quien": "Thenarys",
+            "efecto": "Protege del frío, y es tan grande que cubre a varias personas"
+        },
+        {
+            "que": "Jaula de Hilton",
+            "tipo": "objetos mágicos",
+            "de": 5,
+            "quien": "el carro",
+            "efecto": "Induce el sueño, y atrapa a quien esté dentro en el plano feérico y en el material",
+            "descripcion": "Era la del gauth zombi. Se la debemos a Hilton: 1500 po."
         }
     ],
     "misiones": [
@@ -325,6 +344,11 @@
                     "estado": "completada",
                     "hasta": 2,
                     "obtenida": "Un carromato"
+                },
+                {
+                    "que": "Pagarle a Hilton las 1500 po de la criatura de la jaula (irá a cobrarlas a la caravana de Ragna).",
+                    "de": 5,
+                    "quien": "Hilton"
                 }
             ]
         },
@@ -365,6 +389,10 @@
                 {
                     "que": "Descubrir de dónde llegan los pergaminos de los bandidos (y quién manda el de Geas).",
                     "de": 3
+                },
+                {
+                    "que": "Descubrir quién nos espera en la cabaña del punto de encuentro de los bandidos.",
+                    "de": 5
                 }
             ]
         },
@@ -399,7 +427,10 @@
                 {
                     "que": "Llevarle a Zara el resto de pieles para que le haga una capa a Thenarys.",
                     "de": 4,
-                    "quien": "Zara"
+                    "quien": "Zara",
+                    "estado": "completada",
+                    "hasta": 5,
+                    "obtenida": "Capa de pieles de Zara"
                 }
             ]
         },
@@ -433,6 +464,19 @@
                     "que": "Bedouin busca una corona hecha con cristales del Reino Pólico.",
                     "de": 4,
                     "quien": "Bedouin"
+                },
+                {
+                    "que": "Deshacernos de la gema: el gigante al que se la robaron la quiere de vuelta.",
+                    "de": 5
+                },
+                {
+                    "que": "Averiguar qué es la oveja que nos observa en el bosque.",
+                    "de": 5
+                },
+                {
+                    "que": "Comprarle vino a Isa si pasamos por Verek.",
+                    "de": 5,
+                    "quien": "Isa Vindahl"
                 }
             ]
         }
@@ -477,6 +521,15 @@
             "pdf": "",
             "resumen": "De vuelta a Chitxia: De vuelta a Chitxia, Thenarys se percata de que en dirección al pueblo hay huellas de un carro que ha pasado hace poco.\nEn casa de Rise: De camino, Thenarys, queriendo tener un vínculo mejor con su montura, decide cambiarle el nombre a su caballo: de Trueno pasa a llamarse Kaín.\nLo que descubrimos: Su mujer se llamaba Lydia: al parecer la capturaron los bandidos, y no sabemos qué ha podido ocurrirle.\nCamino de noche a Sirevia: Emprendemos la marcha hacia Sirevia aprovechando la noche; de camino, Denelia le explica al resto lo que hemos descubierto del mercader tabaxi.\nLa pesadilla de Denelia: Denelia tiene una pesadilla: sueña que tiene una daga entre las manos y una voz en su cabeza le pide que la devuelva.\nLlegada a Sirevia: Por fin llegamos a Sirevia tras levantar el campamento.\nDe vuelta en la Gran Caravana: Regresamos a la Gran Caravana.\nEl Suspiro del Yeti: Llegamos a El Suspiro del Yeti, una posada muy popular en Sirevia y más acogedora que El Sueño del Elemental.\nProblemas en la herrería: Al salir a la calle vemos que Borin tiene problemas en su herrería: otra enana, Her (una mercader local, nos dice Mellissa), le está recriminando que tenga tanto hierro cuando hay escasez en la región.\nLa audiencia con Apaaka: En el ayuntamiento, Sigil es muy desagradable con el guardia de la entrada, pero conseguimos audiencia con Apaaka.\nLo que descubrimos: Hay problemas en Sirevia entre Apaaka y la facción de los cazadores, a los que no les gustan nada los forasteros e intentan echarlos como sea: el guardia corrupto que nos paró, o que nadie hiciera nada cuando nos…\nPreparativos para el viaje: Tras la reunión volvemos a la tienda de Sigil, y Mellissa le echa la bronca por su comportamiento.\nLo que se oye entre los cazadores: Cuando Faëlar termina con sus cosas, va a la taberna de los cazadores, El Sueño del Elemental, para recabar información útil para el viaje.\nEn casa de los Vindahl: Ya en su casa, Mellissa habla con su familia de nuestra misión: estaban muy preocupados por ella.\nDetrás del templo de Helm: Nos reunimos todos, y Reeni llega al poco para hablar con nosotros en privado.\nLo que descubrimos: Los cazadores, liderados por Ruukus, se reúnen en el bosque para planear algo en secreto.\nBedouin, el mercader tabaxi: De camino a El Suspiro del Yeti, Faëlar vuelve a advertir al grupo: en su bosque, los tabaxi son gente maldita por Lomonia a vagar con esa forma animal, y lo mejor es mantener las distancias porque podrían robarnos el…\nUna charla a solas con Sigil: Cuando nos vamos todos, Thenarys se dirige a la tienda de Sigil para hablar con él en privado.",
             "resumen_auto": true
+        },
+        {
+            "numero": 5,
+            "fecha": "05-12-2026",
+            "titulo": "Camino a Desliz",
+            "url": "/web/notas_rol/ragna/sesion-05.html",
+            "pdf": "",
+            "resumen": "Preparativos al amanecer: Tras despertar, Mellissa va a casa de sus padres.\nMalentendidos en la herrería: Mellissa le enseña su tienda a su madre.\nAntes de partir: Cuando Thenarys se va del establo, Faëlar y Denelia se quedan a solas para hablar en privado.\nHilton, mercader de criaturas mágicas: Por fin partimos hacia Desliz.\nEl gauth de la jaula: Antes de irse, Hilton nos avisa de que lo mejor es no mirar a la criatura a su gran ojo, así que sospechamos que es un contemplador.\nLo que descubrimos: La jaula induce el sueño, y atrapa a quien esté dentro tanto en el plano feérico como en el material.\nLa gema se desborda: Seguimos la marcha en busca de refugio en alguno de los campamentos del camino.\nLo que descubrimos: Quizá durante el combate la gema almacenó demasiada magia de golpe y acabó por liberarla.\nApuestas en la posada: Por fin llegamos al asentamiento; está empezando a llover y nos refugiamos en la posada.\nLo que descubrimos: El posadero cree que el cargamento de hierro de Borin lo han robado, pero no sabe nada más.\nUna noche en la posada: Thenarys y Denelia pasan la noche hablando y conociéndose mejor.\nLo que descubrimos: No es una bomba, sino una piedra mensajera modificada.\nBajo la lluvia: Pese a la lluvia, seguimos la marcha hacia el punto de encuentro de los bandidos, de camino a Desliz.\nEl punto de encuentro: Tras desmontar el campamento no tardamos en llegar a la zona del punto de encuentro.",
+            "resumen_auto": true
         }
     ],
     "dinero": {
@@ -508,6 +561,20 @@
                 "cantidad": 75,
                 "moneda": "po",
                 "de": 3
+            },
+            {
+                "que": "Lo que ganó Denelia apostando por Thenarys",
+                "sentido": "entra",
+                "cantidad": 45,
+                "moneda": "po",
+                "de": 5
+            },
+            {
+                "que": "Monedas perdidas de los cazadores borrachos",
+                "sentido": "entra",
+                "cantidad": 18,
+                "moneda": "pp",
+                "de": 5
             }
         ]
     },
@@ -535,6 +602,12 @@
             "de": 3,
             "quien": "Julia",
             "nota": "El grupo escondido entre los arbustos mientras el osobúho entra en la cueva de los bandidos. Lo dibujó Julia durante la partida."
+        },
+        {
+            "titulo": "La oveja del bosque",
+            "imagen": "/imagenes/notas_rol/ragna/imagenes/la-oveja-del-bosque.webp",
+            "de": 5,
+            "nota": "La oveja que nos observaba desde el bosque durante la guardia."
         }
     ],
     "mapa": "/web/notas_rol/ragna/mapa_mapamundi.html"
