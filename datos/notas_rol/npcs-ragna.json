@@ -422,7 +422,7 @@
             "primera": 4
         },
         {
-            "nombre": "Lira",
+            "nombre": "Lyra",
             "categoria": "Gran Caravana",
             "que": "Elfa",
             "donde": "Gran Caravana",
@@ -433,9 +433,9 @@
                 "Se hace cargo de la tienda de Denelia mientras estamos fuera.",
                 "Vende en la tienda de Denelia los pergaminos que le dejó."
             ],
-            "token": "/imagenes/notas_rol/ragna/lira_tkn.webp",
-            "ilustracion": "/imagenes/notas_rol/ragna/lira.webp",
-            "token_mini": "/imagenes/notas_rol/ragna/lira_tkn-mini.webp",
+            "token": "/imagenes/notas_rol/ragna/lyra_tkn.webp",
+            "ilustracion": "/imagenes/notas_rol/ragna/lyra.webp",
+            "token_mini": "/imagenes/notas_rol/ragna/lyra_tkn-mini.webp",
             "primera": 4
         },
         {
