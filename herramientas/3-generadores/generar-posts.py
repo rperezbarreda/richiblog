@@ -562,7 +562,9 @@ def recoger_notas_rol():
         # escrita dentro (todo eso lo pinta el navegador desde su JSON).
         # Sin esta línea salía en la lista de "se han quedado fuera" con
         # tres fallos, como si estuviera mal escrita.
-        if ruta.name.startswith("npcs_"):
+        # Lo mismo con los mapas de la campaña (mapa_*.html), que los
+        # escribe generar-mapas-rol.py: no son sesiones.
+        if ruta.name.startswith(("npcs_", "mapa_")):
             continue
         titulo, fecha, texto, fallos = leer_entrada(ruta, "cuaderno")
         campana = (
