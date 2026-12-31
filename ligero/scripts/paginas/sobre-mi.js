@@ -64,3 +64,32 @@ function spawnFireworkParticle(x, y, dx, dy, opciones) {
         particle.remove();
     }, FIREWORK_LIFETIME);
 }
+initializeTiradasStats();
+function initializeTiradasStats() {
+    const salida = document.querySelector("[data-stats-tirada]");
+    const botones = document.querySelectorAll(".stat-box[data-tirada]");
+    if (!salida || botones.length === 0) {
+        return;
+    }
+    botones.forEach((boton) => {
+        boton.addEventListener("click", () => {
+            const mod = parseInt(boton.dataset.tirada, 10) || 0;
+            const nombre = boton.dataset.tiradaNombre || "";
+            const dado = 1 + Math.floor(Math.random() * 20);
+            tirarStatEnPantalla(dado);
+            salida.textContent = textoDeTiradaStat(nombre, dado, mod);
+        });
+    });
+}
+function textoDeTiradaStat(nombre, dado, mod) {
+    const total = dado + mod;
+    const signo = mod < 0 ? " − " + Math.abs(mod) : " + " + mod;
+    const coletilla = dado === 20 ? " ¡crítico!" : dado === 1 ? " pifia…" : "";
+    return `${nombre}: ${dado}${mod ? signo : ""} = ${total}.${coletilla}`;
+}
+function tirarStatEnPantalla(dado) {
+    if (!window.ocDados3d || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+    window.ocDados3d.lanzar([{ caras: 20, valor: dado }], "tema");
+}

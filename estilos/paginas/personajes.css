@@ -2075,21 +2075,7 @@ li > .oc-origen {
     text-decoration-thickness: 2px;
 }
 
-/* El lienzo de los dados en 3D: toda la pantalla, por encima de todo y
-   sin coger el ratón (los dados ruedan por encima de la página). */
-.oc-dados-3d {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 950;
-    pointer-events: none;
-}
-
-/* Al acabar, se desvanecen (así no hay que volver a pintarlos). */
-.oc-dados-3d.se-va {
-    opacity: 0;
-    transition: opacity 0.45s ease;
-}
+/* (El lienzo de los dados en 3D está en estilos/componentes/dados-3d.css.) */
 
 .oc-dados-mando:focus-visible {
     outline: 2px solid var(--yellow);
@@ -5140,10 +5126,6 @@ button.oc-casilla[data-estado="libre"]:hover {
    ==================================================================== */
 @media print {
     .oc-resultado {
-        display: none;
-    }
-
-    .oc-dados-3d {
         display: none;
     }
 

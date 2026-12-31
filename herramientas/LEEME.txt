@@ -2361,8 +2361,8 @@
   estrellas (con medias, a lo Letterboxd). Sale entera de
   datos/mi_rincon/estanteria.json y la pinta scripts/paginas/estanteria.js:
   arriba lo que está «en curso», luego el año en números (cuántas cosas
-  terminadas de cada tipo y la nota media), los filtros (año, qué es,
-  estado, buscar y orden) y la estantería por meses. Cada portada abre su
+  terminadas de cada tipo y la nota media, con los botones de año), un
+  buscador con los botones de qué es, y la estantería por meses. Cada portada abre su
   ficha con la reseña en la ventana modal de siempre.
 
   No es lo mismo que las recomendaciones: aquí va TODO, lo bueno y lo

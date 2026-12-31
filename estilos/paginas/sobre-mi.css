@@ -108,14 +108,58 @@
     list-style: none;
 }
 
+/* Cada casilla es un botón: al pulsarla se tira 1d20 más su modificador
+   (scripts/paginas/sobre-mi.js). */
 .stat-box {
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-width: 0;
+    padding: 0;
+    overflow: hidden;
     border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
     border-radius: var(--radio);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-alta);
+}
+
+.stat-box:active {
+    transform: translateY(0);
+}
+
+.stat-box:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+.stats-ayuda {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+}
+
+/* El resultado de la última tirada. Vacío no ocupa sitio. */
+.stats-tirada {
+    margin: 8px 0 0;
+    color: var(--yellow);
+    font-family: var(--fuente-mono);
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.stats-tirada:empty {
+    display: none;
 }
 
 /* Un pelín más pequeño y menos espaciado que el resto de etiquetas

@@ -245,6 +245,8 @@ def hojas_de(ruta):
             "/estilos/paginas/portada.css",
             "/estilos/paginas/sobre-mi.css",
             "/estilos/paginas/sobre-mi.responsive.css",
+            # El d20 que rueda al pulsar una estadística.
+            "/estilos/componentes/dados-3d.css",
         ]
     elif es_contacto:
         hojas += [
@@ -362,6 +364,7 @@ def hojas_de(ruta):
         hojas += [
             "/estilos/paginas/personajes.css",
             "/estilos/paginas/personajes.responsive.css",
+            "/estilos/componentes/dados-3d.css",
         ]
         # El índice lleva el filtro de etiquetas (el de los relatos).
         if ruta.endswith("/index_personajes.html"):
@@ -596,7 +599,11 @@ def scripts_de(ruta):
             "/scripts/paginas/novedades.js",
         ]
     elif es_sobre_mi:
-        js.append("/scripts/paginas/sobre-mi.js")
+        # dados-3d.js antes: es el d20 que rueda al pulsar una estadística.
+        js += [
+            "/scripts/componentes/dados-3d.js",
+            "/scripts/paginas/sobre-mi.js",
+        ]
     elif es_contacto:
         # Antes que guestbook.js: le da el cuadro de texto con formato y
         # el pintado seguro de los mensajes.
@@ -698,7 +705,11 @@ def scripts_de(ruta):
     elif es_ficha_santuario:
         js.append("/scripts/paginas/santuarios.js")
     elif es_ficha_personaje:
-        js.append("/scripts/paginas/personajes.js")
+        # dados-3d.js antes: los dados que ruedan de la ventana de dados.
+        js += [
+            "/scripts/componentes/dados-3d.js",
+            "/scripts/paginas/personajes.js",
+        ]
     elif camino.endswith("/web/personajes/index_personajes"):
         # El filtro de etiquetas del índice de mis personajes.
         js.append("/scripts/componentes/filtros.js")

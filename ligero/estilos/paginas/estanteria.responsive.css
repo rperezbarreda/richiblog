@@ -20,7 +20,7 @@
         font-size: 1.625rem;
     }
     .est-busca {
-        flex-basis: 100%;
+        flex: 1 1 100%;
     }
     .est-ficha {
         grid-template-columns: 96px 1fr;

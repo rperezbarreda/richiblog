@@ -58,14 +58,16 @@
     <!-- ==== CSS ==== -->
     <link rel="stylesheet" href="/estilos/paquete-comun.css?v=797248db">
     <link rel="stylesheet" href="/ligero/estilos/paginas/portada.css?v=c7c00b87">
-    <link rel="stylesheet" href="/ligero/estilos/paginas/sobre-mi.css?v=253696e6">
+    <link rel="stylesheet" href="/ligero/estilos/paginas/sobre-mi.css?v=ee5171e9">
     <link rel="stylesheet" href="/ligero/estilos/paginas/sobre-mi.responsive.css?v=ada54f90">
+    <link rel="stylesheet" href="/ligero/estilos/componentes/dados-3d.css?v=740cec1d">
     <link rel="stylesheet" href="/estilos/paquete-cierre.css?v=4218ac15">
     <!-- ==== fin del CSS ==== -->
     <script src="/ligero/scripts/cargador-scripts.js?v=27595e5a"></script>
     <!-- ==== JS ==== -->
     <script defer src="/scripts/paquete-comun.js?v=1c4b4e97"></script>
-    <script defer src="/ligero/scripts/paginas/sobre-mi.js?v=9492d391"></script>
+    <script defer src="/ligero/scripts/componentes/dados-3d.js?v=3dbe5d59"></script>
+    <script defer src="/ligero/scripts/paginas/sobre-mi.js?v=672ead49"></script>
     <!-- ==== fin del JS ==== -->
   </head>
 <body>
@@ -394,37 +396,51 @@
                     </div>
                     <div class="recent-entries-body">
                         <ul class="stats-row">
-                            <li class="stat-box">
-                                <span class="stat-box-name"><span class="stat-name-full">fuerza</span><span class="stat-name-short" aria-hidden="true">fue</span></span>
-                                <span class="stat-box-score">12</span>
-                                <span class="stat-box-mod">+1</span>
+                            <li>
+                                <button class="stat-box" type="button" data-tirada="1" data-tirada-nombre="fuerza" aria-describedby="stats-ayuda">
+                                    <span class="stat-box-name"><span class="stat-name-full">fuerza</span><span class="stat-name-short" aria-hidden="true">fue</span></span>
+                                    <span class="stat-box-score">12</span>
+                                    <span class="stat-box-mod">+1</span>
+                                </button>
                             </li>
-                            <li class="stat-box">
-                                <span class="stat-box-name"><span class="stat-name-full">destreza</span><span class="stat-name-short" aria-hidden="true">des</span></span>
-                                <span class="stat-box-score">9</span>
-                                <span class="stat-box-mod">-1</span>
+                            <li>
+                                <button class="stat-box" type="button" data-tirada="-1" data-tirada-nombre="destreza" aria-describedby="stats-ayuda">
+                                    <span class="stat-box-name"><span class="stat-name-full">destreza</span><span class="stat-name-short" aria-hidden="true">des</span></span>
+                                    <span class="stat-box-score">9</span>
+                                    <span class="stat-box-mod">-1</span>
+                                </button>
                             </li>
-                            <li class="stat-box">
-                                <span class="stat-box-name"><span class="stat-name-full">constitución</span><span class="stat-name-short" aria-hidden="true">con</span></span>
-                                <span class="stat-box-score">14</span>
-                                <span class="stat-box-mod">+2</span>
+                            <li>
+                                <button class="stat-box" type="button" data-tirada="2" data-tirada-nombre="constitución" aria-describedby="stats-ayuda">
+                                    <span class="stat-box-name"><span class="stat-name-full">constitución</span><span class="stat-name-short" aria-hidden="true">con</span></span>
+                                    <span class="stat-box-score">14</span>
+                                    <span class="stat-box-mod">+2</span>
+                                </button>
                             </li>
-                            <li class="stat-box">
-                                <span class="stat-box-name"><span class="stat-name-full">sabiduría</span><span class="stat-name-short" aria-hidden="true">sab</span></span>
-                                <span class="stat-box-score">17</span>
-                                <span class="stat-box-mod">+3</span>
+                            <li>
+                                <button class="stat-box" type="button" data-tirada="3" data-tirada-nombre="sabiduría" aria-describedby="stats-ayuda">
+                                    <span class="stat-box-name"><span class="stat-name-full">sabiduría</span><span class="stat-name-short" aria-hidden="true">sab</span></span>
+                                    <span class="stat-box-score">17</span>
+                                    <span class="stat-box-mod">+3</span>
+                                </button>
                             </li>
-                            <li class="stat-box">
-                                <span class="stat-box-name"><span class="stat-name-full">inteligencia</span><span class="stat-name-short" aria-hidden="true">int</span></span>
-                                <span class="stat-box-score">14</span>
-                                <span class="stat-box-mod">+2</span>
+                            <li>
+                                <button class="stat-box" type="button" data-tirada="2" data-tirada-nombre="inteligencia" aria-describedby="stats-ayuda">
+                                    <span class="stat-box-name"><span class="stat-name-full">inteligencia</span><span class="stat-name-short" aria-hidden="true">int</span></span>
+                                    <span class="stat-box-score">14</span>
+                                    <span class="stat-box-mod">+2</span>
+                                </button>
                             </li>
-                            <li class="stat-box">
-                                <span class="stat-box-name"><span class="stat-name-full">carisma</span><span class="stat-name-short" aria-hidden="true">car</span></span>
-                                <span class="stat-box-score">10</span>
-                                <span class="stat-box-mod">0</span>
+                            <li>
+                                <button class="stat-box" type="button" data-tirada="0" data-tirada-nombre="carisma" aria-describedby="stats-ayuda">
+                                    <span class="stat-box-name"><span class="stat-name-full">carisma</span><span class="stat-name-short" aria-hidden="true">car</span></span>
+                                    <span class="stat-box-score">10</span>
+                                    <span class="stat-box-mod">0</span>
+                                </button>
                             </li>
                         </ul>
+                        <p class="stats-ayuda" id="stats-ayuda">Pulsa una estadística para tirar 1d20 más su modificador.</p>
+                        <p class="stats-tirada" data-stats-tirada role="status" aria-live="polite"></p>
                     </div>
                 </div>
             </div>

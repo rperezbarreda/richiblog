@@ -4,7 +4,8 @@
 // Todo lo que leo, veo y juego, con su nota de una a cinco estrellas
 // (con medias, a lo Letterboxd). Sale de datos/mi_rincon/estanteria.json
 // y lo pinta entero este archivo: arriba lo que tengo entre manos, luego
-// el año en números y debajo la estantería, por meses, con sus filtros.
+// el año en números y debajo la estantería, por meses, con un buscador y
+// los botones de qué es.
 // Cada portada abre su ficha (la reseña) en la ventana modal de siempre,
 // scripts/componentes/ventana-modal.js.
 //
@@ -54,8 +55,6 @@ const EST = {
     cosas: [],
     anyo: String(new Date().getFullYear()),
     tipo: "",
-    estado: "",
-    orden: "recientes",
     busca: "",
     caja: null,
 };
@@ -139,27 +138,17 @@ function montarEstanteria() {
             "</div>" +
             '<div class="est-numeros" data-est-numeros></div>') +
         '<div class="est-mandos">' +
-        '<label class="est-busca"><span class="est-mandos-label">buscar:</span>' +
-        '<input type="search" data-est-busca placeholder="título, autor o lo que cuento" autocomplete="off"></label>' +
+        '<label class="est-busca"><span class="visually-hidden">Buscar en la estantería</span>' +
+        '<span class="est-busca-lupa" aria-hidden="true">⌕</span>' +
+        '<input type="search" data-est-busca placeholder="buscar…" autocomplete="off"></label>' +
         '<div class="est-tipos" role="group" aria-label="Qué es">' +
         `<button class="est-tipo" type="button" data-est-tipo="" aria-pressed="true">todo</button>` +
         EST_TIPOS.filter((t) => EST.cosas.some((c) => c.tipo === t[0])).map((t) =>
             `<button class="est-tipo" type="button" data-est-tipo="${escapeEst(t[0])}" aria-pressed="false">` +
             `<span aria-hidden="true">${t[2]}</span> ${escapeEst(t[1])}</button>`).join("") +
         "</div>" +
-        '<div class="est-selects">' +
-        '<label><span class="est-mandos-label">estado:</span><select data-est-estado>' +
-        '<option value="">todos</option>' +
-        EST_ESTADOS.map((e) => `<option value="${e}">${e}</option>`).join("") +
-        "</select></label>" +
-        '<label><span class="est-mandos-label">orden:</span><select data-est-orden>' +
-        '<option value="recientes">lo último primero</option>' +
-        '<option value="nota">mejor nota</option>' +
-        '<option value="titulo">por título</option>' +
-        "</select></label>" +
         "</div>" +
-        "</div>" +
-        '<p class="est-cuenta" data-est-cuenta role="status"></p>' +
+        '<p class="est-cuenta visually-hidden" data-est-cuenta role="status"></p>' +
         '<div class="est-baldas" data-est-baldas></div>';
 
     // Los −■✕ de las ventanitas (scripts/componentes/botones-ventana.js).
@@ -168,14 +157,6 @@ function montarEstanteria() {
     EST.caja.addEventListener("click", alPulsarEst);
     EST.caja.querySelector("[data-est-busca]").addEventListener("input", (evento) => {
         EST.busca = quitarTildesEst(evento.target.value);
-        pintarEst();
-    });
-    EST.caja.querySelector("[data-est-estado]").addEventListener("change", (evento) => {
-        EST.estado = evento.target.value;
-        pintarEst();
-    });
-    EST.caja.querySelector("[data-est-orden]").addEventListener("change", (evento) => {
-        EST.orden = evento.target.value;
         pintarEst();
     });
 
@@ -275,7 +256,6 @@ function pintarEst() {
 
     let lista = delAnyo.filter((c) =>
         (!EST.tipo || c.tipo === EST.tipo) &&
-        (!EST.estado || c.estado === EST.estado) &&
         (!EST.busca || EST.busca.split(/\s+/).every((p) => c.busca.includes(p)))
     );
 
@@ -290,22 +270,18 @@ function pintarEst() {
         return;
     }
 
-    // Por meses cuando va por fecha; si no, todo en una balda.
+    // Por meses, de lo último a lo primero.
     const grupos = [];
-    if (EST.orden === "recientes") {
-        for (const c of lista) {
-            const nombre = c.fecha
-                ? EST_MESES[c.fecha.getMonth()] + (EST.anyo === "todos" ? " " + c.fecha.getFullYear() : "")
-                : "sin fecha";
-            const ultimo = grupos[grupos.length - 1];
-            if (ultimo && ultimo.nombre === nombre) {
-                ultimo.cosas.push(c);
-            } else {
-                grupos.push({ nombre, cosas: [c] });
-            }
+    for (const c of lista) {
+        const nombre = c.fecha
+            ? EST_MESES[c.fecha.getMonth()] + (EST.anyo === "todos" ? " " + c.fecha.getFullYear() : "")
+            : "sin fecha";
+        const ultimo = grupos[grupos.length - 1];
+        if (ultimo && ultimo.nombre === nombre) {
+            ultimo.cosas.push(c);
+        } else {
+            grupos.push({ nombre, cosas: [c] });
         }
-    } else {
-        grupos.push({ nombre: "", cosas: lista });
     }
 
     baldas.innerHTML = grupos.map(baldaDeEst).join("");
@@ -322,24 +298,16 @@ function baldaDeEst(g) {
     );
 }
 
+// Lo más reciente arriba; lo que no tiene fecha, al final, y entre
+// iguales, lo que se apuntó después primero.
 function ordenarEst(lista) {
-    const copia = lista.slice();
-    if (EST.orden === "nota") {
-        copia.sort((a, b) => b.nota - a.nota || a.titulo.localeCompare(b.titulo, "es"));
-    } else if (EST.orden === "titulo") {
-        copia.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
-    } else {
-        // Lo más reciente arriba; lo que no tiene fecha, al final, y entre
-        // iguales, lo que se apuntó después primero.
-        copia.sort((a, b) => {
-            if (!a.fecha !== !b.fecha) {
-                return a.fecha ? -1 : 1;
-            }
-            const dif = (b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0);
-            return dif || a.indice - b.indice;
-        });
-    }
-    return copia;
+    return lista.slice().sort((a, b) => {
+        if (!a.fecha !== !b.fecha) {
+            return a.fecha ? -1 : 1;
+        }
+        const dif = (b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0);
+        return dif || a.indice - b.indice;
+    });
 }
 
 function tarjetaDeEst(c) {

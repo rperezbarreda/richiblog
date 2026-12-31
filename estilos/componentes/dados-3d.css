@@ -1,0 +1,25 @@
+/* COMPONENTE: DADOS EN 3D */
+
+/* El lienzo de los dados que ruedan (scripts/componentes/dados-3d.js):
+   toda la pantalla, por encima de todo y sin coger el ratón. Lo usan las
+   fichas de mis personajes y las estadísticas de «quién soy». Estaba en
+   personajes.css. */
+.oc-dados-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 950;
+    pointer-events: none;
+}
+
+/* Al acabar, se desvanecen (así no hay que volver a pintarlos). */
+.oc-dados-3d.se-va {
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+@media print {
+    .oc-dados-3d {
+        display: none;
+    }
+}

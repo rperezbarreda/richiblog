@@ -91,3 +91,47 @@ function spawnFireworkParticle(x, y, dx, dy, opciones) {
         particle.remove();
     }, FIREWORK_LIFETIME);
 }
+
+// =========================================
+// TIRAR LAS ESTADÍSTICAS
+// =========================================
+// Cada casilla de estadisticas.dat es un botón: al pulsarlo se tira 1d20
+// y se le suma su modificador, como en una prueba de característica. El
+// d20 rueda por la pantalla con el motor de los dados de mis personajes
+// (scripts/componentes/dados-3d.js), y el resultado se escribe debajo de
+// la tarjeta en un role="status": eso es lo que oye el lector de
+// pantalla, y lo que se ve aunque el sistema pida menos movimiento (que
+// entonces no rueda nada).
+
+initializeTiradasStats();
+
+function initializeTiradasStats() {
+    const salida = document.querySelector("[data-stats-tirada]");
+    const botones = document.querySelectorAll(".stat-box[data-tirada]");
+    if (!salida || botones.length === 0) {
+        return;
+    }
+    botones.forEach((boton) => {
+        boton.addEventListener("click", () => {
+            const mod = parseInt(boton.dataset.tirada, 10) || 0;
+            const nombre = boton.dataset.tiradaNombre || "";
+            const dado = 1 + Math.floor(Math.random() * 20);
+            tirarStatEnPantalla(dado);
+            salida.textContent = textoDeTiradaStat(nombre, dado, mod);
+        });
+    });
+}
+
+function textoDeTiradaStat(nombre, dado, mod) {
+    const total = dado + mod;
+    const signo = mod < 0 ? " − " + Math.abs(mod) : " + " + mod;
+    const coletilla = dado === 20 ? " ¡crítico!" : dado === 1 ? " pifia…" : "";
+    return `${nombre}: ${dado}${mod ? signo : ""} = ${total}.${coletilla}`;
+}
+
+function tirarStatEnPantalla(dado) {
+    if (!window.ocDados3d || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+    window.ocDados3d.lanzar([{ caras: 20, valor: dado }], "tema");
+}

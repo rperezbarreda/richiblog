@@ -195,41 +195,39 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 22px;
-}
-.est-mandos-label {
-    color: var(--muted);
-    font-family: var(--fuente-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    gap: 12px 16px;
 }
 .est-busca {
-    flex: 1 1 280px;
+    position: relative;
+    flex: 0 1 260px;
     display: flex;
-    align-items: center;
-    gap: 10px;
 }
-.est-busca input,
-.est-selects select {
-    min-width: 0;
-    padding: 8px 12px;
-    background: var(--purple);
-    border: var(--grosor) solid var(--muted);
-    border-radius: var(--radio);
-    color: var(--white);
-    font-family: var(--fuente-mono);
-    font-size: 0.8125rem;
+.est-busca-lupa {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
 }
 .est-busca input {
     flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 14px 7px 38px;
+    background: var(--purple);
+    border: var(--grosor) solid var(--muted);
+    border-radius: 999px;
+    color: var(--white);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
 }
 .est-busca input::placeholder {
     color: var(--muted);
     opacity: 1;
 }
-.est-busca input:focus-visible,
-.est-selects select:focus-visible {
+.est-busca input:focus-visible {
     outline: 2px solid var(--yellow);
     outline-offset: 2px;
     border-color: var(--yellow);
@@ -238,16 +236,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-}
-.est-selects {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-.est-selects label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 .est-anyo,
 .est-tipo {
@@ -273,12 +261,6 @@
 .est-tipo:focus-visible {
     outline: 2px solid var(--yellow);
     outline-offset: 3px;
-}
-.est-cuenta {
-    margin: -12px 0 0;
-    color: var(--muted);
-    font-family: var(--fuente-mono);
-    font-size: 0.75rem;
 }
 .est-baldas {
     display: flex;
