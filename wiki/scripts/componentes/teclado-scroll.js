@@ -104,6 +104,11 @@ function buscarPagina() {
     // La caja con scroll más grande que haya dentro: la del texto.
     let mejor = null;
     principal.querySelectorAll("*").forEach((nodo) => {
+        // (Lo de dentro de un dibujo SVG no se desplaza nunca, y medirlo
+        // cuesta: el mapamundi tiene miles de cosas.)
+        if (nodo instanceof SVGElement) {
+            return;
+        }
         if (!puedeDesplazarse(nodo)) {
             return;
         }
@@ -181,6 +186,10 @@ function marcarCajas() {
         }
     });
     principal.querySelectorAll("*").forEach((zona) => {
+        // (Ver buscarPagina: lo de dentro de un SVG, fuera.)
+        if (zona instanceof SVGElement) {
+            return;
+        }
         if (zona === tecladoMarcada || zona.hasAttribute("data-teclado-marca")) {
             return;
         }

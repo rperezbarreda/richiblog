@@ -20,7 +20,7 @@
     padding: 7px 10px;
     border: 1px solid var(--muted);
     border-right: 0;
-    border-radius: 0;
+    border-radius: var(--radio);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
@@ -40,7 +40,7 @@
     width: 2.4rem;
     padding: 0;
     border: 1px solid var(--muted);
-    border-radius: 0;
+    border-radius: var(--radio);
     background: var(--purple-lighter);
     color: var(--white);
     font-size: 0.9375rem;
@@ -64,7 +64,7 @@
     left: 0;
     width: 0.68em;
     height: 0.68em;
-    border: 2px solid currentColor;
+    border: var(--grosor) solid currentColor;
     border-radius: 50%;
 }
 

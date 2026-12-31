@@ -87,9 +87,10 @@
     max-width: min(80%, 26rem);
     margin: 0 auto;
     padding: 0.4rem 0.9rem 0.5rem;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     text-align: center;
+    border-radius: var(--radio);
 }
 .linea-era-nombre {
     margin: 0;
@@ -123,11 +124,12 @@
     width: fit-content;
     margin: 0 auto;
     padding: 0.2rem 0.7rem;
-    border: 2px solid var(--muted);
+    border: var(--grosor) solid var(--muted);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.8rem;
+    border-radius: var(--radio);
 }
 .linea-era-fin-texto {
     position: relative;
@@ -220,8 +222,9 @@
     width: calc(var(--linea-eje) - var(--linea-hueco));
     margin-top: -0.95rem;
     padding: 0.45rem 0.75rem 0.6rem;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 .linea-evento.es-derecha .linea-tarjeta {
     margin-left: calc(var(--linea-eje) + var(--linea-hueco));

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aDtzI6QgHfitL7afCewTh/rpYprDOJvupEIYVZKPk8Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+    <!-- ==== TEMA ==== -->
+    <meta name="theme-color" content="#12091c">
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var temas = {
+            "claro": ["light", "#f3e1d6"],
+            "oscuro-puro": ["puro-oscuro", "#000000"],
+            "claro-puro": ["puro-claro", "#ffffff"],
+            "tranquilo": ["tranquilo", "#f2efe9"],
+            "tranquilo-oscuro": ["tranquilo-oscuro", "#1b1e22"],
+            "terminal-verde": ["terminal-verde", "#000000"],
+            "terminal-azul": ["terminal-azul", "#000000"],
+            "terminal-rojo": ["terminal-rojo", "#000000"],
+            "terminal-ambar": ["terminal-ambar", "#000000"]
+          };
+          var guardado = localStorage.getItem("richi-theme");
+          var elegido = temas[guardado];
+          if (!elegido && !guardado &&
+              window.matchMedia("(prefers-color-scheme: light)").matches) {
+            elegido = temas.claro;
+          }
+          if (elegido) {
+            document.documentElement.setAttribute("data-theme", elegido[0]);
+            var barra = document.querySelector('meta[name="theme-color"]');
+            if (barra) { barra.setAttribute("content", elegido[1]); }
+          }
+          if (localStorage.getItem("richi-lateral") === "plegada") {
+            document.documentElement.classList.add("lateral-plegada");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa del Reino de Solazada · Wiki Cralëa</title>
+    <meta name="description" content="Mapa con 12 sitios: Cantón de Piedraspuras, Columna Calcinada, Cordillera de las Cumbres Calcinadas, Cordillera de Piedraspuras, Lispina, Mar de Labros, Marquesado de Setra, Reino de Dreustán…">
+    <link rel="canonical" href="https://richi.blog/wiki/mapamundi/azarasia/reino_de_solazada/mapa_reino_de_solazada.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Wiki Cralëa">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Mapa del Reino de Solazada · Wiki Cralëa">
+    <meta property="og:description" content="Mapa con 12 sitios: Cantón de Piedraspuras, Columna Calcinada, Cordillera de las Cumbres Calcinadas, Cordillera de Piedraspuras, Lispina, Mar de Labros, Marquesado de Setra, Reino de Dreustán…">
+    <meta property="og:url" content="https://richi.blog/wiki/mapamundi/azarasia/reino_de_solazada/mapa_reino_de_solazada.html">
+    <meta property="og:image" content="https://richi.blog/wiki/imagenes/og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El mapamundi de Cralëa">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/x-icon" href="/wiki/imagenes/favicon.ico">
+    <link rel="preload" href="/wiki/tipografias/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- ==== CSS ==== -->
+    <link rel="stylesheet" href="/wiki/estilos/paquete-comun.css?v=91f3513c">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo.css?v=04f1e238">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo-mapa.css?v=8000b8b6">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo.responsive.css?v=bfc68480">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo-mapa.responsive.css?v=1f77ec43">
+    <link rel="stylesheet" href="/wiki/estilos/paquete-cierre.css?v=ce02ade9">
+    <!-- ==== fin del CSS ==== -->
+    <script src="/wiki/ligero/scripts/cargador-scripts.js?v=8811b10f"></script>
+    <!-- ==== JS ==== -->
+    <script defer src="/wiki/scripts/paquete-comun.js?v=a98b9dea"></script>
+    <script defer src="/wiki/ligero/scripts/paginas/mundo-mapa.js?v=793c95e3"></script>
+    <!-- ==== fin del JS ==== -->
+    </head>
+<body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <div id="sidebar-container" data-fragmento="barra-lateral">
+<!-- ==== FRAGMENTO barra-lateral ==== -->
+<header class="mobile-topbar">
+    <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+        <span aria-hidden="true">☰</span>
+        <span class="visually-hidden">Abrir menú</span>
+    </button>
+    <p class="mobile-topbar-title"><span aria-hidden="true">·🜏·</span> WIKI CRALËA</p>
+</header>
+<button class="ajustes-abrir" type="button" data-ajustes-abrir
+        aria-haspopup="dialog">
+    <span class="ajustes-abrir-aa" aria-hidden="true">Aa</span>
+    <span class="ajustes-abrir-texto">ACCESIBILIDAD</span>
+</button>
+
+<dialog class="ajustes" data-ajustes aria-labelledby="ajustes-titulo">
+    <div class="ajustes-barra">
+        <h2 id="ajustes-titulo">accesibilidad.cfg</h2>
+        <button class="ajustes-cerrar" type="button" data-ajustes-cerrar>
+            <svg class="window-btn-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" fill="none"
+                      stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="visually-hidden">Cerrar los ajustes</span>
+        </button>
+    </div>
+
+    <div class="ajustes-cuerpo">
+        <div class="ajustes-fila">
+            <label class="ajustes-nombre" for="ajustes-tamano">tamaño del texto</label>
+            <div class="ajustes-deslizador">
+                <span class="ajustes-aa ajustes-aa-pequena" aria-hidden="true">Aa</span>
+                <input class="ajustes-rango" type="range" id="ajustes-tamano"
+                       min="0" max="4" step="1" value="1"
+                       list="ajustes-tamano-marcas" data-tamano-rango>
+                <datalist id="ajustes-tamano-marcas">
+                    <option value="0"></option>
+                    <option value="1"></option>
+                    <option value="2"></option>
+                    <option value="3"></option>
+                    <option value="4"></option>
+                </datalist>
+                <span class="ajustes-aa ajustes-aa-grande" aria-hidden="true">Aa</span>
+            </div>
+            <p class="ajustes-valor" role="status">
+                <span class="visually-hidden">Texto al </span><span data-tamano-valor>100%</span>
+            </p>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-interlineado-nombre">separación entre líneas</p>
+            <div class="ajustes-mandos" role="group" aria-labelledby="ajustes-interlineado-nombre">
+                <button class="ajustes-opcion" type="button" data-interlineado="" aria-pressed="true">por defecto</button>
+                <button class="ajustes-opcion" type="button" data-interlineado="amplio" aria-pressed="false">amplia</button>
+                <button class="ajustes-opcion" type="button" data-interlineado="muy-amplio" aria-pressed="false">muy amplia</button>
+            </div>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-letra-nombre">la letra</p>
+            <div class="ajustes-mandos" role="group" aria-labelledby="ajustes-letra-nombre">
+                <button class="ajustes-opcion" type="button" data-letra="" aria-pressed="true">por defecto</button>
+                <button class="ajustes-opcion" type="button" data-letra="legible" aria-pressed="false">más legible</button>
+            </div>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-tema-nombre">color de tema</p>
+            <p class="ajustes-grupo-titulo" id="ajustes-tema-leer">para leer</p>
+            <div class="ajustes-mandos ajustes-temas" role="group" aria-labelledby="ajustes-tema-nombre ajustes-tema-leer">
+                <button class="ajustes-opcion" type="button" data-tema="oscuro" aria-pressed="true">
+                    <span class="ajustes-emoji" aria-hidden="true">🌙</span>oscuro</button>
+                <button class="ajustes-opcion" type="button" data-tema="claro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">☀️</span>claro</button>
+                <button class="ajustes-opcion" type="button" data-tema="oscuro-puro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🌑</span>oscuro puro</button>
+                <button class="ajustes-opcion" type="button" data-tema="claro-puro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🌕</span>claro puro</button>
+                <button class="ajustes-opcion" type="button" data-tema="tranquilo-oscuro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🌿</span>tranquilo oscuro</button>
+                <button class="ajustes-opcion" type="button" data-tema="tranquilo" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🍃</span>tranquilo</button>
+            </div>
+
+            <p class="ajustes-grupo-titulo" id="ajustes-tema-adorno">de adorno</p>
+            <div class="ajustes-mandos ajustes-temas" role="group" aria-labelledby="ajustes-tema-nombre ajustes-tema-adorno">
+                <button class="ajustes-opcion" type="button" data-tema="terminal-verde" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🟢</span>terminal verde</button>
+                <button class="ajustes-opcion" type="button" data-tema="terminal-azul" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🔵</span>terminal azul</button>
+                <button class="ajustes-opcion" type="button" data-tema="terminal-rojo" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🔴</span>terminal rojo</button>
+                <button class="ajustes-opcion" type="button" data-tema="terminal-ambar" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🟡</span>terminal ámbar</button>
+            </div>
+            <p class="ajustes-grupo-nota">
+                Estas opciones de consola antigua no respetan el contraste mínimo de
+                accesibilidad, son meramente estéticas.
+            </p>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre">efectos visuales</p>
+            <div class="ajustes-mandos ajustes-mandos-anchos">
+                <button id="cursor-trail-toggle" class="theme-toggle" type="button" aria-pressed="true">
+                    <span class="theme-toggle-icon" aria-hidden="true">✦</span>
+                    <span class="cursor-trail-toggle-text">BRILLITO: ON</span>
+                </button>
+                <button class="theme-toggle" type="button" data-crt-boton aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">▧</span>
+                    <span class="ajustes-crt-texto">FILTRO <abbr title="Cathode Ray Tube: los monitores de tubo de antes, con sus rayas y las esquinas apagadas">CRT</abbr>: <span data-crt-estado>OFF</span></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-movimiento-nombre">animaciones</p>
+            <div class="ajustes-mandos" role="group" aria-labelledby="ajustes-movimiento-nombre">
+                <button class="ajustes-opcion" type="button" data-movimiento="" aria-pressed="true">normal</button>
+                <button class="ajustes-opcion" type="button" data-movimiento="quieto" aria-pressed="false">sin animaciones</button>
+            </div>
+        </div>
+    </div>
+</dialog>
+<div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+<aside class="sidebar" id="sidebar" aria-label="Menú de la wiki">
+    <div class="sidebar-logo">
+        <p><span aria-hidden="true">·🜏·</span> WIKI CRALËA</p>
+    </div>
+    <button id="lateral-plegar" class="lateral-plegar" type="button"
+            aria-expanded="true" aria-controls="sidebar-menu" title="Plegar el menú">
+        <span aria-hidden="true">☰</span>
+        <span class="visually-hidden">Menú</span>
+    </button>
+    <div class="sidebar-top" id="sidebar-menu">
+        <form class="menu-wiki-buscar" role="search" action="/wiki/index.html" method="get">
+            <label class="visually-hidden" for="menu-wiki-q">Buscar en la wiki</label>
+            <input id="menu-wiki-q" name="buscar" type="search" placeholder="buscar…"
+                   autocomplete="off" spellcheck="false">
+            <button type="submit">
+                <span class="buscar-lupa" aria-hidden="true"></span>
+                <span class="visually-hidden">Buscar</span>
+            </button>
+        </form>
+        <nav>
+            <a href="/wiki/index.html">portada</a>
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>el mundo</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/mapamundi/azarasia/azarasia.html">Azarasia</a>
+                    <a href="/wiki/mapamundi/partaria/partaria.html">Partaria</a>
+                    <a href="/wiki/index.html#mundo-archipielagos" data-marca="/wiki/mapamundi/archipielagos/">Archipiélagos</a>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>secciones</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/index.html#seccion-cosmologia" data-marca="/wiki/cosmologia/">cosmología</a>
+                    <a href="/wiki/index.html#seccion-historia" data-marca="/wiki/linea-de-tiempo/">historia</a>
+                    <a href="/wiki/index.html#seccion-lugares" data-marca="/wiki/lugares/azarasia/reino_de_prunia/">lugares</a>
+                    <a href="/wiki/index.html#seccion-religiones" data-marca="/wiki/religiones/panteon/">religiones</a>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>el tiempo</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/linea-de-tiempo/linea_de_tiempo.html">línea de tiempo</a>
+                    <a href="/wiki/utilidades/calendario/el_ciclo_de_los_heraldos.html">calendario</a>
+                    <a href="/wiki/utilidades/calendario/conversor_de_fechas.html">conversor de fechas</a>
+                </div>
+            </div>
+
+            <div class="nav-group open">
+                <button class="nav-toggle" type="button" aria-expanded="true">
+                    <span>mapas</span>
+                    <span class="arrow" aria-hidden="true">−</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/mapa_mapamundi_de_cralea.html">Mapamundi de Cralëa</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/ac_atapec/mapa_ac_atapec.html">Ac&#x27;atapec</a>
+                    <a href="/wiki/mapamundi/partaria/academia_de_rosamica/mapa_academia_de_rosamica.html">Academia de Rosamica</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/ahiu/mapa_ahiu.html">Ahíu</a>
+                    <a href="/wiki/mapamundi/partaria/alianza_de_sepon/mapa_alianza_de_sepon.html">Alianza de Sepón</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/amequeleke/mapa_amequeleke.html">Amequeleke</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/aruta/mapa_aruta.html">Aruta</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/baronia_de_ronco/mapa_baronia_de_ronco.html">Baronía de Ronco</a>
+                    <a href="/wiki/mapamundi/partaria/bosque_de_utalis/mapa_bosque_de_utalis.html">Bosque de Utalis</a>
+                    <a href="/wiki/mapamundi/azarasia/califato_de_jhel_zadir/mapa_califato_de_jhel_zadir.html">Califato de Jhel&#x27;Zadir</a>
+                    <a href="/wiki/mapamundi/azarasia/canton_de_piedraspuras/mapa_canton_de_piedraspuras.html">Cantón de Piedraspuras</a>
+                    <a href="/wiki/mapamundi/partaria/ciudad_santa_de_ablanamaz/mapa_ciudad_santa_de_ablanamaz.html">Ciudad Santa de Ablanamaz</a>
+                    <a href="/wiki/mapamundi/azarasia/condado_de_burcrelle/mapa_condado_de_burcrelle.html">Condado de Burcrelle</a>
+                    <a href="/wiki/mapamundi/archipielagos/confin_de_bodo/mapa_confin_de_bodo.html">Confín de Bodo</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/corona_de_mogla/mapa_corona_de_mogla.html">Corona de Mogla</a>
+                    <a href="/wiki/mapamundi/partaria/coronas_del_viento/mapa_coronas_del_viento.html">Coronas del Viento</a>
+                    <a href="/wiki/mapamundi/archipielagos/islas_de_labros/corte_de_labros/mapa_corte_de_labros.html">Corte de Labros</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/costa_de_vlasquie/mapa_costa_de_vlasquie.html">Costa de Vlasquie</a>
+                    <a href="/wiki/mapamundi/partaria/cumbres_de_ath/mapa_cumbres_de_ath.html">Cumbres de Ath</a>
+                    <a href="/wiki/mapamundi/archipielagos/cuna_de_quimeras/mapa_cuna_de_quimeras.html">Cuna de Quimeras</a>
+                    <a href="/wiki/mapamundi/partaria/custodios_de_parta/mapa_custodios_de_parta.html">Custodios de Parta</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/dominio_de_drul/mapa_dominio_de_drul.html">Dominio de Drul</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/dominio_de_lyca/mapa_dominio_de_lyca.html">Dominio de Lyca</a>
+                    <a href="/wiki/mapamundi/azarasia/dominios_de_bor_korr_el_sanguinario/mapa_dominios_de_bor_korr_el_sanguinario.html">Dominios de Bor&#x27;Korr el Sanguinario</a>
+                    <a href="/wiki/mapamundi/azarasia/emirato_de_adrash/mapa_emirato_de_adrash.html">Emirato de Adrash</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/forja_de_aureb/mapa_forja_de_aureb.html">Forja de Aureb</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/franja_de_turia/mapa_franja_de_turia.html">Franja de Turia</a>
+                    <a href="/wiki/mapamundi/archipielagos/gema_de_antorok/mapa_gema_de_antorok.html">Gema de Antorok</a>
+                    <a href="/wiki/mapamundi/azarasia/gran_condado_de_marturia/mapa_gran_condado_de_marturia.html">Gran Condado de Marturia</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/haluka/mapa_haluka.html">Haluka</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/hokupuko/mapa_hokupuko.html">Hokupuko</a>
+                    <a href="/wiki/mapamundi/partaria/horda_de_rul/mapa_horda_de_rul.html">Horda de Rul</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/horda_de_uspan/mapa_horda_de_uspan.html">Horda de Uspán</a>
+                    <a href="/wiki/mapamundi/azarasia/horda_de_yerzhal/mapa_horda_de_yerzhal.html">Horda de Yerzhal</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/horda_quebrada/mapa_horda_quebrada.html">Horda Quebrada</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html">Imperio de Lezeris</a>
+                    <a href="/wiki/mapamundi/azarasia/imperio_de_nueva_valindra/mapa_imperio_de_nueva_valindra.html">Imperio de Nueva Valindra</a>
+                    <a href="/wiki/mapamundi/partaria/imperio_friscadio/mapa_imperio_friscadio.html">Imperio Friscadio</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/infierno_frondoso/mapa_infierno_frondoso.html">Infierno Frondoso</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_clomania/mapa_isla_de_clomania.html">Isla de Clomania</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/isla_de_serevla/mapa_isla_de_serevla.html">Isla de Serevla</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_telvetia/mapa_isla_de_telvetia.html">Isla de Telvetia</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/itzalcal/mapa_itzalcal.html">Itzalcál</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/kaelova/mapa_kaelova.html">Kaelova</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/kukulna/mapa_kukulna.html">Kukulna</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/liga_de_golota/mapa_liga_de_golota.html">Liga de Golota</a>
+                    <a href="/wiki/mapamundi/partaria/maharato_de_sulkaladesh/mapa_maharato_de_sulkaladesh.html">Maharato de Sulkaladésh</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_acratang/mapa_mandato_de_acratang.html">Mandato de Acratang</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_nisi/mapa_mandato_de_nisi.html">Mandato de Nisi</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_panchan/mapa_mandato_de_panchan.html">Mandato de Panchan</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_taz_ju/mapa_mandato_de_taz_ju.html">Mandato de Taz-Ju</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_zo/mapa_mandato_de_zo.html">Mandato de Zó</a>
+                    <a href="/wiki/mapamundi/azarasia/marca_de_elyarath/mapa_marca_de_elyarath.html">Marca de Elyarath</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/marquesado_de_al_daris/mapa_marquesado_de_al_daris.html">Marquesado de Al-Darís</a>
+                    <a href="/wiki/mapamundi/azarasia/marquesado_de_setra/mapa_marquesado_de_setra.html">Marquesado de Setra</a>
+                    <a href="/wiki/mapamundi/partaria/mercado_de_dao_yeni/mapa_mercado_de_dao_yeni.html">Mercado de Dao-Yeni</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/morada_de_eeli/mapa_morada_de_eeli.html">Morada de Eeli</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/mulz_aka/mapa_mulz_aka.html">Mulz&#x27;aka</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/nahuatzal/mapa_nahuatzal.html">Nahuatzal</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/nalchalcoatl/mapa_nalchalcoatl.html">Nalchalcoatl</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/nalu_ele/mapa_nalu_ele.html">Nalu&#x27;elé</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/nara_mana/mapa_nara_mana.html">Nara-Mana</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/nictebrakka/mapa_nictebrakka.html">Níctebrakka</a>
+                    <a href="/wiki/mapamundi/azarasia/obispado_de_habaza/mapa_obispado_de_habaza.html">Obispado de Habaza</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/ojo_de_aglas/mapa_ojo_de_aglas.html">Ojo de Aglas</a>
+                    <a href="/wiki/mapamundi/azarasia/orden_de_clodia/mapa_orden_de_clodia.html">Orden de Clodia</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/palacio_de_jan/mapa_palacio_de_jan.html">Palacio de Jan</a>
+                    <a href="/wiki/mapamundi/archipielagos/islas_de_labros/paraje_de_agrimar/mapa_paraje_de_agrimar.html">Paraje de Ágrimar</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/paraje_de_cereno/mapa_paraje_de_cereno.html">Paraje de Cereno</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/paramo_de_esnirma/mapa_paramo_de_esnirma.html">Páramo de Esnirma</a>
+                    <a href="/wiki/mapamundi/partaria/paramo_de_parta/mapa_paramo_de_parta.html">Páramo de Parta</a>
+                    <a href="/wiki/mapamundi/archipielagos/paramo_esmeralda/mapa_paramo_esmeralda.html">Páramo Esmeralda</a>
+                    <a href="/wiki/mapamundi/archipielagos/penon_de_mira/mapa_penon_de_mira.html">Peñón de Mira</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/popalola/mapa_popalola.html">Popalola</a>
+                    <a href="/wiki/mapamundi/azarasia/principado_de_lunica/mapa_principado_de_lunica.html">Principado de Lúnica</a>
+                    <a href="/wiki/mapamundi/archipielagos/reino_de_amiel/mapa_reino_de_amiel.html">Reino de Amiel</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_arbenia/reino_de_donotebra/mapa_reino_de_donotebra.html">Reino de Donotebra</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_dreustan/mapa_reino_de_dreustan.html">Reino de Dreustán</a>
+                    <a href="/wiki/mapamundi/partaria/reino_de_kasa/mapa_reino_de_kasa.html">Reino de Kasa</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_neclaverna/mapa_reino_de_neclaverna.html">Reino de Neclaverna</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/reino_de_opalis/mapa_reino_de_opalis.html">Reino de Ópalis</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_oritania/mapa_reino_de_oritania.html">Reino de Oritania</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_prunia/mapa_reino_de_prunia.html">Reino de Prunia</a>
+                    <a class="active" href="/wiki/mapamundi/azarasia/reino_de_solazada/mapa_reino_de_solazada.html" aria-current="page">Reino de Solazada</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_telzaria/mapa_reino_de_telzaria.html">Reino de Telzaria</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/reino_de_yor/mapa_reino_de_yor.html">Reino de Yor</a>
+                    <a href="/wiki/mapamundi/archipielagos/reino_de_zaustilla/mapa_reino_de_zaustilla.html">Reino de Zaustilla</a>
+                    <a href="/wiki/mapamundi/archipielagos/republica_de_tirnael/mapa_republica_de_tirnael.html">República de Tirnael</a>
+                    <a href="/wiki/mapamundi/azarasia/republica_mercantil_de_denatria/mapa_republica_mercantil_de_denatria.html">República Mercantil de Denatria</a>
+                    <a href="/wiki/mapamundi/partaria/ruinas_de_goa/mapa_ruinas_de_goa.html">Ruinas de Goa</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html">Ruinas de Nereth</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/ruinas_de_thalvyr/mapa_ruinas_de_thalvyr.html">Ruinas de Thalvyr</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html">Santo Camino de Kada</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_arbenia/senorio_de_pizaria/mapa_senorio_de_pizaria.html">Señorío de Pizaria</a>
+                    <a href="/wiki/mapamundi/archipielagos/sharvargfell/mapa_sharvargfell.html">Sharvargfell</a>
+                    <a href="/wiki/mapamundi/archipielagos/skarhreim/mapa_skarhreim.html">Skarhreim</a>
+                    <a href="/wiki/mapamundi/azarasia/sultanato_de_doresia/mapa_sultanato_de_doresia.html">Sultanato de Doresia</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/talaiva/mapa_talaiva.html">Talaiva</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/techo_de_az_nu/mapa_techo_de_az_nu.html">Techo de Az&#x27;Nu</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_arbenia/territorios_unidos_de_arbenia/mapa_territorios_unidos_de_arbenia.html">Territorios Unidos de Arbenia</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierra_ciega/mapa_tierra_ciega.html">Tierra Ciega</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierra_de_espectros/mapa_tierra_de_espectros.html">Tierra de Espectros</a>
+                    <a href="/wiki/mapamundi/azarasia/tierras_de_traena/mapa_tierras_de_traena.html">Tierras de Traena</a>
+                    <a href="/wiki/mapamundi/partaria/tierras_reflejadas/mapa_tierras_reflejadas.html">Tierras Reflejadas</a>
+                    <a href="/wiki/mapamundi/archipielagos/tir_na_fae/mapa_tir_na_fae.html">Tir-na-Fae</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_boscalise/mapa_tribu_boscalise.html">Tribu Boscalise</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_gogango/mapa_tribu_gogango.html">Tribu Gogango</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_kranimos/mapa_tribu_kranimos.html">Tribu Kránimos</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_molosgo/mapa_tribu_molosgo.html">Tribu Molosgo</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_ordasco/mapa_tribu_ordasco.html">Tribu Ordasco</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_tuzno/mapa_tribu_tuzno.html">Tribu Tuzno</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_utna/mapa_tribu_utna.html">Tribu Utná</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_vadalacra/mapa_tribu_vadalacra.html">Tribu Vadalacra</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/tzeibalba/mapa_tzeibalba.html">Tzeibalba</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/tzintara/mapa_tzintara.html">Tzintara</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/tzompoc/mapa_tzompoc.html">Tzompoc</a>
+                    <a href="/wiki/mapamundi/archipielagos/ultima_lagrima/mapa_ultima_lagrima.html">Última lágrima</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/uluka/mapa_uluka.html">Uluka</a>
+                    <a href="/wiki/mapamundi/azarasia/union_de_cuerza/mapa_union_de_cuerza.html">Unión de Cuerza</a>
+                    <a href="/wiki/mapamundi/azarasia/union_de_las_cumbres_calcinadas/mapa_union_de_las_cumbres_calcinadas.html">Unión de las Cumbres Calcinadas</a>
+                    <a href="/wiki/mapamundi/partaria/valle_de_utan/mapa_valle_de_utan.html">Valle de Után</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/vanu_reki/mapa_vanu_reki.html">Vanu Reki</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/varamo_a/mapa_varamo_a.html">Varamo&#x27;a</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/yaxch_umekte/mapa_yaxch_umekte.html">Yaxch&#x27;umekte</a>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>herramientas</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/utilidades/diccionario.html">diccionario</a>
+                    <a href="/wiki/utilidades/generador_de_nombres.html">generador de nombres</a>
+                    <a href="/wiki/utilidades/relaciones.html">relaciones</a>
+                    <a href="/wiki/como_se_escribe_esto.html">cómo se escribe esto</a>
+                </div>
+            </div>
+
+        </nav>
+        <p class="menu-wiki-blog"><a href="/"><span aria-hidden="true">← </span>richi.blog</a></p>
+    </div>
+</aside>
+<!-- ==== fin del FRAGMENTO barra-lateral ==== -->
+    </div>
+
+    <main id="main-content" class="es-mapa-entero">
+        <section id="home" class="home mundo-page mundo-mapa-page">
+            <div class="mundo-cabecera">
+                <div class="mundo-migas" role="navigation" aria-label="Dónde estás"><ol><li><a href="/wiki/index.html">Wiki Cralëa</a></li><li><a href="/wiki/index.html#mundo-regiones-titulo">Mapamundi</a></li><li><a href="/wiki/mapamundi/azarasia/azarasia.html">Azarasia</a></li><li><a href="/wiki/mapamundi/azarasia/reino_de_solazada/reino_de_solazada.html">Reino de Solazada</a></li><li aria-current="page">Mapa</li></ol></div>
+                <h1 class="mundo-titulo">Mapa del Reino de Solazada</h1>
+                <p class="mundo-subtitulo">mapa · 12 sitios</p>
+            </div>
+
+            <div class="mapa-caja" data-mapa>
+                <div class="mapa-mandos" data-mapa-mandos><div class="mapa-zoom" role="group" aria-label="Zoom del mapa"><button class="mapa-boton" type="button" data-mapa-menos aria-label="Alejar el mapa">−</button><span class="mapa-zoom-cifra" data-mapa-cifra role="status">100%</span><button class="mapa-boton" type="button" data-mapa-mas aria-label="Acercar el mapa">+</button><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-ajustar>ajustar</button></div><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-leyenda-boton aria-expanded="false" aria-controls="mapa-leyenda" hidden><span aria-hidden="true">📜</span> leyenda</button><div class="mapa-medir" role="group" aria-label="Medir distancias"><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-medir aria-pressed="false" hidden><span aria-hidden="true">📏</span> medir</button><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-medir-borrar hidden>borrar la medida</button><p class="mapa-medida" data-mapa-medida role="status"></p></div><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-ruta-boton aria-pressed="false" hidden><span aria-hidden="true">🧭</span> ruta</button><fieldset class="mapa-capas"><legend class="mapa-capas-titulo">ver</legend><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-regiones checked> regiones</label><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-tramas> marcas de las zonas (olas, árboles…)</label><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-pines checked> pines</label><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-lineas="caminos" checked> caminos</label><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-lineas="rios" checked> ríos</label><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-nombres-naturales checked> nombres de ríos, montes y lagos</label></fieldset><details class="mapa-zonas" data-mapa-zonas hidden><summary class="mapa-capas-titulo">zonas</summary><div class="mapa-zonas-dentro" data-mapa-zonas-dentro></div></details></div>
+
+                <div class="mapa-lienzo" data-mapa-lienzo tabindex="0" role="region"
+                     aria-label="El mapa dibujado. Debajo está en lista todo lo que hay en él.">
+                    <svg class="mapa-svg" data-mapa-pais="{&quot;pagina&quot;: &quot;Reino de Solazada&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-radio="36" data-mapa-escala-px="217.9" data-mapa-escala-distancia="6.49" data-mapa-escala-unidad="km" data-mapa-viaje="{&quot;a pie&quot;: 30, &quot;a caballo&quot;: 50}" data-mapa-terreno="[{&quot;f&quot;:4,&quot;n&quot;:&quot;&quot;,&quot;p&quot;:[1388.7,2072.0,1328.7,2051.0,1272.7,2051.0,1216.7,2071.0,1204.7,2123.0,1228.7,2155.0,1268.7,2147.0,1292.7,2115.0,1356.7,2115.0,1364.7,2075.0]},{&quot;f&quot;:4,&quot;n&quot;:&quot;&quot;,&quot;p&quot;:[1872.6,1291.1,1864.6,1315.1,1880.6,1343.1,1880.6,1371.1,1864.6,1387.1,1788.6,1403.1,1740.6,1467.1,1708.6,1551.1,1676.6,1575.1,1624.7,1591.1,1592.7,1659.0,1592.7,1711.0,1605.8,1740.6,1620.7,1691.0,1668.6,1627.1,1700.6,1635.0,1708.6,1651.0,1740.6,1643.0,1756.6,1547.1,1796.6,1523.1,1812.6,1459.1,1860.6,1411.1,1892.6,1411.1,1924.6,1379.1,1924.6,1363.1,1948.6,1339.1,1972.6,1251.1,1956.6,1235.1,1916.6,1235.1,1900.6,1251.1,1869.1,1248.5]},{&quot;f&quot;:4,&quot;n&quot;:&quot;&quot;,&quot;p&quot;:[900.7,1215.1,892.7,1303.1,936.7,1371.1,976.7,1411.1,1032.7,1423.1,1044.7,1439.1,1112.7,1467.1,1160.7,1467.1,1212.7,1447.1,1216.7,1391.1,1168.7,1331.1,1128.7,1331.1,1116.7,1323.1,1104.7,1295.1,1124.7,1279.1,1128.7,1263.1,1056.7,1183.1,1024.7,1167.1,916.7,1183.1]},{&quot;f&quot;:4,&quot;n&quot;:&quot;&quot;,&quot;p&quot;:[1020.7,1975.0,1016.7,1931.0,992.7,1903.0,976.7,1831.0,640.7,1723.0,616.7,1703.0,552.7,1679.0,480.8,1671.0,456.8,1659.0,412.8,1611.1,408.8,1583.1,364.8,1555.1,336.8,1523.1,340.8,1511.1,380.8,1491.1,388.8,1467.1,388.8,1387.1,372.8,1351.1,316.8,1339.1,284.8,1315.1,221.2,1319.1,228.8,1387.1,204.8,1411.1,204.8,1435.1,228.8,1483.1,204.8,1507.1,204.8,1531.1,236.8,1547.1,284.8,1603.1,404.8,1619.1,452.8,1683.0,468.8,1683.0,508.8,1723.0,564.7,1723.0,580.7,1739.0,580.7,1763.0,636.7,1811.0,708.7,1803.0,820.7,1875.0,892.7,1883.0,948.7,1907.0,964.7,1923.0,964.7,1947.0,1009.2,1986.5]},{&quot;f&quot;:-1,&quot;n&quot;:&quot;&quot;,&quot;p&quot;:[1368.7,955.1,1424.7,999.1,1440.7,1055.1,1392.7,1111.1,1388.7,1167.1,1196.7,1235.1,1116.7,1287.1,1108.7,1307.1,1128.7,1327.1,1228.7,1319.1,1248.7,1303.1,1276.7,1255.1,1356.7,1259.1,1388.7,1275.1,1460.7,1443.1,1480.7,1459.1,1496.7,1459.1,1528.7,1443.1,1552.7,1443.1,1592.7,1419.1,1620.7,1383.1,1616.7,1339.1,1604.7,1315.1,1608.7,1283.1,1624.7,1275.1,1668.6,1279.1,1696.6,1267.1,1748.6,1219.1,1756.6,1183.1,1752.6,1171.1,1696.6,1151.1,1664.6,1107.1,1660.6,1035.1,1668.6,999.1,1576.7,963.1,1500.7,967.1,1436.7,935.1,1392.7,931.1]},{&quot;f&quot;:3,&quot;n&quot;:&quot;&quot;,&quot;p&quot;:[928.7,1571.1,928.7,1611.1,952.7,1643.0,952.7,1671.0,912.7,1719.0,912.7,1759.0,936.7,1787.0,980.7,1799.0,1024.7,1863.0,1060.7,1871.0,1084.7,1891.0,1096.7,1943.0,1140.7,1987.0,1124.7,2051.0,1132.7,2079.0,1152.7,2099.0,1180.7,2107.0,1208.7,2099.0,1212.7,2071.0,1236.7,2051.0,1236.7,2011.0,1288.7,1967.0,1296.7,1939.0,1288.7,1911.0,1268.7,1887.0,1268.7,1863.0,1280.7,1835.0,1304.7,1815.0,1336.7,1811.0,1360.7,1819.0,1380.7,1843.0,1388.7,1891.0,1416.7,1915.0,1452.7,1915.0,1498.4,1933.3,1563.7,1875.0,1564.7,1863.0,1540.7,1835.0,1400.7,1803.0,1380.7,1779.0,1372.7,1731.0,1344.7,1707.0,1296.7,1699.0,1268.7,1671.0,1264.7,1639.0,1288.7,1611.1,1296.7,1583.1,1288.7,1555.1,1268.7,1535.1,1220.7,1531.1,1188.7,1559.1,1152.7,1567.1,1100.7,1599.1,1044.7,1583.1,1000.7,1539.1,960.7,1539.1]},{&quot;f&quot;:4,&quot;n&quot;:&quot;Columna Calcinada&quot;,&quot;p&quot;:[2179.0,0.0,2179.0,1124.3,2148.6,1154.6,2100.6,1250.6,2076.6,1274.6,2044.6,1250.6,1972.7,1250.6,1948.7,1338.6,1924.7,1362.6,1924.7,1378.6,1892.7,1410.6,1860.7,1410.6,1812.7,1458.6,1796.7,1522.3,1756.7,1546.3,1740.7,1642.3,1708.7,1650.3,1700.7,1634.3,1668.7,1626.3,1620.7,1690.3,1605.9,1739.9,1624.7,1782.3,1668.1,1810.9,1708.7,1770.3,1756.7,1762.3,1772.7,1786.3,1844.7,1810.3,1892.7,1874.3,1996.6,1834.3,2164.6,1858.3,2179.0,1843.9,2179.0,0.0]},{&quot;f&quot;:4,&quot;n&quot;:&quot;Cordillera de las Cumbres Calcinadas&quot;,&quot;p&quot;:[2179.0,0.0,2179.0,1844.5,2164.6,1858.9,1996.6,1834.9,1892.6,1874.9,1844.6,1810.9,1772.6,1786.9,1756.6,1762.9,1708.6,1770.9,1660.6,1818.9,1620.7,1834.9,1596.7,1770.9,1620.7,1690.9,1668.6,1626.9,1700.6,1634.9,1708.6,1650.9,1740.6,1642.9,1756.6,1546.9,1796.6,1522.9,1812.6,1459.0,1860.6,1411.0,1892.6,1411.0,1924.6,1379.0,1924.6,1363.0,1948.6,1339.0,1972.6,1251.0,2044.6,1251.0,2076.6,1275.0,2100.6,1251.0,2148.6,1155.0,2179.0,1124.6,2179.0,0.0]},{&quot;f&quot;:4,&quot;n&quot;:&quot;Cordillera de Piedraspuras&quot;,&quot;p&quot;:[0.0,1875.0,118.4,2105.2,209.6,2194.8,284.8,2362.8,303.1,2374.0,1574.2,2374.0,1371.1,2153.2,883.1,1881.3,380.8,1713.3,156.8,1602.9,0.0,1789.7]},{&quot;f&quot;:-1,&quot;n&quot;:&quot;Mar de Labros&quot;,&quot;p&quot;:[0.0,0.0,1476.7,0.0,1476.7,3.2,1436.7,107.2,1444.7,219.2,1476.7,235.2,1444.7,219.2,1420.7,243.2,1420.7,259.2,1348.7,267.2,1340.7,331.1,1292.7,387.1,1324.7,491.1,1292.7,531.1,1252.7,547.1,1252.7,635.1,1196.7,675.1,1116.7,675.1,1092.7,699.1,1092.7,739.1,1076.7,747.1,1076.7,763.1,1028.7,787.1,1020.7,803.1,1020.7,923.0,996.7,955.0,996.7,979.0,956.7,1011.0,916.7,1011.0,900.7,1059.0,844.7,1131.0,748.7,1139.0,732.7,1155.0,724.7,1195.0,684.7,1227.0,620.7,1235.0,596.7,1219.0,548.7,1219.0,484.8,1259.0,452.8,1251.0,428.8,1219.0,372.8,1219.0,284.8,1243.0,276.8,1227.0,268.8,1267.0,276.8,1227.0,236.8,1283.0,220.8,1315.0,124.8,1235.0,92.8,1227.0,68.8,1195.0,44.8,1195.0,4.8,1227.0,0.0,1228.2]}]" data-mapa-red="{&quot;p&quot;:[220.8,1306.9,209.0,1299.1,185.8,1298.3,175.0,1300.7,167.6,1304.1,151.8,1318.1,139.4,1341.5,134.4,1346.3,107.0,1348.9,79.6,1356.2,64.6,1392.0,64.6,1410.2,60.6,1422.6,44.8,1438.4,18.2,1447.4,0.0,1446.8,57.6,1200.5,48.8,1209.1,37.8,1244.3,37.8,1261.7,52.8,1296.5,52.8,1312.3,50.2,1318.9,37.8,1335.5,27.8,1356.2,23.8,1377.8,23.8,1405.0,6.8,1447.0,67.6,1296.5,91.8,1296.5,108.4,1292.3,131.6,1292.3,144.8,1303.1,160.0,1310.9,46.6,2181.8,22.0,2193.4,0.0,2189.6,160.0,1310.8,6.8,1447.0],&quot;a&quot;:[0,1,1,2,2,3,3,4,4,37,5,6,5,37,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,38,15,27,15,38,16,17,17,18,18,19,19,20,20,21,20,28,21,22,22,23,23,24,24,25,25,26,26,27,27,38,28,29,29,30,30,31,31,32,32,33,33,37,34,35,35,36],&quot;t&quot;:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],&quot;s&quot;:[[16,&quot;Lispina&quot;,&quot;s11&quot;],[34,&quot;Ritordano&quot;,&quot;s12&quot;]]}" viewBox="0 0 2179 2374" width="2179" height="2374" style="--mapa-grosor: 2" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g class="mapa-capa" data-mapa-capa="base"><image class="mapa-capa-img" href="/wiki/imagenes/reino-de-solazada_mapa-peque.webp" data-mapa-grande="/wiki/imagenes/reino-de-solazada_mapa.webp" x="0" y="0" width="2179" height="2374" preserveAspectRatio="none"></image></g><defs><pattern id="mapa-trama-vecino" patternUnits="userSpaceOnUse" width="26.38" height="26.38"><path d="M0 26.38 L26.38 0 M-6.59 6.59 L6.59 -6.59 M19.78 32.97 L32.97 19.78" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="1.85" stroke-linecap="round"></path></pattern><pattern id="mapa-trama-lago" patternUnits="userSpaceOnUse" width="26.38" height="26.38"><path d="M1.32 7.91 q3.17 -3.17 6.33 0 t6.33 0 M13.19 20.57 q3.17 -3.17 6.33 0 t6.33 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="1.85" stroke-linecap="round"></path></pattern><pattern id="mapa-trama-mar" patternUnits="userSpaceOnUse" width="26.38" height="26.38"><path d="M1.32 7.91 q3.17 -3.17 6.33 0 t6.33 0 M13.19 20.57 q3.17 -3.17 6.33 0 t6.33 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="1.85" stroke-linecap="round"></path></pattern><pattern id="mapa-trama-bosque" patternUnits="userSpaceOnUse" width="26.38" height="26.38"><path d="M6.59 3.69 l2.9 5.8 l-5.8 0 Z M6.59 9.5 l0 2.11 M19.78 16.88 l2.9 5.8 l-5.8 0 Z M19.78 22.68 l0 2.11" stroke="#1b1020" stroke-opacity="0.55" fill="#1b1020" fill-opacity="0.3" stroke-width="1.85" stroke-linejoin="round"></path></pattern><pattern id="mapa-trama-montana" patternUnits="userSpaceOnUse" width="26.38" height="26.38"><path d="M1.85 10.55 l4.75 -5.8 l4.75 5.8 M15.04 23.74 l4.75 -5.8 l4.75 5.8" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path></pattern></defs><g class="mapa-dibujos"><path class="mapa-dibujo es-zona-bosque" d="M929 1571l0 40,24 32,0 28,-40 48,0 40,24 28,44 12,44 64,36 8,24 20,12 52,44 44,-16 64,8 28,20 20,28 8,28 -8,4 -28,24 -20,0 -40,52 -44,8 -28,-8 -28,-20 -24,0 -24,12 -28,24 -20,32 -4,24 8,20 24,8 48,28 24,36 0,45 18,66 -58,1 -12,-24 -28,-140 -32,-20 -24,-8 -48,-28 -24,-48 -8,-28 -28,-4 -32,24 -28,8 -28,-8 -28,-20 -20,-48 -4,-32 28,-36 8,-52 32,-56 -16,-44 -44,-40 0Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="2"></path><path class="mapa-trama es-zona-bosque" d="M929 1571l0 40,24 32,0 28,-40 48,0 40,24 28,44 12,44 64,36 8,24 20,12 52,44 44,-16 64,8 28,20 20,28 8,28 -8,4 -28,24 -20,0 -40,52 -44,8 -28,-8 -28,-20 -24,0 -24,12 -28,24 -20,32 -4,24 8,20 24,8 48,28 24,36 0,45 18,66 -58,1 -12,-24 -28,-140 -32,-20 -24,-8 -48,-28 -24,-48 -8,-28 -28,-4 -32,24 -28,8 -28,-8 -28,-20 -20,-48 -4,-32 28,-36 8,-52 32,-56 -16,-44 -44,-40 0Z" fill="url(#mapa-trama-bosque)"></path><path class="mapa-dibujo es-zona-lago" d="M1369 955l56 44,16 56,-48 56,-4 56,-192 68,-80 52,-8 20,20 20,100 -8,20 -16,28 -48,80 4,32 16,72 168,20 16,16 0,32 -16,24 0,40 -24,28 -36,-4 -44,-12 -24,4 -32,16 -8,44 4,28 -12,52 -48,8 -36,-4 -12,-56 -20,-32 -44,-4 -72,8 -36,-92 -36,-76 4,-64 -32,-44 -4Z" fill="#3f8fd2" stroke="#3f8fd2" stroke-width="2"></path><path class="mapa-trama es-zona-lago" d="M1369 955l56 44,16 56,-48 56,-4 56,-192 68,-80 52,-8 20,20 20,100 -8,20 -16,28 -48,80 4,32 16,72 168,20 16,16 0,32 -16,24 0,40 -24,28 -36,-4 -44,-12 -24,4 -32,16 -8,44 4,28 -12,52 -48,8 -36,-4 -12,-56 -20,-32 -44,-4 -72,8 -36,-92 -36,-76 4,-64 -32,-44 -4Z" fill="url(#mapa-trama-lago)"></path><path class="mapa-dibujo es-zona-montana" d="M1021 1975l-4 -44,-24 -28,-16 -72,-336 -108,-24 -20,-64 -24,-72 -8,-24 -12,-44 -48,-4 -28,-44 -28,-28 -32,4 -12,40 -20,8 -24,0 -80,-16 -36,-56 -12,-32 -24,-64 4,8 68,-24 24,0 24,24 48,-24 24,0 24,32 16,48 56,120 16,48 64,16 0,40 40,56 0,16 16,0 24,56 48,72 -8,112 72,72 8,56 24,16 16,0 24,44 39Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M1021 1975l-4 -44,-24 -28,-16 -72,-336 -108,-24 -20,-64 -24,-72 -8,-24 -12,-44 -48,-4 -28,-44 -28,-28 -32,4 -12,40 -20,8 -24,0 -80,-16 -36,-56 -12,-32 -24,-64 4,8 68,-24 24,0 24,24 48,-24 24,0 24,32 16,48 56,120 16,48 64,16 0,40 40,56 0,16 16,0 24,56 48,72 -8,112 72,72 8,56 24,16 16,0 24,44 39Z" fill="url(#mapa-trama-montana)"></path><path class="mapa-dibujo es-zona-montana" d="M901 1215l-8 88,44 68,40 40,56 12,12 16,68 28,48 0,52 -20,4 -56,-48 -60,-40 0,-12 -8,-12 -28,20 -16,4 -16,-72 -80,-32 -16,-108 16Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M901 1215l-8 88,44 68,40 40,56 12,12 16,68 28,48 0,52 -20,4 -56,-48 -60,-40 0,-12 -8,-12 -28,20 -16,4 -16,-72 -80,-32 -16,-108 16Z" fill="url(#mapa-trama-montana)"></path><path class="mapa-dibujo es-zona-montana" d="M1873 1291l-8 24,16 28,0 28,-16 16,-76 16,-48 64,-32 84,-32 24,-52 16,-32 68,0 52,13 30,15 -50,48 -64,32 8,8 16,32 -8,16 -96,40 -24,16 -64,48 -48,32 0,32 -32,0 -16,24 -24,24 -88,-16 -16,-40 0,-16 16,-32 -3Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M1873 1291l-8 24,16 28,0 28,-16 16,-76 16,-48 64,-32 84,-32 24,-52 16,-32 68,0 52,13 30,15 -50,48 -64,32 8,8 16,32 -8,16 -96,40 -24,16 -64,48 -48,32 0,32 -32,0 -16,24 -24,24 -88,-16 -16,-40 0,-16 16,-32 -3Z" fill="url(#mapa-trama-montana)"></path><path class="mapa-dibujo es-zona-montana" d="M1389 2072l-60 -21,-56 0,-56 20,-12 52,24 32,40 -8,24 -32,64 0,8 -40Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M1389 2072l-60 -21,-56 0,-56 20,-12 52,24 32,40 -8,24 -32,64 0,8 -40Z" fill="url(#mapa-trama-montana)"></path></g><g class="mapa-formas"><g class="mapa-forma es-zona-mar es-del-mundo" data-mapa-sitio="s1" data-mapa-nombre="Mar de Labros" data-mapa-que="mar" data-mapa-zona="mar"><title>Mar de Labros</title><path d="M0 0l1477 0,0 3,-40 104,8 112,32 16,-32 -16,-24 24,0 16,-72 8,-8 64,-48 56,32 104,-32 40,-40 16,0 88,-56 40,-80 0,-24 24,0 40,-16 8,0 16,-48 24,-8 16,0 120,-24 32,0 24,-40 32,-40 0,-16 48,-56 72,-96 8,-16 16,-8 40,-40 32,-64 8,-24 -16,-48 0,-64 40,-32 -8,-24 -32,-56 0,-88 24,-8 -16,-8 40,8 -40,-40 56,-16 32,-96 -80,-32 -8,-24 -32,-24 0,-40 32,-5 1Z" fill="#2f6fb0" stroke="#2f6fb0" stroke-width="2"></path><path class="mapa-trama es-zona-mar" d="M0 0l1477 0,0 3,-40 104,8 112,32 16,-32 -16,-24 24,0 16,-72 8,-8 64,-48 56,32 104,-32 40,-40 16,0 88,-56 40,-80 0,-24 24,0 40,-16 8,0 16,-48 24,-8 16,0 120,-24 32,0 24,-40 32,-40 0,-16 48,-56 72,-96 8,-16 16,-8 40,-40 32,-64 8,-24 -16,-48 0,-64 40,-32 -8,-24 -32,-56 0,-88 24,-8 -16,-8 40,8 -40,-40 56,-16 32,-96 -80,-32 -8,-24 -32,-24 0,-40 32,-5 1Z" fill="url(#mapa-trama-mar)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/azarasia/canton_de_piedraspuras/mapa_canton_de_piedraspuras.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Cantón de Piedraspuras&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-bandera="/wiki/imagenes/canton_piedraspuras.webp" data-mapa-sitio="s2" data-mapa-nombre="Cantón de Piedraspuras" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Cantón de Piedraspuras</title><path d="M1677 2371l-8 -32,-56 -40,0 -24,-16 -16,-48 -16,-88 0,-96 -96,-8 -32,-64 0,-24 32,-40 8,-24 -32,-56 -8,-80 -40,-32 -64,-72 -64,0 -24,-16 -16,-56 -24,-72 -8,-112 -72,-72 8,-56 -48,0 -24,-16 -16,-56 0,-40 -40,-16 0,-48 -64,-120 -16,-48 -56,-32 -16,-16 8,-16 48,-88 88,-24 56,-61 50,0 113,29 29,-8 64,-21 21,0 41,5 58,16 16,56 16,24 24,8 144,24 32,88 -8,24 24,32 0,16 16,0 3,1396 0Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M1677 2371l-8 -32,-56 -40,0 -24,-16 -16,-48 -16,-88 0,-96 -96,-8 -32,-64 0,-24 32,-40 8,-24 -32,-56 -8,-80 -40,-32 -64,-72 -64,0 -24,-16 -16,-56 -24,-72 -8,-112 -72,-72 8,-56 -48,0 -24,-16 -16,-56 0,-40 -40,-16 0,-48 -64,-120 -16,-48 -56,-32 -16,-16 8,-16 48,-88 88,-24 56,-61 50,0 113,29 29,-8 64,-21 21,0 41,5 58,16 16,56 16,24 24,8 144,24 32,88 -8,24 24,32 0,16 16,0 3,1396 0Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/azarasia/reino_de_dreustan/mapa_reino_de_dreustan.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Reino de Dreustán&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-bandera="/wiki/imagenes/reino_dreustan.webp" data-mapa-sitio="s3" data-mapa-nombre="Reino de Dreustán" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Reino de Dreustán</title><path d="M1477 3l-40 104,8 112,32 16,32 80,32 32,56 16,16 16,40 0,40 56,0 24,-64 56,-8 24,-8 88,-24 32,0 144,40 72,56 16,16 24,0 88,-24 32,0 48,24 56,88 40,0 48,16 16,96 8,16 -16,40 0,16 16,72 0,32 24,24 -24,48 -96,30 -30,0 -1125,-702 0Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M1477 3l-40 104,8 112,32 16,32 80,32 32,56 16,16 16,40 0,40 56,0 24,-64 56,-8 24,-8 88,-24 32,0 144,40 72,56 16,16 24,0 88,-24 32,0 48,24 56,88 40,0 48,16 16,96 8,16 -16,40 0,16 16,72 0,32 24,24 -24,48 -96,30 -30,0 -1125,-702 0Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-montana es-del-mundo" data-mapa-sitio="s4" data-mapa-nombre="Cordillera de Piedraspuras" data-mapa-que="montaña" data-mapa-zona="montana"><title>Cordillera de Piedraspuras</title><path d="M0 1875l118 230,92 90,75 168,18 11,1271 0,-203 -221,-488 -272,-502 -168,-224 -110,-157 187Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M0 1875l118 230,92 90,75 168,18 11,1271 0,-203 -221,-488 -272,-502 -168,-224 -110,-157 187Z" fill="url(#mapa-trama-montana)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/azarasia/sultanato_de_doresia/mapa_sultanato_de_doresia.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Sultanato de Doresia&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-bandera="/wiki/imagenes/sultanato_doresia.webp" data-mapa-sitio="s5" data-mapa-nombre="Sultanato de Doresia" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Sultanato de Doresia</title><path d="M2165 1859l-168 -24,-104 40,-48 -64,-72 -24,-16 -24,-48 8,-48 48,-40 16,-40 40,-24 0,-72 72,-8 40,-32 40,0 24,-16 16,-64 8,-8 40,8 32,96 96,88 0,48 16,16 16,0 24,56 40,8 32,12 3,490 0,0 -530Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2165 1859l-168 -24,-104 40,-48 -64,-72 -24,-16 -24,-48 8,-48 48,-40 16,-40 40,-24 0,-72 72,-8 40,-32 40,0 24,-16 16,-64 8,-8 40,8 32,96 96,88 0,48 16,16 16,0 24,56 40,8 32,12 3,490 0,0 -530Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/azarasia/union_de_las_cumbres_calcinadas/mapa_union_de_las_cumbres_calcinadas.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Unión de las Cumbres Calcinadas&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-bandera="/wiki/imagenes/cumbres_calcinadas.webp" data-mapa-sitio="s6" data-mapa-nombre="Unión de las Cumbres Calcinadas" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Unión de las Cumbres Calcinadas</title><path d="M2149 1155l-48 96,-24 24,-32 -24,-72 0,-24 88,-24 24,0 16,-32 32,-32 0,-48 48,-16 64,-40 24,-16 96,-32 8,-8 -16,-32 -8,-48 64,-24 80,24 64,40 -16,48 -48,48 -8,16 24,72 24,48 64,104 -40,168 24,14 -15,0 -719Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2149 1155l-48 96,-24 24,-32 -24,-72 0,-24 88,-24 24,0 16,-32 32,-32 0,-48 48,-16 64,-40 24,-16 96,-32 8,-8 -16,-32 -8,-48 64,-24 80,24 64,40 -16,48 -48,48 -8,16 24,72 24,48 64,104 -40,168 24,14 -15,0 -719Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-montana es-del-mundo" data-mapa-sitio="s7" data-mapa-nombre="Cordillera de las Cumbres Calcinadas" data-mapa-que="montaña" data-mapa-zona="montana"><title>Cordillera de las Cumbres Calcinadas</title><path d="M2179 0l0 1844,-14 15,-168 -24,-104 40,-48 -64,-72 -24,-16 -24,-48 8,-48 48,-40 16,-24 -64,24 -80,48 -64,32 8,8 16,32 -8,16 -96,40 -24,16 -64,48 -48,32 0,32 -32,0 -16,24 -24,24 -88,72 0,32 24,24 -24,48 -96,30 -30,0 -1125Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M2179 0l0 1844,-14 15,-168 -24,-104 40,-48 -64,-72 -24,-16 -24,-48 8,-48 48,-40 16,-24 -64,24 -80,48 -64,32 8,8 16,32 -8,16 -96,40 -24,16 -64,48 -48,32 0,32 -32,0 -16,24 -24,24 -88,72 0,32 24,24 -24,48 -96,30 -30,0 -1125Z" fill="url(#mapa-trama-montana)"></path></g><a class="mapa-forma es-enlace es-zona-montana es-del-vecino" href="/wiki/lugares/azarasia/union_de_las_cumbres_calcinadas/columna_calcinada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Columna Calcinada&quot;}" data-mapa-sitio="s8" data-mapa-nombre="Columna Calcinada" data-mapa-que="montaña" data-mapa-zona="montana" tabindex="-1"><title>Columna Calcinada</title><path d="M2179 0l0 1124,-30 31,-48 96,-24 24,-32 -24,-72 0,-24 88,-24 24,0 16,-32 32,-32 0,-48 48,-16 63,-40 24,-16 96,-32 8,-8 -16,-32 -8,-48 64,-15 50,19 42,43 29,41 -41,48 -8,16 24,72 24,48 64,104 -40,168 24,14 -14,0 -1844Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M2179 0l0 1124,-30 31,-48 96,-24 24,-32 -24,-72 0,-24 88,-24 24,0 16,-32 32,-32 0,-48 48,-16 63,-40 24,-16 96,-32 8,-8 -16,-32 -8,-48 64,-15 50,19 42,43 29,41 -41,48 -8,16 24,72 24,48 64,104 -40,168 24,14 -14,0 -1844Z" fill="url(#mapa-trama-montana)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/azarasia/marquesado_de_setra/mapa_marquesado_de_setra.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Marquesado de Setra&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-bandera="/wiki/imagenes/marquesado_setra.webp" data-mapa-sitio="s9" data-mapa-nombre="Marquesado de Setra" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Marquesado de Setra</title><path d="M61 1731l24 -56,88 -88,16 -48,16 -8,0 -24,24 -24,-24 -48,0 -24,24 -24,-8 -72,16 -32,32 -16,16 -24,-8 -16,-152 8,-32 -8,-24 -32,-24 0,-40 32,-5 1,0 553Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M61 1731l24 -56,88 -88,16 -48,16 -8,0 -24,24 -24,-24 -48,0 -24,24 -24,-8 -72,16 -32,32 -16,16 -24,-8 -16,-152 8,-32 -8,-24 -32,-24 0,-40 32,-5 1,0 553Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/azarasia/marquesado_de_setra/mapa_marquesado_de_setra.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Marquesado de Setra&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-bandera="/wiki/imagenes/marquesado_setra.webp" data-mapa-sitio="s9" data-mapa-nombre="Marquesado de Setra" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Marquesado de Setra</title><path d="M293 2371l-16 -16,-32 0,-24 -24,-88 8,-24 -32,-8 -144,-24 -24,-56 -16,-16 -16,-5 -58,0 325,293 0Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M293 2371l-16 -16,-32 0,-24 -24,-88 8,-24 -32,-8 -144,-24 -24,-56 -16,-16 -16,-5 -58,0 325,293 0Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/azarasia/marquesado_de_setra/mapa_marquesado_de_setra.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Marquesado de Setra&quot;, &quot;region&quot;: &quot;Azarasia&quot;}" data-mapa-bandera="/wiki/imagenes/marquesado_setra.webp" data-mapa-sitio="s9" data-mapa-nombre="Marquesado de Setra" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Marquesado de Setra</title><path d="M21 1987l8 -64,-29 -29,0 114Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M21 1987l8 -64,-29 -29,0 114Z" fill="url(#mapa-trama-vecino)"></path></a></g><g class="mapa-lineas es-caminos"><path class="mapa-linea es-camino es-del-vecino" d="M221 1307l-12 -8,-23 -1,-11 3,-7 3,-16 14,-13 23,-5 5,-27 3,-27 7,-15 36,0 18,-4 13,-16 15,-27 9,-18 0" stroke-width="4" fill="none"></path><path class="mapa-linea es-sendero es-del-vecino" d="M58 1201l-9 8,-5 3,-6 32,0 18,15 34,0 16,-3 7,-12 16,-10 21,-4 22,0 27,-17 42" stroke-width="4" fill="none"></path><path class="mapa-linea es-sendero es-del-vecino" d="M53 1296l1 -3,14 3,24 0,16 -4,24 0,13 11,15 8" stroke-width="4" fill="none"></path><path class="mapa-linea es-sendero es-del-vecino" d="M47 2182l-25 11,-22 -3" stroke-width="4" fill="none"></path></g><g class="mapa-lineas es-rios"><a class="mapa-linea-sitio es-enlace" href="/wiki/lugares/azarasia/marquesado_de_setra/rio_melo.html" data-mapa-sitio="s10" data-mapa-nombre="Río Melo" data-mapa-que="río" tabindex="-1"><title>Río Melo</title><path class="mapa-linea-toque" d="M325 1761l-36 -2,-44 24,-63 2,-37 -29,-104 -14,16 -25,11 -25,28 -38,73 -79,26 -42,24 -51,-3 -19,-15 -30,0 -17,11 -17,9 -25,1 -23,-4 -23,1 -13,7 -25,39 -27,17 -24,15 -4" stroke-width="16" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M325 1761l-36 -2,-44 24,-28 1" style="stroke-width: 2.3px" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M217 1784l-35 1,-37 -29,-32 -4" style="stroke-width: 3.0px" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M113 1752l-72 -10,16 -25,5 -11" style="stroke-width: 3.7px" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M62 1706l6 -14,28 -38,35 -38" style="stroke-width: 4.4px" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M131 1616l38 -41,26 -42,4 -8" style="stroke-width: 5.1px" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M199 1525l20 -43,-3 -19,-15 -30,0 -14" style="stroke-width: 5.8px" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M201 1419l0 -3,11 -17,9 -25,1 -23,-4 -23,1 -13,1 -5" style="stroke-width: 6.5px" fill="none"></path><path class="mapa-linea es-rio es-del-vecino es-tramo" d="M220 1310l6 -20,39 -27,17 -24,15 -4" style="stroke-width: 7.2px" fill="none"></path></a></g><g class="mapa-nombres-naturales"><path id="mapa-nombre-zona-15" d="M133.81 1021.81 Q522.77 335.51 1267.78 113.78" fill="none"></path><text class="mapa-nombre-natural es-zona-mar" font-size="107.91" stroke-width="17.27" letter-spacing="16.19" dominant-baseline="central"><textPath href="#mapa-nombre-zona-15" startOffset="50%" text-anchor="middle">Mar de Labros</textPath></text><path id="mapa-nombre-zona-14" d="M179.34 1891.95 Q751.99 2187.01 1390.66 2286.54" fill="none"></path><text class="mapa-nombre-natural es-zona-montana" font-size="107.91" stroke-width="17.27" letter-spacing="6.76" dominant-baseline="central" dy="-62.05"><textPath href="#mapa-nombre-zona-14" startOffset="50%" text-anchor="middle">Cordillera de</textPath></text><text class="mapa-nombre-natural es-zona-montana" font-size="107.91" stroke-width="17.27" letter-spacing="6.76" dominant-baseline="central" dy="62.05"><textPath href="#mapa-nombre-zona-14" startOffset="50%" text-anchor="middle">Piedraspuras</textPath></text><path id="mapa-nombre-zona-16" d="M1919.68 1647.16 Q2308.14 991.2 2179.32 231.75" fill="none"></path><text class="mapa-nombre-natural es-zona-montana es-del-vecino" font-size="17.94" stroke-width="2.87" letter-spacing="2.69" dominant-baseline="central"><textPath href="#mapa-nombre-zona-16" startOffset="50%" text-anchor="middle">Columna Calcinada</textPath></text><path id="mapa-nombre-rio-0" d="M66.73 1694.94 Q131.85 1616.95 192.98 1536.3" fill="none"></path><text class="mapa-nombre-natural es-rio es-del-vecino" font-size="33.91" stroke-width="5.43" dy="-18.65"><textPath href="#mapa-nombre-rio-0" startOffset="50%" text-anchor="middle">Río Melo</textPath></text></g><g class="mapa-pines" data-mapa-radio="36"><a class="mapa-pin es-enlace con-tipo es-puerto es-del-vecino" href="/wiki/lugares/azarasia/marquesado_de_setra/lispina.html" data-mapa-sitio="s11" data-mapa-nombre="Lispina" data-mapa-que="puerto" transform="translate(57.59,1200.53)" data-mapa-xy="57.59,1200.53" tabindex="-1"><title>Lispina</title><path class="mapa-pin-bola" d="M13.23 -31.93 L31.93 -13.23 L31.93 13.23 L13.23 31.93 L-13.23 31.93 L-31.93 13.23 L-31.93 -13.23 L-13.23 -31.93 Z" stroke-width="2"></path><text class="mapa-pin-letra" x="0" y="0" font-size="34.2" text-anchor="middle" dominant-baseline="central">⚓︎</text><text class="mapa-pin-nombre es-de-cerca" x="50.4" y="0" font-size="37.8" stroke-width="10.08" dominant-baseline="central">Lispina</text></a><a class="mapa-pin es-enlace con-tipo es-pueblo es-del-vecino" href="/wiki/lugares/azarasia/marquesado_de_setra/ritordano.html" data-mapa-sitio="s12" data-mapa-nombre="Ritordano" data-mapa-que="pueblo" transform="translate(46.6,2181.81)" data-mapa-xy="46.6,2181.81" tabindex="-1"><title>Ritordano</title><circle class="mapa-pin-bola" cx="0" cy="0" r="19.8" stroke-width="2"></circle><text class="mapa-pin-nombre es-de-cerca" x="50.4" y="0" font-size="37.8" stroke-width="10.08" dominant-baseline="central">Ritordano</text></a></g><g class="mapa-escala"><rect class="mapa-escala-fondo" x="47.35" y="2258.97" width="350.21" height="26.11"></rect><rect class="mapa-escala-clara" x="54.48" y="2266.09" width="167.98" height="11.87"></rect><rect class="mapa-escala-oscura" x="222.46" y="2266.09" width="167.98" height="11.87"></rect><text class="mapa-escala-cifra" x="54.48" y="2247.1" font-size="39.57" stroke-width="7.91">10 km</text></g></svg>
+                </div>
+
+                <div class="mapa-leyenda" id="mapa-leyenda" data-mapa-leyenda><h2 class="mapa-sitios-titulo" id="mapa-leyenda-titulo">Leyenda</h2><ul><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="-15 -15 30 30" width="34" height="34" focusable="false"><g class="mapa-pin con-tipo es-pueblo"><circle class="mapa-pin-bola" cx="0" cy="0" r="6.33" stroke-width="2"></circle></g></svg></span>pueblo</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="-15 -15 30 30" width="34" height="34" focusable="false"><g class="mapa-pin con-tipo es-puerto"><path class="mapa-pin-bola" d="M4.22 -10.2 L10.2 -4.22 L10.2 4.22 L4.22 10.2 L-4.22 10.2 L-10.2 4.22 L-10.2 -4.22 L-4.22 -10.2 Z" stroke-width="2"></path><text class="mapa-pin-letra" x="0" y="0" font-size="10.92" text-anchor="middle" dominant-baseline="central">⚓︎</text></g></svg></span>puerto</li><li><span class="mapa-leyenda-marca linea es-camino" aria-hidden="true"></span>camino principal</li><li><span class="mapa-leyenda-marca linea es-sendero" aria-hidden="true"></span>sendero</li><li><span class="mapa-leyenda-marca linea es-rio" aria-hidden="true"></span>río</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-3" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0 12 L12 0 M-3 3 L3 -3 M9 15 L15 9" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="0.84" stroke-linecap="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-vecino" x="1" y="1" width="32" height="20" fill="#9a8fb0"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-3)"></rect></svg></span>país vecino</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-4" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0.6 3.6 q1.44 -1.44 2.88 0 t2.88 0 M6 9.36 q1.44 -1.44 2.88 0 t2.88 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="0.84" stroke-linecap="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-lago" x="1" y="1" width="32" height="20" fill="#3f8fd2"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-4)"></rect></svg></span>lago</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-5" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0.6 3.6 q1.44 -1.44 2.88 0 t2.88 0 M6 9.36 q1.44 -1.44 2.88 0 t2.88 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="0.84" stroke-linecap="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-mar" x="1" y="1" width="32" height="20" fill="#2f6fb0"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-5)"></rect></svg></span>mar</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-6" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M3 1.68 l1.32 2.64 l-2.64 0 Z M3 4.32 l0 0.96 M9 7.68 l1.32 2.64 l-2.64 0 Z M9 10.32 l0 0.96" stroke="#1b1020" stroke-opacity="0.55" fill="#1b1020" fill-opacity="0.3" stroke-width="0.84" stroke-linejoin="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-bosque" x="1" y="1" width="32" height="20" fill="#2e7d32"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-6)"></rect></svg></span>bosque</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-7" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0.84 4.8 l2.16 -2.64 l2.16 2.64 M6.84 10.8 l2.16 -2.64 l2.16 2.64" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="0.84" stroke-linecap="round" stroke-linejoin="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-montana" x="1" y="1" width="32" height="20" fill="#8d6e63"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-7)"></rect></svg></span>montaña</li></ul><p class="mapa-escala-texto">Escala: la barra de abajo a la izquierda del mapa mide 10 km. De viaje se hacen a pie 30 km al día, a caballo 50 km al día.</p></div>
+            </div>
+
+            <p class="mapa-ayuda">
+                La rueda del ratón acerca y aleja; se arrastra con el dedo
+                o con el ratón. Con el teclado: las flechas lo mueven y
+                <kbd>+</kbd> y <kbd>−</kbd> acercan y alejan.
+            </p>
+
+            <nav class="mapa-sitios" aria-labelledby="mapa-sitios-titulo"><h2 class="mapa-sitios-titulo" id="mapa-sitios-titulo">Lo que hay en el mapa</h2><ul class="mapa-sitios-lista"><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/canton_de_piedraspuras/mapa_canton_de_piedraspuras.html" data-mapa-sitio="s2"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Cantón de Piedraspuras</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/canton_de_piedraspuras/canton_de_piedraspuras.html" data-mapa-sitio="s2"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Cantón de Piedraspuras</span><span class="mapa-sitio-nota">país vecino</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/lugares/azarasia/union_de_las_cumbres_calcinadas/columna_calcinada.html" data-mapa-sitio="s8"><span class="mapa-sitio-color" style="--mapa-color: #8d6e63" aria-hidden="true"></span><span class="mapa-sitio-nombre">Columna Calcinada</span><span class="mapa-sitio-nota">montaña</span></a></li><li class="mapa-sitio-item"><span class="mapa-sitio" data-mapa-sitio="s7"><span class="mapa-sitio-color" style="--mapa-color: #8d6e63" aria-hidden="true"></span><span class="mapa-sitio-nombre">Cordillera de las Cumbres Calcinadas</span><span class="mapa-sitio-nota">montaña</span></span></li><li class="mapa-sitio-item"><span class="mapa-sitio" data-mapa-sitio="s4"><span class="mapa-sitio-color" style="--mapa-color: #8d6e63" aria-hidden="true"></span><span class="mapa-sitio-nombre">Cordillera de Piedraspuras</span><span class="mapa-sitio-nota">montaña</span></span></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/lugares/azarasia/marquesado_de_setra/lispina.html" data-mapa-sitio="s11"><span class="mapa-sitio-icono" aria-hidden="true">⚓</span><span class="mapa-sitio-nombre">Lispina</span><span class="mapa-sitio-nota">puerto</span></a></li><li class="mapa-sitio-item"><span class="mapa-sitio" data-mapa-sitio="s1"><span class="mapa-sitio-color" style="--mapa-color: #2f6fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Mar de Labros</span><span class="mapa-sitio-nota">mar</span></span></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/marquesado_de_setra/mapa_marquesado_de_setra.html" data-mapa-sitio="s9"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Marquesado de Setra</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/marquesado_de_setra/marquesado_de_setra.html" data-mapa-sitio="s9"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Marquesado de Setra</span><span class="mapa-sitio-nota">país vecino</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/reino_de_dreustan/mapa_reino_de_dreustan.html" data-mapa-sitio="s3"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Reino de Dreustán</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/reino_de_dreustan/reino_de_dreustan.html" data-mapa-sitio="s3"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Reino de Dreustán</span><span class="mapa-sitio-nota">país vecino</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/lugares/azarasia/marquesado_de_setra/rio_melo.html" data-mapa-sitio="s10"><span class="mapa-sitio-icono" aria-hidden="true">〰</span><span class="mapa-sitio-nombre">Río Melo</span><span class="mapa-sitio-nota">río</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/lugares/azarasia/marquesado_de_setra/ritordano.html" data-mapa-sitio="s12"><span class="mapa-sitio-icono" aria-hidden="true">●</span><span class="mapa-sitio-nombre">Ritordano</span><span class="mapa-sitio-nota">pueblo</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/sultanato_de_doresia/mapa_sultanato_de_doresia.html" data-mapa-sitio="s5"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Sultanato de Doresia</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/sultanato_de_doresia/sultanato_de_doresia.html" data-mapa-sitio="s5"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Sultanato de Doresia</span><span class="mapa-sitio-nota">país vecino</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/union_de_las_cumbres_calcinadas/mapa_union_de_las_cumbres_calcinadas.html" data-mapa-sitio="s6"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Unión de las Cumbres Calcinadas</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/azarasia/union_de_las_cumbres_calcinadas/union_de_las_cumbres_calcinadas.html" data-mapa-sitio="s6"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Unión de las Cumbres Calcinadas</span><span class="mapa-sitio-nota">país vecino</span></a></li></ul></nav>
+
+            <a class="mundo-volver mundo-volver-abajo" href="/wiki/mapamundi/azarasia/reino_de_solazada/reino_de_solazada.html">← volver a Reino de Solazada</a>
+        </section>
+    </main>
+</body>
+</html>

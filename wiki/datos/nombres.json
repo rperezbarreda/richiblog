@@ -128,6 +128,7 @@
                 "Ablanamaz",
                 "Ath",
                 "Parta",
+                "Rul",
                 "Friscadio",
                 "Maharato",
                 "Sulkaladésh",
@@ -153,9 +154,11 @@
         {
             "nombre": "Tierras Encantadas",
             "ejemplos": [
+                "Drul",
                 "Turia",
                 "Uspán",
                 "Lezeris",
+                "Serevla",
                 "Golota",
                 "Aglas",
                 "Jan",

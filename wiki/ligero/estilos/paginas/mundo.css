@@ -65,7 +65,7 @@
 }
 .mundo-articulo h2 {
     padding-bottom: 6px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     font-size: 1.25rem;
     text-transform: uppercase;
 }
@@ -113,7 +113,8 @@
     overflow-x: auto;
     padding: 14px 16px;
     background: var(--purple-lighter);
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 .mundo-articulo pre code {
     padding: 0;
@@ -122,13 +123,14 @@
 .mundo-articulo hr {
     height: 0;
     border: 0;
-    border-top: 2px solid var(--border);
+    border-top: var(--grosor) solid var(--border);
 }
 .mundo-img {
     max-width: 100%;
     height: auto;
     display: block;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 .mundo-ampliar {
     display: block;
@@ -246,7 +248,7 @@ html:not(.js) .mundo-spoiler {
 .mundo-notas {
     margin-top: 2em;
     padding-top: 1em;
-    border-top: 2px solid var(--border);
+    border-top: var(--grosor) solid var(--border);
     color: var(--muted);
     font-size: 0.9375rem;
 }
@@ -256,8 +258,9 @@ html:not(.js) .mundo-spoiler {
 }
 .mundo-insercion {
     padding: 14px 16px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 .mundo-insercion.es-borderless {
     padding: 0;
@@ -308,8 +311,9 @@ html:not(.js) .mundo-spoiler {
     height: auto;
     aspect-ratio: 3 / 2;
     object-fit: contain;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple);
+    border-radius: var(--radio);
 }
 .mundo-emblema figcaption {
     margin-top: 4px;
@@ -351,12 +355,13 @@ html:not(.js) .mundo-spoiler {
     width: 2.2rem;
     height: 2.2rem;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .mundo-carrusel-flecha:hover,
 .mundo-carrusel-flecha:focus-visible {
@@ -368,8 +373,9 @@ html:not(.js) .mundo-spoiler {
     outline-offset: 2px;
 }
 .mundo-contenido {
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--surface);
+    border-radius: var(--radio);
 }
 @media (min-width: 861px) {
     .mundo-contenido {
@@ -380,7 +386,7 @@ html:not(.js) .mundo-spoiler {
         width: min(17rem, 30vw);
         max-height: 60vh;
         overflow-y: auto;
-        box-shadow: 4px 4px 0 var(--yellow);
+        box-shadow: var(--sombra);
     }
 }
 .mundo-contenido-plegable {
@@ -480,8 +486,9 @@ html:not(.js) .mundo-spoiler {
     min-width: 0;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .mundo-ficha-titulo {
     position: absolute;
@@ -515,7 +522,8 @@ html:not(.js) .mundo-spoiler {
     width: 100%;
     height: auto;
     display: block;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 .mundo-ficha-que {
     margin: 0 0 12px;
@@ -591,11 +599,12 @@ html:not(.js) .mundo-spoiler {
 }
 .mundo-etiqueta {
     padding: 2px 10px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .mundo-etiqueta:hover,
 .mundo-etiqueta:focus-visible {
@@ -615,7 +624,7 @@ html:not(.js) .mundo-spoiler {
     scrollbar-gutter: auto;
     margin-top: 0;
     padding: 14px 0 0;
-    border-top: 2px solid var(--border);
+    border-top: var(--grosor) solid var(--border);
 }
 .mundo-backlinks .mundo-enlace {
     display: inline;
@@ -653,11 +662,12 @@ html:not(.js) .mundo-spoiler {
     align-items: center;
     align-self: flex-start;
     padding: 8px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .mundo-volver:hover,
 .mundo-volver:focus-visible {
@@ -733,11 +743,12 @@ html:not(.js) .mundo-spoiler {
 .mundo-azar {
     margin-left: 6px;
     padding: 2px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font: inherit;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .mundo-azar:hover,
 .mundo-azar:focus-visible {
@@ -841,13 +852,14 @@ html:not(.js) .mundo-spoiler {
     width: 100%;
     height: 100%;
     padding: 14px 16px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 4px 4px 0 var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
     font: inherit;
     text-align: left;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .mundo-seccion:hover,
 .mundo-seccion:focus-visible {
@@ -896,13 +908,27 @@ html:not(.js) .mundo-spoiler {
 .mundo-seccion-parte {
     display: block;
 }
+.mundo-seccion-parte.es-pais {
+    margin: 8px 0 8px 16px;
+}
+.mundo-seccion-parte.es-pais > .mundo-seccion-parte-cabecera {
+    border-bottom-width: 1px;
+}
+.mundo-lugares-clase {
+    margin: 10px 0 4px;
+    color: var(--yellow);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
 .mundo-seccion-parte-cabecera {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 10px;
     padding: 4px 4px 6px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     cursor: pointer;
     list-style: none;
     scroll-margin-top: 8px;
@@ -981,16 +1007,18 @@ html:not(.js) .mundo-spoiler {
     display: block;
     height: 100%;
     padding: 10px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple-lighter);
     color: var(--white);
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .mundo-parte-enlace-img {
     display: block;
     width: 100%;
     height: auto;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 .mundo-parte-enlace-texto {
     display: flex;
@@ -1041,7 +1069,7 @@ html:not(.js) .mundo-spoiler {
 .mundo-regiones-titulo {
     margin: 0;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 1rem;
@@ -1054,9 +1082,10 @@ html:not(.js) .mundo-spoiler {
     flex-direction: column;
     gap: 4px;
     padding: 10px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     color: var(--white);
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .mundo-vista:hover,
 .mundo-vista:focus-visible {
@@ -1185,7 +1214,7 @@ html:not(.js) .mundo-spoiler {
     width: 12px;
     height: 12px;
     margin-left: -6px;
-    border: 2px solid var(--muted);
+    border: var(--grosor) solid var(--muted);
     border-radius: 50%;
     background: var(--yellow);
 }
@@ -1293,7 +1322,7 @@ html:not(.js) .mundo-spoiler {
     gap: 2px 10px;
     margin: 0;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 1rem;
@@ -1457,10 +1486,11 @@ html:not(.js) .mundo-spoiler {
     flex-direction: column;
     gap: 3px;
     padding: 12px 14px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple-lighter);
     color: var(--white);
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .mundo-item:hover,
 .mundo-item:focus-visible {
@@ -1508,13 +1538,14 @@ html:not(.js) .mundo-spoiler {
     width: 2rem;
     height: 2rem;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font: inherit;
     font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .mundo-cal-flecha:hover,
 .mundo-cal-flecha:focus-visible {
@@ -1582,7 +1613,8 @@ html:not(.js) .mundo-spoiler {
     color: var(--yellow);
 }
 .mundo-cal-dia.es-hoy {
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 .mundo-cal-marca {
     position: absolute;
@@ -1651,18 +1683,20 @@ html:not(.js) .mundo-spoiler {
     vertical-align: middle;
     width: 12px;
     height: 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 .mundo-cal-globo {
     position: absolute;
     z-index: 3;
     width: min(18rem, calc(100% - 12px));
     padding: 8px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     text-align: left;
     pointer-events: none;
+    border-radius: var(--radio);
 }
 .mundo-cal-globo[hidden] {
     display: none;
@@ -1701,8 +1735,9 @@ html:not(.js) .mundo-spoiler {
     flex-direction: column;
     gap: 2px;
     padding: 10px 14px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     border-left: 4px solid var(--yellow);
+    border-radius: var(--radio);
 }
 .mundo-subraza-nombre {
     color: var(--yellow);
@@ -1759,7 +1794,7 @@ html:not(.js) .mundo-spoiler {
     left: -1.2em;
     top: 1.05em;
     width: 0.9em;
-    border-top: 2px solid var(--border);
+    border-top: var(--grosor) solid var(--border);
 }
 .mundo-arbol-nodo {
     display: inline-block;
@@ -1795,7 +1830,8 @@ html:not(.js) .mundo-spoiler {
 .mundo-familia-persona {
     margin: 0;
     padding: 6px 12px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 .mundo-familia-persona.es-yo {
     border-color: var(--yellow);
@@ -1871,7 +1907,8 @@ html:not(.js) .mundo-spoiler {
 }
 .mundo-navbox {
     margin: 24px 0 8px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 .mundo-navbox-titulo {
     margin: 0;
@@ -1911,6 +1948,36 @@ html:not(.js) .mundo-spoiler {
 .mundo-navbox strong {
     color: var(--white);
 }
+.mundo-navbox-fila {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, max-content) 1fr;
+    align-items: baseline;
+    border-top: 1px solid var(--border);
+}
+.mundo-navbox-fila:first-of-type {
+    border-top: 0;
+}
+.mundo-navbox-grupo,
+.mundo-articulo .mundo-navbox-grupo {
+    margin: 0;
+    padding: 12px 0 12px 14px;
+    border: 0;
+    color: var(--muted);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+@media (max-width: 40rem) {
+    .mundo-navbox-fila {
+        grid-template-columns: 1fr;
+    }
+    .mundo-navbox-grupo,
+    .mundo-articulo .mundo-navbox-grupo {
+        padding-bottom: 0;
+    }
+}
 .mundo-navbox-bandera {
     width: 24px;
     height: 16px;
@@ -1929,13 +1996,29 @@ html:not(.js) .mundo-spoiler {
 .mundo-relaciones-svg .rel-aliados,
 .rel-muestra.rel-aliados {
     stroke: var(--yellow);
-    border-top: 3px solid var(--yellow);
+    border-top: var(--grosor) solid var(--yellow);
 }
 .mundo-relaciones-svg .rel-enemigos,
 .rel-muestra.rel-enemigos {
     stroke: var(--white);
     stroke-dasharray: 8 6;
     border-top: 3px dashed var(--white);
+}
+.mundo-relaciones-svg .rel-union,
+.rel-muestra.rel-union {
+    stroke: var(--yellow);
+    stroke-dasharray: 1 7;
+    stroke-linecap: round;
+    border-top: 3px dotted var(--yellow);
+}
+.mundo-relaciones-svg .rel-vasallo,
+.rel-muestra.rel-vasallo {
+    stroke: var(--white);
+    stroke-dasharray: 18 6;
+    border-top: 3px double var(--white);
+}
+.mundo-relaciones-svg .rel-flecha path {
+    fill: var(--white);
 }
 .mundo-relaciones-svg circle {
     fill: var(--yellow);
@@ -1976,7 +2059,8 @@ html:not(.js) .mundo-spoiler {
 .mundo-nombres {
     margin: 0 0 1.5em;
     padding: 16px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 .mundo-pieza-form {
     display: flex;
@@ -2000,10 +2084,11 @@ html:not(.js) .mundo-spoiler {
 .mundo-pieza-control {
     min-height: 2.6rem;
     padding: 6px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font: inherit;
+    border-radius: var(--radio);
 }
 .mundo-pieza-control:focus-visible,
 .mundo-pieza-boton:focus-visible {
@@ -2019,12 +2104,13 @@ input.mundo-pieza-control[type="search"] {
 .mundo-pieza-boton {
     min-height: 2.6rem;
     padding: 6px 16px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .mundo-pieza-boton:hover {
     background: var(--purple);
@@ -2096,7 +2182,7 @@ input.mundo-pieza-control[type="search"] {
     margin: 0;
     padding-top: 10px;
     padding-bottom: 10px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     background: var(--purple);
 }
 .mundo-cronologia {
@@ -2121,7 +2207,7 @@ input.mundo-pieza-control[type="search"] {
     left: -25px;
     width: 10px;
     height: 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: var(--purple);
 }
@@ -2190,7 +2276,7 @@ input.mundo-pieza-control[type="search"] {
     appearance: none;
     width: 100%;
     height: 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 0;
     background: transparent;
     color: var(--yellow);
@@ -2243,13 +2329,14 @@ input.mundo-pieza-control[type="search"] {
     width: max-content;
     max-width: min(22rem, calc(100vw - 16px));
     padding: 12px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
-    box-shadow: 4px 4px 0 var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
     font-size: 0.9375rem;
     line-height: 1.5;
     pointer-events: none;
+    border-radius: var(--radio);
 }
 .mundo-globo-imagen {
     flex: 0 0 auto;
@@ -2327,13 +2414,14 @@ input.mundo-pieza-control[type="search"] {
     gap: 10px;
     min-height: 48px;
     padding: 10px 18px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
-    box-shadow: 4px 4px 0 var(--purple-lighter);
+    box-shadow: var(--sombra);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 0.9375rem;
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .mundo-su-mapa-enlace:hover,
 .mundo-su-mapa-enlace:focus-visible {

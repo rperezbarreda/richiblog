@@ -95,7 +95,7 @@
     height: 48px;
     margin: 0;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     box-shadow: 0 0 0 3px var(--purple);
     /* Opaco: el borde de la barra pasa por debajo y no tiene que verse a
        través del botón. */
@@ -104,6 +104,7 @@
     font-size: 1.35rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .lateral-plegar:hover,
@@ -176,7 +177,7 @@ nav a {
        dos líneas en vez de salirse y quedar cortada a medias. */
     overflow-wrap: break-word;
     padding: 6px 10px 6px 1.15rem;
-    border-radius: 0;
+    border-radius: var(--radio);
     color: var(--muted);
     text-decoration: none;
     font-family: var(--fuente-mono);
@@ -225,7 +226,7 @@ nav a.active::before {
     width: 100%;
     box-sizing: border-box;
     padding: 6px 10px 6px 1.15rem;
-    border-radius: 0;
+    border-radius: var(--radio);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -257,7 +258,7 @@ nav a.active::before {
     width: 1.3rem;
     height: 1.3rem;
     flex-shrink: 0;
-    border-radius: 0;
+    border-radius: var(--radio);
     background: var(--purple-lighter);
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -300,7 +301,7 @@ nav a.active::before {
 
 .submenu a {
     padding: 4px 10px 4px 1.15rem;
-    border-radius: 0;
+    border-radius: var(--radio);
     color: var(--muted);
     font-size: 0.75rem;
     text-decoration: none;
@@ -350,8 +351,9 @@ nav a.active::before {
     flex-shrink: 0;
     margin-top: 14px;
     background: var(--purple-lighter);
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     overflow: hidden;
+    border-radius: var(--radio);
 }
 
 .gatin-random[hidden] {
@@ -362,7 +364,7 @@ nav a.active::before {
     position: relative;
     padding: 6px 48px 5px 10px;
     background: var(--purple);
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-ventana);
     font-size: 1rem;

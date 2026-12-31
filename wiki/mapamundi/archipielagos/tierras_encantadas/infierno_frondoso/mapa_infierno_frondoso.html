@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aDtzI6QgHfitL7afCewTh/rpYprDOJvupEIYVZKPk8Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+    <!-- ==== TEMA ==== -->
+    <meta name="theme-color" content="#12091c">
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var temas = {
+            "claro": ["light", "#f3e1d6"],
+            "oscuro-puro": ["puro-oscuro", "#000000"],
+            "claro-puro": ["puro-claro", "#ffffff"],
+            "tranquilo": ["tranquilo", "#f2efe9"],
+            "tranquilo-oscuro": ["tranquilo-oscuro", "#1b1e22"],
+            "terminal-verde": ["terminal-verde", "#000000"],
+            "terminal-azul": ["terminal-azul", "#000000"],
+            "terminal-rojo": ["terminal-rojo", "#000000"],
+            "terminal-ambar": ["terminal-ambar", "#000000"]
+          };
+          var guardado = localStorage.getItem("richi-theme");
+          var elegido = temas[guardado];
+          if (!elegido && !guardado &&
+              window.matchMedia("(prefers-color-scheme: light)").matches) {
+            elegido = temas.claro;
+          }
+          if (elegido) {
+            document.documentElement.setAttribute("data-theme", elegido[0]);
+            var barra = document.querySelector('meta[name="theme-color"]');
+            if (barra) { barra.setAttribute("content", elegido[1]); }
+          }
+          if (localStorage.getItem("richi-lateral") === "plegada") {
+            document.documentElement.classList.add("lateral-plegada");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Infierno Frondoso · Wiki Cralëa</title>
+    <meta name="description" content="Mapa con 5 sitios: Estrecho de Lezeris, Golfo de Nereth, Imperio de Lezeris, Ruinas de Nereth, Santo Camino de Kada">
+    <link rel="canonical" href="https://richi.blog/wiki/mapamundi/archipielagos/tierras_encantadas/infierno_frondoso/mapa_infierno_frondoso.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Wiki Cralëa">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Mapa de Infierno Frondoso · Wiki Cralëa">
+    <meta property="og:description" content="Mapa con 5 sitios: Estrecho de Lezeris, Golfo de Nereth, Imperio de Lezeris, Ruinas de Nereth, Santo Camino de Kada">
+    <meta property="og:url" content="https://richi.blog/wiki/mapamundi/archipielagos/tierras_encantadas/infierno_frondoso/mapa_infierno_frondoso.html">
+    <meta property="og:image" content="https://richi.blog/wiki/imagenes/og.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El mapamundi de Cralëa">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/x-icon" href="/wiki/imagenes/favicon.ico">
+    <link rel="preload" href="/wiki/tipografias/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- ==== CSS ==== -->
+    <link rel="stylesheet" href="/wiki/estilos/paquete-comun.css?v=91f3513c">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo.css?v=04f1e238">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo-mapa.css?v=8000b8b6">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo.responsive.css?v=bfc68480">
+    <link rel="stylesheet" href="/wiki/ligero/estilos/paginas/mundo-mapa.responsive.css?v=1f77ec43">
+    <link rel="stylesheet" href="/wiki/estilos/paquete-cierre.css?v=ce02ade9">
+    <!-- ==== fin del CSS ==== -->
+    <script src="/wiki/ligero/scripts/cargador-scripts.js?v=8811b10f"></script>
+    <!-- ==== JS ==== -->
+    <script defer src="/wiki/scripts/paquete-comun.js?v=a98b9dea"></script>
+    <script defer src="/wiki/ligero/scripts/paginas/mundo-mapa.js?v=793c95e3"></script>
+    <!-- ==== fin del JS ==== -->
+    </head>
+<body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <div id="sidebar-container" data-fragmento="barra-lateral">
+<!-- ==== FRAGMENTO barra-lateral ==== -->
+<header class="mobile-topbar">
+    <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+        <span aria-hidden="true">☰</span>
+        <span class="visually-hidden">Abrir menú</span>
+    </button>
+    <p class="mobile-topbar-title"><span aria-hidden="true">·🜏·</span> WIKI CRALËA</p>
+</header>
+<button class="ajustes-abrir" type="button" data-ajustes-abrir
+        aria-haspopup="dialog">
+    <span class="ajustes-abrir-aa" aria-hidden="true">Aa</span>
+    <span class="ajustes-abrir-texto">ACCESIBILIDAD</span>
+</button>
+
+<dialog class="ajustes" data-ajustes aria-labelledby="ajustes-titulo">
+    <div class="ajustes-barra">
+        <h2 id="ajustes-titulo">accesibilidad.cfg</h2>
+        <button class="ajustes-cerrar" type="button" data-ajustes-cerrar>
+            <svg class="window-btn-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" fill="none"
+                      stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="visually-hidden">Cerrar los ajustes</span>
+        </button>
+    </div>
+
+    <div class="ajustes-cuerpo">
+        <div class="ajustes-fila">
+            <label class="ajustes-nombre" for="ajustes-tamano">tamaño del texto</label>
+            <div class="ajustes-deslizador">
+                <span class="ajustes-aa ajustes-aa-pequena" aria-hidden="true">Aa</span>
+                <input class="ajustes-rango" type="range" id="ajustes-tamano"
+                       min="0" max="4" step="1" value="1"
+                       list="ajustes-tamano-marcas" data-tamano-rango>
+                <datalist id="ajustes-tamano-marcas">
+                    <option value="0"></option>
+                    <option value="1"></option>
+                    <option value="2"></option>
+                    <option value="3"></option>
+                    <option value="4"></option>
+                </datalist>
+                <span class="ajustes-aa ajustes-aa-grande" aria-hidden="true">Aa</span>
+            </div>
+            <p class="ajustes-valor" role="status">
+                <span class="visually-hidden">Texto al </span><span data-tamano-valor>100%</span>
+            </p>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-interlineado-nombre">separación entre líneas</p>
+            <div class="ajustes-mandos" role="group" aria-labelledby="ajustes-interlineado-nombre">
+                <button class="ajustes-opcion" type="button" data-interlineado="" aria-pressed="true">por defecto</button>
+                <button class="ajustes-opcion" type="button" data-interlineado="amplio" aria-pressed="false">amplia</button>
+                <button class="ajustes-opcion" type="button" data-interlineado="muy-amplio" aria-pressed="false">muy amplia</button>
+            </div>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-letra-nombre">la letra</p>
+            <div class="ajustes-mandos" role="group" aria-labelledby="ajustes-letra-nombre">
+                <button class="ajustes-opcion" type="button" data-letra="" aria-pressed="true">por defecto</button>
+                <button class="ajustes-opcion" type="button" data-letra="legible" aria-pressed="false">más legible</button>
+            </div>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-tema-nombre">color de tema</p>
+            <p class="ajustes-grupo-titulo" id="ajustes-tema-leer">para leer</p>
+            <div class="ajustes-mandos ajustes-temas" role="group" aria-labelledby="ajustes-tema-nombre ajustes-tema-leer">
+                <button class="ajustes-opcion" type="button" data-tema="oscuro" aria-pressed="true">
+                    <span class="ajustes-emoji" aria-hidden="true">🌙</span>oscuro</button>
+                <button class="ajustes-opcion" type="button" data-tema="claro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">☀️</span>claro</button>
+                <button class="ajustes-opcion" type="button" data-tema="oscuro-puro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🌑</span>oscuro puro</button>
+                <button class="ajustes-opcion" type="button" data-tema="claro-puro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🌕</span>claro puro</button>
+                <button class="ajustes-opcion" type="button" data-tema="tranquilo-oscuro" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🌿</span>tranquilo oscuro</button>
+                <button class="ajustes-opcion" type="button" data-tema="tranquilo" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🍃</span>tranquilo</button>
+            </div>
+
+            <p class="ajustes-grupo-titulo" id="ajustes-tema-adorno">de adorno</p>
+            <div class="ajustes-mandos ajustes-temas" role="group" aria-labelledby="ajustes-tema-nombre ajustes-tema-adorno">
+                <button class="ajustes-opcion" type="button" data-tema="terminal-verde" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🟢</span>terminal verde</button>
+                <button class="ajustes-opcion" type="button" data-tema="terminal-azul" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🔵</span>terminal azul</button>
+                <button class="ajustes-opcion" type="button" data-tema="terminal-rojo" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🔴</span>terminal rojo</button>
+                <button class="ajustes-opcion" type="button" data-tema="terminal-ambar" aria-pressed="false">
+                    <span class="ajustes-emoji" aria-hidden="true">🟡</span>terminal ámbar</button>
+            </div>
+            <p class="ajustes-grupo-nota">
+                Estas opciones de consola antigua no respetan el contraste mínimo de
+                accesibilidad, son meramente estéticas.
+            </p>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre">efectos visuales</p>
+            <div class="ajustes-mandos ajustes-mandos-anchos">
+                <button id="cursor-trail-toggle" class="theme-toggle" type="button" aria-pressed="true">
+                    <span class="theme-toggle-icon" aria-hidden="true">✦</span>
+                    <span class="cursor-trail-toggle-text">BRILLITO: ON</span>
+                </button>
+                <button class="theme-toggle" type="button" data-crt-boton aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">▧</span>
+                    <span class="ajustes-crt-texto">FILTRO <abbr title="Cathode Ray Tube: los monitores de tubo de antes, con sus rayas y las esquinas apagadas">CRT</abbr>: <span data-crt-estado>OFF</span></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="ajustes-fila">
+            <p class="ajustes-nombre" id="ajustes-movimiento-nombre">animaciones</p>
+            <div class="ajustes-mandos" role="group" aria-labelledby="ajustes-movimiento-nombre">
+                <button class="ajustes-opcion" type="button" data-movimiento="" aria-pressed="true">normal</button>
+                <button class="ajustes-opcion" type="button" data-movimiento="quieto" aria-pressed="false">sin animaciones</button>
+            </div>
+        </div>
+    </div>
+</dialog>
+<div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+<aside class="sidebar" id="sidebar" aria-label="Menú de la wiki">
+    <div class="sidebar-logo">
+        <p><span aria-hidden="true">·🜏·</span> WIKI CRALËA</p>
+    </div>
+    <button id="lateral-plegar" class="lateral-plegar" type="button"
+            aria-expanded="true" aria-controls="sidebar-menu" title="Plegar el menú">
+        <span aria-hidden="true">☰</span>
+        <span class="visually-hidden">Menú</span>
+    </button>
+    <div class="sidebar-top" id="sidebar-menu">
+        <form class="menu-wiki-buscar" role="search" action="/wiki/index.html" method="get">
+            <label class="visually-hidden" for="menu-wiki-q">Buscar en la wiki</label>
+            <input id="menu-wiki-q" name="buscar" type="search" placeholder="buscar…"
+                   autocomplete="off" spellcheck="false">
+            <button type="submit">
+                <span class="buscar-lupa" aria-hidden="true"></span>
+                <span class="visually-hidden">Buscar</span>
+            </button>
+        </form>
+        <nav>
+            <a href="/wiki/index.html">portada</a>
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>el mundo</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/mapamundi/azarasia/azarasia.html">Azarasia</a>
+                    <a href="/wiki/mapamundi/partaria/partaria.html">Partaria</a>
+                    <a href="/wiki/index.html#mundo-archipielagos" data-marca="/wiki/mapamundi/archipielagos/">Archipiélagos</a>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>secciones</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/index.html#seccion-cosmologia" data-marca="/wiki/cosmologia/">cosmología</a>
+                    <a href="/wiki/index.html#seccion-historia" data-marca="/wiki/linea-de-tiempo/">historia</a>
+                    <a href="/wiki/index.html#seccion-lugares" data-marca="/wiki/lugares/azarasia/reino_de_prunia/">lugares</a>
+                    <a href="/wiki/index.html#seccion-religiones" data-marca="/wiki/religiones/panteon/">religiones</a>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>el tiempo</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/linea-de-tiempo/linea_de_tiempo.html">línea de tiempo</a>
+                    <a href="/wiki/utilidades/calendario/el_ciclo_de_los_heraldos.html">calendario</a>
+                    <a href="/wiki/utilidades/calendario/conversor_de_fechas.html">conversor de fechas</a>
+                </div>
+            </div>
+
+            <div class="nav-group open">
+                <button class="nav-toggle" type="button" aria-expanded="true">
+                    <span>mapas</span>
+                    <span class="arrow" aria-hidden="true">−</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/mapa_mapamundi_de_cralea.html">Mapamundi de Cralëa</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/ac_atapec/mapa_ac_atapec.html">Ac&#x27;atapec</a>
+                    <a href="/wiki/mapamundi/partaria/academia_de_rosamica/mapa_academia_de_rosamica.html">Academia de Rosamica</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/ahiu/mapa_ahiu.html">Ahíu</a>
+                    <a href="/wiki/mapamundi/partaria/alianza_de_sepon/mapa_alianza_de_sepon.html">Alianza de Sepón</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/amequeleke/mapa_amequeleke.html">Amequeleke</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/aruta/mapa_aruta.html">Aruta</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/baronia_de_ronco/mapa_baronia_de_ronco.html">Baronía de Ronco</a>
+                    <a href="/wiki/mapamundi/partaria/bosque_de_utalis/mapa_bosque_de_utalis.html">Bosque de Utalis</a>
+                    <a href="/wiki/mapamundi/azarasia/califato_de_jhel_zadir/mapa_califato_de_jhel_zadir.html">Califato de Jhel&#x27;Zadir</a>
+                    <a href="/wiki/mapamundi/azarasia/canton_de_piedraspuras/mapa_canton_de_piedraspuras.html">Cantón de Piedraspuras</a>
+                    <a href="/wiki/mapamundi/partaria/ciudad_santa_de_ablanamaz/mapa_ciudad_santa_de_ablanamaz.html">Ciudad Santa de Ablanamaz</a>
+                    <a href="/wiki/mapamundi/azarasia/condado_de_burcrelle/mapa_condado_de_burcrelle.html">Condado de Burcrelle</a>
+                    <a href="/wiki/mapamundi/archipielagos/confin_de_bodo/mapa_confin_de_bodo.html">Confín de Bodo</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/corona_de_mogla/mapa_corona_de_mogla.html">Corona de Mogla</a>
+                    <a href="/wiki/mapamundi/partaria/coronas_del_viento/mapa_coronas_del_viento.html">Coronas del Viento</a>
+                    <a href="/wiki/mapamundi/archipielagos/islas_de_labros/corte_de_labros/mapa_corte_de_labros.html">Corte de Labros</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/costa_de_vlasquie/mapa_costa_de_vlasquie.html">Costa de Vlasquie</a>
+                    <a href="/wiki/mapamundi/partaria/cumbres_de_ath/mapa_cumbres_de_ath.html">Cumbres de Ath</a>
+                    <a href="/wiki/mapamundi/archipielagos/cuna_de_quimeras/mapa_cuna_de_quimeras.html">Cuna de Quimeras</a>
+                    <a href="/wiki/mapamundi/partaria/custodios_de_parta/mapa_custodios_de_parta.html">Custodios de Parta</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/dominio_de_drul/mapa_dominio_de_drul.html">Dominio de Drul</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/dominio_de_lyca/mapa_dominio_de_lyca.html">Dominio de Lyca</a>
+                    <a href="/wiki/mapamundi/azarasia/dominios_de_bor_korr_el_sanguinario/mapa_dominios_de_bor_korr_el_sanguinario.html">Dominios de Bor&#x27;Korr el Sanguinario</a>
+                    <a href="/wiki/mapamundi/azarasia/emirato_de_adrash/mapa_emirato_de_adrash.html">Emirato de Adrash</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/forja_de_aureb/mapa_forja_de_aureb.html">Forja de Aureb</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/franja_de_turia/mapa_franja_de_turia.html">Franja de Turia</a>
+                    <a href="/wiki/mapamundi/archipielagos/gema_de_antorok/mapa_gema_de_antorok.html">Gema de Antorok</a>
+                    <a href="/wiki/mapamundi/azarasia/gran_condado_de_marturia/mapa_gran_condado_de_marturia.html">Gran Condado de Marturia</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/haluka/mapa_haluka.html">Haluka</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/hokupuko/mapa_hokupuko.html">Hokupuko</a>
+                    <a href="/wiki/mapamundi/partaria/horda_de_rul/mapa_horda_de_rul.html">Horda de Rul</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/horda_de_uspan/mapa_horda_de_uspan.html">Horda de Uspán</a>
+                    <a href="/wiki/mapamundi/azarasia/horda_de_yerzhal/mapa_horda_de_yerzhal.html">Horda de Yerzhal</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/horda_quebrada/mapa_horda_quebrada.html">Horda Quebrada</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html">Imperio de Lezeris</a>
+                    <a href="/wiki/mapamundi/azarasia/imperio_de_nueva_valindra/mapa_imperio_de_nueva_valindra.html">Imperio de Nueva Valindra</a>
+                    <a href="/wiki/mapamundi/partaria/imperio_friscadio/mapa_imperio_friscadio.html">Imperio Friscadio</a>
+                    <a class="active" href="/wiki/mapamundi/archipielagos/tierras_encantadas/infierno_frondoso/mapa_infierno_frondoso.html" aria-current="page">Infierno Frondoso</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_clomania/mapa_isla_de_clomania.html">Isla de Clomania</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/isla_de_serevla/mapa_isla_de_serevla.html">Isla de Serevla</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_telvetia/mapa_isla_de_telvetia.html">Isla de Telvetia</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/itzalcal/mapa_itzalcal.html">Itzalcál</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/kaelova/mapa_kaelova.html">Kaelova</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/kukulna/mapa_kukulna.html">Kukulna</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/liga_de_golota/mapa_liga_de_golota.html">Liga de Golota</a>
+                    <a href="/wiki/mapamundi/partaria/maharato_de_sulkaladesh/mapa_maharato_de_sulkaladesh.html">Maharato de Sulkaladésh</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_acratang/mapa_mandato_de_acratang.html">Mandato de Acratang</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_nisi/mapa_mandato_de_nisi.html">Mandato de Nisi</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_panchan/mapa_mandato_de_panchan.html">Mandato de Panchan</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_taz_ju/mapa_mandato_de_taz_ju.html">Mandato de Taz-Ju</a>
+                    <a href="/wiki/mapamundi/partaria/mandato_de_zo/mapa_mandato_de_zo.html">Mandato de Zó</a>
+                    <a href="/wiki/mapamundi/azarasia/marca_de_elyarath/mapa_marca_de_elyarath.html">Marca de Elyarath</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/marquesado_de_al_daris/mapa_marquesado_de_al_daris.html">Marquesado de Al-Darís</a>
+                    <a href="/wiki/mapamundi/azarasia/marquesado_de_setra/mapa_marquesado_de_setra.html">Marquesado de Setra</a>
+                    <a href="/wiki/mapamundi/partaria/mercado_de_dao_yeni/mapa_mercado_de_dao_yeni.html">Mercado de Dao-Yeni</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/morada_de_eeli/mapa_morada_de_eeli.html">Morada de Eeli</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/mulz_aka/mapa_mulz_aka.html">Mulz&#x27;aka</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/nahuatzal/mapa_nahuatzal.html">Nahuatzal</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/nalchalcoatl/mapa_nalchalcoatl.html">Nalchalcoatl</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/nalu_ele/mapa_nalu_ele.html">Nalu&#x27;elé</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/nara_mana/mapa_nara_mana.html">Nara-Mana</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/nictebrakka/mapa_nictebrakka.html">Níctebrakka</a>
+                    <a href="/wiki/mapamundi/azarasia/obispado_de_habaza/mapa_obispado_de_habaza.html">Obispado de Habaza</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/ojo_de_aglas/mapa_ojo_de_aglas.html">Ojo de Aglas</a>
+                    <a href="/wiki/mapamundi/azarasia/orden_de_clodia/mapa_orden_de_clodia.html">Orden de Clodia</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/palacio_de_jan/mapa_palacio_de_jan.html">Palacio de Jan</a>
+                    <a href="/wiki/mapamundi/archipielagos/islas_de_labros/paraje_de_agrimar/mapa_paraje_de_agrimar.html">Paraje de Ágrimar</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/paraje_de_cereno/mapa_paraje_de_cereno.html">Paraje de Cereno</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/paramo_de_esnirma/mapa_paramo_de_esnirma.html">Páramo de Esnirma</a>
+                    <a href="/wiki/mapamundi/partaria/paramo_de_parta/mapa_paramo_de_parta.html">Páramo de Parta</a>
+                    <a href="/wiki/mapamundi/archipielagos/paramo_esmeralda/mapa_paramo_esmeralda.html">Páramo Esmeralda</a>
+                    <a href="/wiki/mapamundi/archipielagos/penon_de_mira/mapa_penon_de_mira.html">Peñón de Mira</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/popalola/mapa_popalola.html">Popalola</a>
+                    <a href="/wiki/mapamundi/azarasia/principado_de_lunica/mapa_principado_de_lunica.html">Principado de Lúnica</a>
+                    <a href="/wiki/mapamundi/archipielagos/reino_de_amiel/mapa_reino_de_amiel.html">Reino de Amiel</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_arbenia/reino_de_donotebra/mapa_reino_de_donotebra.html">Reino de Donotebra</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_dreustan/mapa_reino_de_dreustan.html">Reino de Dreustán</a>
+                    <a href="/wiki/mapamundi/partaria/reino_de_kasa/mapa_reino_de_kasa.html">Reino de Kasa</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_neclaverna/mapa_reino_de_neclaverna.html">Reino de Neclaverna</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/reino_de_opalis/mapa_reino_de_opalis.html">Reino de Ópalis</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_oritania/mapa_reino_de_oritania.html">Reino de Oritania</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_prunia/mapa_reino_de_prunia.html">Reino de Prunia</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_solazada/mapa_reino_de_solazada.html">Reino de Solazada</a>
+                    <a href="/wiki/mapamundi/azarasia/reino_de_telzaria/mapa_reino_de_telzaria.html">Reino de Telzaria</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_lunas/reino_de_yor/mapa_reino_de_yor.html">Reino de Yor</a>
+                    <a href="/wiki/mapamundi/archipielagos/reino_de_zaustilla/mapa_reino_de_zaustilla.html">Reino de Zaustilla</a>
+                    <a href="/wiki/mapamundi/archipielagos/republica_de_tirnael/mapa_republica_de_tirnael.html">República de Tirnael</a>
+                    <a href="/wiki/mapamundi/azarasia/republica_mercantil_de_denatria/mapa_republica_mercantil_de_denatria.html">República Mercantil de Denatria</a>
+                    <a href="/wiki/mapamundi/partaria/ruinas_de_goa/mapa_ruinas_de_goa.html">Ruinas de Goa</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html">Ruinas de Nereth</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/ruinas_de_thalvyr/mapa_ruinas_de_thalvyr.html">Ruinas de Thalvyr</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html">Santo Camino de Kada</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_arbenia/senorio_de_pizaria/mapa_senorio_de_pizaria.html">Señorío de Pizaria</a>
+                    <a href="/wiki/mapamundi/archipielagos/sharvargfell/mapa_sharvargfell.html">Sharvargfell</a>
+                    <a href="/wiki/mapamundi/archipielagos/skarhreim/mapa_skarhreim.html">Skarhreim</a>
+                    <a href="/wiki/mapamundi/azarasia/sultanato_de_doresia/mapa_sultanato_de_doresia.html">Sultanato de Doresia</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/talaiva/mapa_talaiva.html">Talaiva</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/techo_de_az_nu/mapa_techo_de_az_nu.html">Techo de Az&#x27;Nu</a>
+                    <a href="/wiki/mapamundi/archipielagos/isla_de_arbenia/territorios_unidos_de_arbenia/mapa_territorios_unidos_de_arbenia.html">Territorios Unidos de Arbenia</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierra_ciega/mapa_tierra_ciega.html">Tierra Ciega</a>
+                    <a href="/wiki/mapamundi/archipielagos/tierra_de_espectros/mapa_tierra_de_espectros.html">Tierra de Espectros</a>
+                    <a href="/wiki/mapamundi/azarasia/tierras_de_traena/mapa_tierras_de_traena.html">Tierras de Traena</a>
+                    <a href="/wiki/mapamundi/partaria/tierras_reflejadas/mapa_tierras_reflejadas.html">Tierras Reflejadas</a>
+                    <a href="/wiki/mapamundi/archipielagos/tir_na_fae/mapa_tir_na_fae.html">Tir-na-Fae</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_boscalise/mapa_tribu_boscalise.html">Tribu Boscalise</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_gogango/mapa_tribu_gogango.html">Tribu Gogango</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_kranimos/mapa_tribu_kranimos.html">Tribu Kránimos</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_molosgo/mapa_tribu_molosgo.html">Tribu Molosgo</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_ordasco/mapa_tribu_ordasco.html">Tribu Ordasco</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_tuzno/mapa_tribu_tuzno.html">Tribu Tuzno</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_utna/mapa_tribu_utna.html">Tribu Utná</a>
+                    <a href="/wiki/mapamundi/partaria/tribu_vadalacra/mapa_tribu_vadalacra.html">Tribu Vadalacra</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/tzeibalba/mapa_tzeibalba.html">Tzeibalba</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/tzintara/mapa_tzintara.html">Tzintara</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/tzompoc/mapa_tzompoc.html">Tzompoc</a>
+                    <a href="/wiki/mapamundi/archipielagos/ultima_lagrima/mapa_ultima_lagrima.html">Última lágrima</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/uluka/mapa_uluka.html">Uluka</a>
+                    <a href="/wiki/mapamundi/azarasia/union_de_cuerza/mapa_union_de_cuerza.html">Unión de Cuerza</a>
+                    <a href="/wiki/mapamundi/azarasia/union_de_las_cumbres_calcinadas/mapa_union_de_las_cumbres_calcinadas.html">Unión de las Cumbres Calcinadas</a>
+                    <a href="/wiki/mapamundi/partaria/valle_de_utan/mapa_valle_de_utan.html">Valle de Után</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/vanu_reki/mapa_vanu_reki.html">Vanu Reki</a>
+                    <a href="/wiki/mapamundi/archipielagos/faros_del_mar_ciego/varamo_a/mapa_varamo_a.html">Varamo&#x27;a</a>
+                    <a href="/wiki/mapamundi/archipielagos/archipielago_de_las_costras/yaxch_umekte/mapa_yaxch_umekte.html">Yaxch&#x27;umekte</a>
+                </div>
+            </div>
+
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
+                    <span>herramientas</span>
+                    <span class="arrow" aria-hidden="true">+</span>
+                </button>
+
+                <div class="submenu">
+                    <a href="/wiki/utilidades/diccionario.html">diccionario</a>
+                    <a href="/wiki/utilidades/generador_de_nombres.html">generador de nombres</a>
+                    <a href="/wiki/utilidades/relaciones.html">relaciones</a>
+                    <a href="/wiki/como_se_escribe_esto.html">cómo se escribe esto</a>
+                </div>
+            </div>
+
+        </nav>
+        <p class="menu-wiki-blog"><a href="/"><span aria-hidden="true">← </span>richi.blog</a></p>
+    </div>
+</aside>
+<!-- ==== fin del FRAGMENTO barra-lateral ==== -->
+    </div>
+
+    <main id="main-content" class="es-mapa-entero">
+        <section id="home" class="home mundo-page mundo-mapa-page">
+            <div class="mundo-cabecera">
+                <div class="mundo-migas" role="navigation" aria-label="Dónde estás"><ol><li><a href="/wiki/index.html">Wiki Cralëa</a></li><li><a href="/wiki/index.html#mundo-regiones-titulo">Mapamundi</a></li><li><a href="/wiki/index.html#mundo-archipielagos">Archipiélagos</a></li><li><a href="/wiki/mapamundi/archipielagos/tierras_encantadas/tierras_encantadas.html">Tierras Encantadas</a></li><li><a href="/wiki/mapamundi/archipielagos/tierras_encantadas/infierno_frondoso/infierno_frondoso.html">Infierno Frondoso</a></li><li aria-current="page">Mapa</li></ol></div>
+                <h1 class="mundo-titulo">Mapa de Infierno Frondoso</h1>
+                <p class="mundo-subtitulo">mapa · 5 sitios</p>
+            </div>
+
+            <div class="mapa-caja" data-mapa>
+                <div class="mapa-mandos" data-mapa-mandos><div class="mapa-zoom" role="group" aria-label="Zoom del mapa"><button class="mapa-boton" type="button" data-mapa-menos aria-label="Alejar el mapa">−</button><span class="mapa-zoom-cifra" data-mapa-cifra role="status">100%</span><button class="mapa-boton" type="button" data-mapa-mas aria-label="Acercar el mapa">+</button><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-ajustar>ajustar</button></div><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-leyenda-boton aria-expanded="false" aria-controls="mapa-leyenda" hidden><span aria-hidden="true">📜</span> leyenda</button><div class="mapa-medir" role="group" aria-label="Medir distancias"><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-medir aria-pressed="false" hidden><span aria-hidden="true">📏</span> medir</button><button class="mapa-boton mapa-boton-ancho" type="button" data-mapa-medir-borrar hidden>borrar la medida</button><p class="mapa-medida" data-mapa-medida role="status"></p></div><fieldset class="mapa-capas"><legend class="mapa-capas-titulo">ver</legend><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-regiones checked> regiones</label><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-tramas> marcas de las zonas (olas, árboles…)</label><label class="mapa-capa-casilla"><input type="checkbox" data-mapa-nombres-naturales checked> nombres de ríos, montes y lagos</label></fieldset><details class="mapa-zonas" data-mapa-zonas hidden><summary class="mapa-capas-titulo">zonas</summary><div class="mapa-zonas-dentro" data-mapa-zonas-dentro></div></details></div>
+
+                <div class="mapa-lienzo" data-mapa-lienzo tabindex="0" role="region"
+                     aria-label="El mapa dibujado. Debajo está en lista todo lo que hay en él.">
+                    <svg class="mapa-svg" data-mapa-pais="{&quot;pagina&quot;: &quot;Infierno Frondoso&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-radio="43" data-mapa-escala-px="259.5" data-mapa-escala-distancia="3.86" data-mapa-escala-unidad="km" data-mapa-viaje="{&quot;a pie&quot;: 30, &quot;a caballo&quot;: 50}" viewBox="0 0 2595 2352" width="2595" height="2352" style="--mapa-grosor: 2" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g class="mapa-capa" data-mapa-capa="base"><image class="mapa-capa-img" href="/wiki/imagenes/infierno_frondoso_mapa-peque.webp" data-mapa-grande="/wiki/imagenes/infierno_frondoso_mapa.webp" x="0" y="0" width="2595" height="2352" preserveAspectRatio="none"></image></g><defs><pattern id="mapa-trama-vecino" patternUnits="userSpaceOnUse" width="28.83" height="28.83"><path d="M0 28.83 L28.83 0 M-7.21 7.21 L7.21 -7.21 M21.62 36.04 L36.04 21.62" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="2.02" stroke-linecap="round"></path></pattern><pattern id="mapa-trama-bahia" patternUnits="userSpaceOnUse" width="28.83" height="28.83"><path d="M1.44 8.65 q3.46 -3.46 6.92 0 t6.92 0 M14.42 22.49 q3.46 -3.46 6.92 0 t6.92 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="2.02" stroke-linecap="round"></path></pattern><pattern id="mapa-trama-estrecho" patternUnits="userSpaceOnUse" width="28.83" height="28.83"><path d="M1.44 8.65 q3.46 -3.46 6.92 0 t6.92 0 M14.42 22.49 q3.46 -3.46 6.92 0 t6.92 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="2.02" stroke-linecap="round"></path></pattern><pattern id="mapa-trama-montana" patternUnits="userSpaceOnUse" width="28.83" height="28.83"><path d="M2.02 11.53 l5.19 -6.34 l5.19 6.34 M16.44 25.95 l5.19 -6.34 l5.19 6.34" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="2.02" stroke-linecap="round" stroke-linejoin="round"></path></pattern></defs><g class="mapa-dibujos"><path class="mapa-dibujo es-zona-montana" d="M2016 1968l80 -32,32 -48,128 16,48 -96,0 -48,-64 -48,-48 0,-80 -144,-48 -16,-32 -48,-59 -41,-5 9,-40 0,-8 -8,8 -16,0 -17,-56 -39,-20 -51,-20 3,-8 8,-32 -24,-8 8,-24 0,-8 -8,-24 24,-40 80,-26 82,-18 -18,28 -56,16 -64,40 -72,0 -48,64 -72,8 -72,13 -13,-21 181,45 23,-45 -23,32 -272,-3 23,-21 -7,-16 -16,0 -16,40 -64,8 -80,10 -19,3 9,8 12,16 10,17 -74,-14 -194,-208 -128,0 -64,-96 -128,-80 0,-64 64,0 32,-160 144,-16 96,-112 128,-304 0,-64 80,-96 0,-16 -32,-96 -32,-80 0,-48 48,-48 144,-96 96,0 176,112 176,144 0,0 -32,96 -112,480 0,96 80,96 32,208 16,80 144,48 48,32 0,64 80,32 0,96 112,42 265,68 3Z" fill="#8d6e63" stroke="#8d6e63" stroke-width="2"></path><path class="mapa-trama es-zona-montana" d="M2016 1968l80 -32,32 -48,128 16,48 -96,0 -48,-64 -48,-48 0,-80 -144,-48 -16,-32 -48,-59 -41,-5 9,-40 0,-8 -8,8 -16,0 -17,-56 -39,-20 -51,-20 3,-8 8,-32 -24,-8 8,-24 0,-8 -8,-24 24,-40 80,-26 82,-18 -18,28 -56,16 -64,40 -72,0 -48,64 -72,8 -72,13 -13,-21 181,45 23,-45 -23,32 -272,-3 23,-21 -7,-16 -16,0 -16,40 -64,8 -80,10 -19,3 9,8 12,16 10,17 -74,-14 -194,-208 -128,0 -64,-96 -128,-80 0,-64 64,0 32,-160 144,-16 96,-112 128,-304 0,-64 80,-96 0,-16 -32,-96 -32,-80 0,-48 48,-48 144,-96 96,0 176,112 176,144 0,0 -32,96 -112,480 0,96 80,96 32,208 16,80 144,48 48,32 0,64 80,32 0,96 112,42 265,68 3Z" fill="url(#mapa-trama-montana)"></path></g><g class="mapa-formas"><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Ruinas de Nereth&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/ruinas_de_nereth.webp" data-mapa-sitio="s1" data-mapa-nombre="Ruinas de Nereth" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Ruinas de Nereth</title><path d="M16 624l0 32,32 74,32 38,32 26,16 -26,0 -26,32 -76,0 -42,-16 -22,-22 -10,-42 -32,0 -32,16 -42,16 -12,10 6,-20 32,0 26,20 22,70 48,6 16,0 42,20 22,12 0,74 -86,10 22,-20 22,-12 58,0 80,-10 22,-32 26,-64 0,-48 -26,-16 52,10 108,12 42,58 48,48 26,0 44,-96 -32,-42 -22,-32 -10,-38 -32,-16 10,32 32,-10 16,-38 -6,0 54,16 0,16 -22,32 38,102 6,74 26,0 32,-138 -26,-6 10,16 22,-16 20,0 172,26 32,-26 26,-6 32,22 48,42 22,32 32,22 84,-32 22,-42 -48,-22 6,-54 -12,-52 0,-6 6,6 6,52 0,54 20,64 32,32 38,32 0,32 -32,48 6,70 32,10 -6,106 0,12 -16,20 -64,22 -32,-42 -22,-70 -74,-26 -42,0 -32,52 -38,44 0,10 16,0 10,16 22,26 16,9 0,0 3,7 7,0 6,38 35,0 39,3 3,0 6,3 3,0 4,7 6,35 -32,0 -48,-48 -48,0 -32,-48 -16,-32 -48,-144 0,-106 -170,-3 0,-3 -6,0 -176,96 -96,45 -134,51 -58,80 0,83 29,29 35,96 0,64 -80,304 0,112 -128,16 -96,160 -144,0 -32,64 -64,80 0,96 128,0 64,128 80,80 48,10 170,3 12,3 42,48 0,-3 -51,19 -23,16 -38,32 -26,48 10,16 -16,-10 -16,-38 -32,-90 0,-3 -3,-3 -32,6 3,51 0,32 -16,103 80,6 -10,0 -32,-22 -70,-48 -96,0 -32,-7 -6,0 -64,13 -32,10 6,0 58,16 32,0 22,64 150,25 26,23 0,32 -32,22 0,58 26,25 -26,0 -26,32 -54,0 -22,7 -10,0 -54,-7 -10,0 -74,23 -32,80 10,16 -22,9 6,0 38,-9 10,-32 0,-23 -16,-32 0,-9 6,0 52,32 108,-10 116,32 22,51 54,13 -22,42 0,16 -16,25 0,10 4,0 -644,-2595 0,0 613Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M16 624l0 32,32 74,32 38,32 26,16 -26,0 -26,32 -76,0 -42,-16 -22,-22 -10,-42 -32,0 -32,16 -42,16 -12,10 6,-20 32,0 26,20 22,70 48,6 16,0 42,20 22,12 0,74 -86,10 22,-20 22,-12 58,0 80,-10 22,-32 26,-64 0,-48 -26,-16 52,10 108,12 42,58 48,48 26,0 44,-96 -32,-42 -22,-32 -10,-38 -32,-16 10,32 32,-10 16,-38 -6,0 54,16 0,16 -22,32 38,102 6,74 26,0 32,-138 -26,-6 10,16 22,-16 20,0 172,26 32,-26 26,-6 32,22 48,42 22,32 32,22 84,-32 22,-42 -48,-22 6,-54 -12,-52 0,-6 6,6 6,52 0,54 20,64 32,32 38,32 0,32 -32,48 6,70 32,10 -6,106 0,12 -16,20 -64,22 -32,-42 -22,-70 -74,-26 -42,0 -32,52 -38,44 0,10 16,0 10,16 22,26 16,9 0,0 3,7 7,0 6,38 35,0 39,3 3,0 6,3 3,0 4,7 6,35 -32,0 -48,-48 -48,0 -32,-48 -16,-32 -48,-144 0,-106 -170,-3 0,-3 -6,0 -176,96 -96,45 -134,51 -58,80 0,83 29,29 35,96 0,64 -80,304 0,112 -128,16 -96,160 -144,0 -32,64 -64,80 0,96 128,0 64,128 80,80 48,10 170,3 12,3 42,48 0,-3 -51,19 -23,16 -38,32 -26,48 10,16 -16,-10 -16,-38 -32,-90 0,-3 -3,-3 -32,6 3,51 0,32 -16,103 80,6 -10,0 -32,-22 -70,-48 -96,0 -32,-7 -6,0 -64,13 -32,10 6,0 58,16 32,0 22,64 150,25 26,23 0,32 -32,22 0,58 26,25 -26,0 -26,32 -54,0 -22,7 -10,0 -54,-7 -10,0 -74,23 -32,80 10,16 -22,9 6,0 38,-9 10,-32 0,-23 -16,-32 0,-9 6,0 52,32 108,-10 116,32 22,51 54,13 -22,42 0,16 -16,25 0,10 4,0 -644,-2595 0,0 613Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-bahia es-del-mundo" data-mapa-sitio="s2" data-mapa-nombre="Golfo de Nereth" data-mapa-que="bahía o golfo" data-mapa-zona="bahia"><title>Golfo de Nereth</title><path d="M0 2352l1169 0,31 -16,32 -48,208 -32,35 -48,106 0,32 32,-29 32,-96 45,-64 -29,-96 32,-16 32,230 0,-6 -19,16 -42,163 -67,141 16,32 -32,16 -80,-19 48,-48 48,-135 -58,26 -38,-32 -48,0 -45,64 -115,0 -48,-35 16,-29 -16,-64 61,-45 6,32 -115,29 -29,32 29,0 -32,-29 -16,-19 -80,-48 -48,-80 -16,-144 112,-83 32,-77 0,-64 -128,-77 -16,-19 -96,-48 -48,-19 16,-77 -3,-160 -189,-16 0,80 80,32 93,-35 35,-61 -16,29 48,-45 61,-48 -13,-38 26,-26 -26,0 -48,-96 -96,-32 0,-32 32,0 48,125 109,-29 99,-32 32,-125 16,-115 -48,-32 32,-29 0,-83 -64,-115 -19,-13 -13,0 -32,96 16,51 -13,45 45,-16 -80,-77 -61,-19 -38,0 -45,32 -16,-32 -35,0 -170,16 -19,-16 -29,48 -19,-64 -16,-32 -32,-32 8,0 -72,32 0,-29 -32,26 -16,195 96,0 -32,-112 -96,-16 -83,16 -93,-80 -80,-32 -64,0 -48ZM1842 451l1 1,-1 -1ZM1832 445l10 -5,1 1,-1 3,-5 1,-1 3,-4 -2ZM1830 467l3 0,-1 2,-2 -1ZM1827 441l2 -5,1 3,3 0,-5 3ZM1825 435l1 -2,2 1,-1 3ZM1821 440l-1 -2,2 2ZM1808 485l4 -3,2 0,-1 3,-3 0,-1 2,-1 -1ZM1804 487l-2 -2,1 -1,2 2ZM1783 433l0 -3,4 -2,6 2,1 4,2 2,-2 7,-6 1,3 -2,-2 -2,1 -4,-6 -2ZM1794 509l-4 -3,3 -2,3 4ZM1787 425l2 -1,1 1,-1 1ZM1784 454l-3 -2,3 0,-2 -3,4 2,-1 3ZM1768 447l-2 -3,1 -1,2 3ZM1762 414l0 2,-1 -1,1 -1ZM1754 428l4 -5,2 0,-1 7,-3 2,-2 0ZM1744 458l-1 -2,2 1ZM1738 453l0 -2,2 -1,2 1,0 5,-3 0,-1 -1ZM1735 455l-1 -3,2 -1,0 2ZM1713 428l1 -3,2 2,-3 4,-1 -1ZM1713 424l1 -1,1 1,-1 1ZM1711 440l-2 -1,1 -1,2 1Z" fill-rule="evenodd" fill="#3a7fc2" stroke="#3a7fc2" stroke-width="2"></path><path class="mapa-trama es-zona-bahia" d="M0 2352l1169 0,31 -16,32 -48,208 -32,35 -48,106 0,32 32,-29 32,-96 45,-64 -29,-96 32,-16 32,230 0,-6 -19,16 -42,163 -67,141 16,32 -32,16 -80,-19 48,-48 48,-135 -58,26 -38,-32 -48,0 -45,64 -115,0 -48,-35 16,-29 -16,-64 61,-45 6,32 -115,29 -29,32 29,0 -32,-29 -16,-19 -80,-48 -48,-80 -16,-144 112,-83 32,-77 0,-64 -128,-77 -16,-19 -96,-48 -48,-19 16,-77 -3,-160 -189,-16 0,80 80,32 93,-35 35,-61 -16,29 48,-45 61,-48 -13,-38 26,-26 -26,0 -48,-96 -96,-32 0,-32 32,0 48,125 109,-29 99,-32 32,-125 16,-115 -48,-32 32,-29 0,-83 -64,-115 -19,-13 -13,0 -32,96 16,51 -13,45 45,-16 -80,-77 -61,-19 -38,0 -45,32 -16,-32 -35,0 -170,16 -19,-16 -29,48 -19,-64 -16,-32 -32,-32 8,0 -72,32 0,-29 -32,26 -16,195 96,0 -32,-112 -96,-16 -83,16 -93,-80 -80,-32 -64,0 -48ZM1842 451l1 1,-1 -1ZM1832 445l10 -5,1 1,-1 3,-5 1,-1 3,-4 -2ZM1830 467l3 0,-1 2,-2 -1ZM1827 441l2 -5,1 3,3 0,-5 3ZM1825 435l1 -2,2 1,-1 3ZM1821 440l-1 -2,2 2ZM1808 485l4 -3,2 0,-1 3,-3 0,-1 2,-1 -1ZM1804 487l-2 -2,1 -1,2 2ZM1783 433l0 -3,4 -2,6 2,1 4,2 2,-2 7,-6 1,3 -2,-2 -2,1 -4,-6 -2ZM1794 509l-4 -3,3 -2,3 4ZM1787 425l2 -1,1 1,-1 1ZM1784 454l-3 -2,3 0,-2 -3,4 2,-1 3ZM1768 447l-2 -3,1 -1,2 3ZM1762 414l0 2,-1 -1,1 -1ZM1754 428l4 -5,2 0,-1 7,-3 2,-2 0ZM1744 458l-1 -2,2 1ZM1738 453l0 -2,2 -1,2 1,0 5,-3 0,-1 -1ZM1735 455l-1 -3,2 -1,0 2ZM1713 428l1 -3,2 2,-3 4,-1 -1ZM1713 424l1 -1,1 1,-1 1ZM1711 440l-2 -1,1 -1,2 1Z" fill-rule="evenodd" fill="url(#mapa-trama-bahia)"></path></g><g class="mapa-forma es-zona-estrecho es-del-mundo" data-mapa-sitio="s3" data-mapa-nombre="Estrecho de Lezeris" data-mapa-que="estrecho o canal" data-mapa-zona="estrecho"><title>Estrecho de Lezeris</title><path d="M1808 976l48 160,48 80,16 128,32 35,0 77,51 -29,29 61,48 -29,16 29,32 0,61 -64,16 19,-29 61,51 -64,125 48,80 -13,112 141,32 -16,19 14,0 59,-35 -25,-16 32,-48 0,99 71,0 -880,-19 -52,19 -19,0 -144,-35 0,-48 16,19 93,-86 -16,-61 -80,16 -189,-16 -16,-32 112,-45 45,-51 -29,-32 0,-35 32,-45 -16,0 48,-29 16,-99 -80,-16 16,51 19,29 45,-112 64,-19 80,-45 16,-13 45,-51 19Z" fill="#3577b8" stroke="#3577b8" stroke-width="2"></path><path class="mapa-trama es-zona-estrecho" d="M1808 976l48 160,48 80,16 128,32 35,0 77,51 -29,29 61,48 -29,16 29,32 0,61 -64,16 19,-29 61,51 -64,125 48,80 -13,112 141,32 -16,19 14,0 59,-35 -25,-16 32,-48 0,99 71,0 -880,-19 -52,19 -19,0 -144,-35 0,-48 16,19 93,-86 -16,-61 -80,16 -189,-16 -16,-32 112,-45 45,-51 -29,-32 0,-35 32,-45 -16,0 48,-29 16,-99 -80,-16 16,51 19,29 45,-112 64,-19 80,-45 16,-13 45,-51 19Z" fill="url(#mapa-trama-estrecho)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M576 1440l26 6,22 10,0 32,48 48,0 48,19 3,7 7,0 -4,22 7,0 -23,32 -22,-32 -22,0 -4,-3 -3,0 -6,-7 -7,0 -6,-38 -35,0 -13,80 42,22 0,10 6,22 -16,0 -22,-32 -74,-54 -74,-22 -22,28 0,90 80,80 102,48 0,10 10,32 -22,64 70,0 26,22 64,10 6,44 0,42 38,10 42,12 16,0 26,10 6,74 0,44 -32,42 -6,144 -116,48 0,10 20,12 6,26 -42,16 16,6 0,0 4,-22 38,0 16,16 16,16 -10,16 20,16 86,26 16,0 26,-20 22,-32 -32,-12 16,-32 96,6 6,38 -22,52 -54,22 22,42 -16,12 6,0 42,-64 138,0 22,26 22,0 26,6 6,0 20,-22 12,64 42,54 10,32 -26,32 -74,0 4,4 0,16 9,6 10,-16 77,-48 54,-64 0,-58 -22,-32 0,-64 32,-22 0,-32 38,-32 0,-10 6,26 42,384 0,22 -54,10 -20,0 -128,-32 -70,-32 -16,-6 -51,0 -23,-7 -3,-3 -25,0 -16,-3 -7,-7 -25,0 -26,-3 -3,-19 -125,-96 -112,-32 0,-64 -80,-32 0,-10 -6,-38 -42,-80 -144,-208 -16,-96 -32,-96 -80,-480 0,-96 112,0 32Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M576 1440l26 6,22 10,0 32,48 48,0 48,19 3,7 7,0 -4,22 7,0 -23,32 -22,-32 -22,0 -4,-3 -3,0 -6,-7 -7,0 -6,-38 -35,0 -13,80 42,22 0,10 6,22 -16,0 -22,-32 -74,-54 -74,-22 -22,28 0,90 80,80 102,48 0,10 10,32 -22,64 70,0 26,22 64,10 6,44 0,42 38,10 42,12 16,0 26,10 6,74 0,44 -32,42 -6,144 -116,48 0,10 20,12 6,26 -42,16 16,6 0,0 4,-22 38,0 16,16 16,16 -10,16 20,16 86,26 16,0 26,-20 22,-32 -32,-12 16,-32 96,6 6,38 -22,52 -54,22 22,42 -16,12 6,0 42,-64 138,0 22,26 22,0 26,6 6,0 20,-22 12,64 42,54 10,32 -26,32 -74,0 4,4 0,16 9,6 10,-16 77,-48 54,-64 0,-58 -22,-32 0,-64 32,-22 0,-32 38,-32 0,-10 6,26 42,384 0,22 -54,10 -20,0 -128,-32 -70,-32 -16,-6 -51,0 -23,-7 -3,-3 -25,0 -16,-3 -7,-7 -25,0 -26,-3 -3,-19 -125,-96 -112,-32 0,-64 -80,-32 0,-10 -6,-38 -42,-80 -144,-208 -16,-96 -32,-96 -80,-480 0,-96 112,0 32Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Imperio de Lezeris&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/imperio_de_lezeris.webp" data-mapa-sitio="s5" data-mapa-nombre="Imperio de Lezeris" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Imperio de Lezeris</title><path d="M2112 1568l80 144,48 0,64 48,0 48,-48 96,-128 -16,-32 48,-80 32,-64 112,32 80,0 112,-34 80,645 0,0 -481,-19 -21,-151 -106,-41 -42,-10 -22,26 -22,96 0,6 6,26 0,6 -6,0 -20,-77 -108,-9 -26,-23 -16,-83 10,-6 -10,-26 0,-22 -22,-64 -10,-42 42,-25 54,-7 -10,0 -6,-6 -6,-7 0,-3 -4,48 -86,-6 -6,-58 64,-22 6,-3 6,-23 -32,0 -3,-38 29,32 48Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2112 1568l80 144,48 0,64 48,0 48,-48 96,-128 -16,-32 48,-80 32,-64 112,32 80,0 112,-34 80,645 0,0 -481,-19 -21,-151 -106,-41 -42,-10 -22,26 -22,96 0,6 6,26 0,6 -6,0 -20,-77 -108,-9 -26,-23 -16,-83 10,-6 -10,-26 0,-22 -22,-64 -10,-42 42,-25 54,-7 -10,0 -6,-6 -6,-7 0,-3 -4,48 -86,-6 -6,-58 64,-22 6,-3 6,-23 -32,0 -3,-38 29,32 48Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M1222 1958l26 -22,26 10,22 -32,64 0,22 -20,20 0,22 -22,-22 -42,22 -12,-16 -10,-70 54,-20 -6,-32 32,-38 6,-64 42,-32 -10,-48 32,-10 20,42 32,64 0,22 -20Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M1222 1958l26 -22,26 10,22 -32,64 0,22 -20,20 0,22 -22,-22 -42,22 -12,-16 -10,-70 54,-20 -6,-32 32,-38 6,-64 42,-32 -10,-48 32,-10 20,42 32,64 0,22 -20Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-bahia es-del-mundo" data-mapa-sitio="s2" data-mapa-nombre="Golfo de Nereth" data-mapa-que="bahía o golfo" data-mapa-zona="bahia"><title>Golfo de Nereth</title><path d="M128 800l128 16,32 -160,-64 48,-32 -32,0 -48,-48 -32,32 32,0 61Z" fill="#3a7fc2" stroke="#3a7fc2" stroke-width="2"></path><path class="mapa-trama es-zona-bahia" d="M128 800l128 16,32 -160,-64 48,-32 -32,0 -48,-48 -32,32 32,0 61Z" fill="url(#mapa-trama-bahia)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M1296 2342l22 -38,74 -16,32 -16,54 32,42 -38,54 -10,26 -22,-16 -20,-112 0,-26 20,10 22,-22 16,-52 -6,-32 12,-22 0,-32 26,-64 0,-32 38,-27 10,133 0Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M1296 2342l22 -38,74 -16,32 -16,54 32,42 -38,54 -10,26 -22,-16 -20,-112 0,-26 20,10 22,-22 16,-52 -6,-32 12,-22 0,-32 26,-64 0,-32 38,-27 10,133 0Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Ruinas de Nereth&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/ruinas_de_nereth.webp" data-mapa-sitio="s1" data-mapa-nombre="Ruinas de Nereth" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Ruinas de Nereth</title><path d="M2041 858l32 32,13 -10,19 -32,-19 -32,26 -42,0 -32,-16 -12,-80 22,-16 22,32 42,-23 32,7 10Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2041 858l32 32,13 -10,19 -32,-19 -32,26 -42,0 -32,-16 -12,-80 22,-16 22,32 42,-23 32,7 10Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-estrecho es-del-mundo" data-mapa-sitio="s3" data-mapa-nombre="Estrecho de Lezeris" data-mapa-que="estrecho o canal" data-mapa-zona="estrecho"><title>Estrecho de Lezeris</title><path d="M1728 1344l32 -29,35 0,29 29,48 -16,-64 -51,16 -141,-80 128Z" fill="#3577b8" stroke="#3577b8" stroke-width="2"></path><path class="mapa-trama es-zona-estrecho" d="M1728 1344l32 -29,35 0,29 29,48 -16,-64 -51,16 -141,-80 128Z" fill="url(#mapa-trama-estrecho)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Imperio de Lezeris&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/imperio_de_lezeris.webp" data-mapa-sitio="s5" data-mapa-nombre="Imperio de Lezeris" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Imperio de Lezeris</title><path d="M2521 1712l-41 -16,-32 0,-10 16,32 32,74 48,51 55,0 -74Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2521 1712l-41 -16,-32 0,-10 16,32 32,74 48,51 55,0 -74Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-bahia es-del-mundo" data-mapa-sitio="s2" data-mapa-nombre="Golfo de Nereth" data-mapa-que="bahía o golfo" data-mapa-zona="bahia"><title>Golfo de Nereth</title><path d="M1824 1280l80 48,-16 -112,-48 -80Z" fill="#3a7fc2" stroke="#3a7fc2" stroke-width="2"></path><path class="mapa-trama es-zona-bahia" d="M1824 1280l80 48,-16 -112,-48 -80Z" fill="url(#mapa-trama-bahia)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Imperio de Lezeris&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/imperio_de_lezeris.webp" data-mapa-sitio="s5" data-mapa-nombre="Imperio de Lezeris" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Imperio de Lezeris</title><path d="M2361 1402l23 -20,16 -22,16 0,22 -16,26 0,16 -16,-10 -10,-32 0,-6 -6,6 -6,-22 -10,-10 10,26 12,-26 26,-64 0,-22 -6,-16 6,-32 38,16 26,32 -16,32 0Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2361 1402l23 -20,16 -22,16 0,22 -16,26 0,16 -16,-10 -10,-32 0,-6 -6,6 -6,-22 -10,-10 10,26 12,-26 26,-64 0,-22 -6,-16 6,-32 38,16 26,32 -16,32 0Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M954 1702l-20 52,0 32,-12 12,38 32,38 -22,26 -32,-32 -22,-6 -20,0 -38,-10 -6Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M954 1702l-20 52,0 32,-12 12,38 32,38 -22,26 -32,-32 -22,-6 -20,0 -38,-10 -6Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Ruinas de Nereth&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/ruinas_de_nereth.webp" data-mapa-sitio="s1" data-mapa-nombre="Ruinas de Nereth" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Ruinas de Nereth</title><path d="M2464 710l-26 -54,-38 -32,-7 10,0 32,32 54,55 32,32 0,9 -10,-9 -32,-10 -6,-6 6Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2464 710l-26 -54,-38 -32,-7 10,0 32,32 54,55 32,32 0,9 -10,-9 -32,-10 -6,-6 6Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-estrecho es-del-mundo" data-mapa-sitio="s3" data-mapa-nombre="Estrecho de Lezeris" data-mapa-que="estrecho o canal" data-mapa-zona="estrecho"><title>Estrecho de Lezeris</title><path d="M2000 1760l64 -144,-32 -32,-32 96Z" fill="#3577b8" stroke="#3577b8" stroke-width="2"></path><path class="mapa-trama es-zona-estrecho" d="M2000 1760l64 -144,-32 -32,-32 96Z" fill="url(#mapa-trama-estrecho)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Imperio de Lezeris&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/imperio_de_lezeris.webp" data-mapa-sitio="s5" data-mapa-nombre="Imperio de Lezeris" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Imperio de Lezeris</title><path d="M2553 1504l-19 16,42 32,19 0,0 -40,-29 -24,-13 0,-32 -22,-41 0,-10 6,42 32,22 -16Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2553 1504l-19 16,42 32,19 0,0 -40,-29 -24,-13 0,-32 -22,-41 0,-10 6,42 32,22 -16Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M890 1658l12 12,20 0,22 -22,-10 -10,0 -22,-38 -48,-16 58,10 6Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M890 1658l12 12,20 0,22 -22,-10 -10,0 -22,-38 -48,-16 58,10 6Z" fill="url(#mapa-trama-vecino)"></path></a><g class="mapa-forma es-zona-bahia es-del-mundo" data-mapa-sitio="s2" data-mapa-nombre="Golfo de Nereth" data-mapa-que="bahía o golfo" data-mapa-zona="bahia"><title>Golfo de Nereth</title><path d="M1952 1952l48 -128,-16 -48,-32 112Z" fill="#3a7fc2" stroke="#3a7fc2" stroke-width="2"></path><path class="mapa-trama es-zona-bahia" d="M1952 1952l48 -128,-16 -48,-32 112Z" fill="url(#mapa-trama-bahia)"></path></g><g class="mapa-forma es-zona-bahia es-del-mundo" data-mapa-sitio="s2" data-mapa-nombre="Golfo de Nereth" data-mapa-que="bahía o golfo" data-mapa-zona="bahia"><title>Golfo de Nereth</title><path d="M2032 2256l32 -64,0 -80,-16 -16Z" fill="#3a7fc2" stroke="#3a7fc2" stroke-width="2"></path><path class="mapa-trama es-zona-bahia" d="M2032 2256l32 -64,0 -80,-16 -16Z" fill="url(#mapa-trama-bahia)"></path></g><g class="mapa-forma es-zona-estrecho es-del-mundo" data-mapa-sitio="s3" data-mapa-nombre="Estrecho de Lezeris" data-mapa-que="estrecho o canal" data-mapa-zona="estrecho"><title>Estrecho de Lezeris</title><path d="M2064 1792l16 0,32 -112,-16 -32Z" fill="#3577b8" stroke="#3577b8" stroke-width="2"></path><path class="mapa-trama es-zona-estrecho" d="M2064 1792l16 0,32 -112,-16 -32Z" fill="url(#mapa-trama-estrecho)"></path></g><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M1056 1786l38 0,10 -10,-10 -16,-44 -6,-10 6Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M1056 1786l38 0,10 -10,-10 -16,-44 -6,-10 6Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Imperio de Lezeris&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/imperio_de_lezeris.webp" data-mapa-sitio="s5" data-mapa-nombre="Imperio de Lezeris" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Imperio de Lezeris</title><path d="M2585 1658l10 0,0 -28,-35 -14,-7 10Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2585 1658l10 0,0 -28,-35 -14,-7 10Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M730 1786l6 0,6 -20,-22 -38,-10 6Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M730 1786l6 0,6 -20,-22 -38,-10 6Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Ruinas de Nereth&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/ruinas_de_nereth.webp" data-mapa-sitio="s1" data-mapa-nombre="Ruinas de Nereth" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Ruinas de Nereth</title><path d="M2224 720l9 -10,-41 -32,-10 10Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2224 720l9 -10,-41 -32,-10 10Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Santo Camino de Kada&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/santo_camino_de_kada.webp" data-mapa-sitio="s4" data-mapa-nombre="Santo Camino de Kada" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Santo Camino de Kada</title><path d="M1402 2144l6 6,26 0,6 -6,-6 -6,-26 0Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M1402 2144l6 6,26 0,6 -6,-6 -6,-26 0Z" fill="url(#mapa-trama-vecino)"></path></a><a class="mapa-forma es-enlace es-zona-vecino" href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html" data-mapa-ficha="{&quot;pagina&quot;: &quot;Ruinas de Nereth&quot;, &quot;region&quot;: &quot;Tierras Encantadas&quot;}" data-mapa-bandera="/wiki/imagenes/ruinas_de_nereth.webp" data-mapa-sitio="s1" data-mapa-nombre="Ruinas de Nereth" data-mapa-que="país vecino · otro mapa" data-mapa-zona="vecino" tabindex="-1"><title>Ruinas de Nereth</title><path d="M2585 826l0 22,10 10,0 -46Z" fill="#9a8fb0" stroke="#9a8fb0" stroke-width="2"></path><path class="mapa-trama es-zona-vecino" d="M2585 826l0 22,10 10,0 -46Z" fill="url(#mapa-trama-vecino)"></path></a></g><g class="mapa-nombres-naturales"><path id="mapa-nombre-zona-19" d="M46.64 1145.55 Q496.25 2209.71 1598.19 2125.06" fill="none"></path><text class="mapa-nombre-natural es-zona-bahia" font-size="117.95" stroke-width="18.87" letter-spacing="17.69" dominant-baseline="central"><textPath href="#mapa-nombre-zona-19" startOffset="50%" text-anchor="middle">Golfo de Nereth</textPath></text><path id="mapa-nombre-zona-24" d="M2253.55 657.76 Q2108.03 1196.19 2546.13 1600.23" fill="none"></path><text class="mapa-nombre-natural es-zona-estrecho" font-size="117.95" stroke-width="18.87" letter-spacing="4.89" dominant-baseline="central" dy="-67.82"><textPath href="#mapa-nombre-zona-24" startOffset="50%" text-anchor="middle">Estrecho</textPath></text><text class="mapa-nombre-natural es-zona-estrecho" font-size="117.95" stroke-width="18.87" letter-spacing="4.89" dominant-baseline="central" dy="67.82"><textPath href="#mapa-nombre-zona-24" startOffset="50%" text-anchor="middle">de Lezeris</textPath></text></g><g class="mapa-escala"><rect class="mapa-escala-fondo" x="57.09" y="2237.31" width="351.54" height="28.55"></rect><rect class="mapa-escala-clara" x="64.88" y="2245.09" width="167.99" height="12.97"></rect><rect class="mapa-escala-oscura" x="232.86" y="2245.09" width="167.99" height="12.97"></rect><text class="mapa-escala-cifra" x="64.88" y="2224.33" font-size="43.25" stroke-width="8.65">5 km</text></g></svg>
+                </div>
+
+                <div class="mapa-leyenda" id="mapa-leyenda" data-mapa-leyenda><h2 class="mapa-sitios-titulo" id="mapa-leyenda-titulo">Leyenda</h2><ul><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-1" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0 12 L12 0 M-3 3 L3 -3 M9 15 L15 9" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="0.84" stroke-linecap="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-vecino" x="1" y="1" width="32" height="20" fill="#9a8fb0"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-1)"></rect></svg></span>país vecino</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-2" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0.6 3.6 q1.44 -1.44 2.88 0 t2.88 0 M6 9.36 q1.44 -1.44 2.88 0 t2.88 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="0.84" stroke-linecap="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-bahia" x="1" y="1" width="32" height="20" fill="#3a7fc2"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-2)"></rect></svg></span>bahía o golfo</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-3" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0.6 3.6 q1.44 -1.44 2.88 0 t2.88 0 M6 9.36 q1.44 -1.44 2.88 0 t2.88 0" stroke="#ffffff" stroke-opacity="0.6" fill="none" stroke-width="0.84" stroke-linecap="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-estrecho" x="1" y="1" width="32" height="20" fill="#3577b8"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-3)"></rect></svg></span>estrecho o canal</li><li><span class="mapa-leyenda-marca es-dibujo" aria-hidden="true"><svg viewBox="0 0 34 22" width="34" height="22" focusable="false"><defs><pattern id="mapa-leyenda-trama-4" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0.84 4.8 l2.16 -2.64 l2.16 2.64 M6.84 10.8 l2.16 -2.64 l2.16 2.64" stroke="#1b1020" stroke-opacity="0.5" fill="none" stroke-width="0.84" stroke-linecap="round" stroke-linejoin="round"></path></pattern></defs><rect class="mapa-leyenda-zona es-montana" x="1" y="1" width="32" height="20" fill="#8d6e63"></rect><rect x="1" y="1" width="32" height="20" fill="url(#mapa-leyenda-trama-4)"></rect></svg></span>montaña</li></ul><p class="mapa-escala-texto">Escala: la barra de abajo a la izquierda del mapa mide 5 km. De viaje se hacen a pie 30 km al día, a caballo 50 km al día.</p></div>
+            </div>
+
+            <p class="mapa-ayuda">
+                La rueda del ratón acerca y aleja; se arrastra con el dedo
+                o con el ratón. Con el teclado: las flechas lo mueven y
+                <kbd>+</kbd> y <kbd>−</kbd> acercan y alejan.
+            </p>
+
+            <nav class="mapa-sitios" aria-labelledby="mapa-sitios-titulo"><h2 class="mapa-sitios-titulo" id="mapa-sitios-titulo">Lo que hay en el mapa</h2><ul class="mapa-sitios-lista"><li class="mapa-sitio-item"><span class="mapa-sitio" data-mapa-sitio="s3"><span class="mapa-sitio-color" style="--mapa-color: #3577b8" aria-hidden="true"></span><span class="mapa-sitio-nombre">Estrecho de Lezeris</span><span class="mapa-sitio-nota">estrecho o canal</span></span></li><li class="mapa-sitio-item"><span class="mapa-sitio" data-mapa-sitio="s2"><span class="mapa-sitio-color" style="--mapa-color: #3a7fc2" aria-hidden="true"></span><span class="mapa-sitio-nombre">Golfo de Nereth</span><span class="mapa-sitio-nota">bahía o golfo</span></span></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/mapa_imperio_de_lezeris.html" data-mapa-sitio="s5"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Imperio de Lezeris</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/archipielagos/tierras_encantadas/imperio_de_lezeris/imperio_de_lezeris.html" data-mapa-sitio="s5"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Imperio de Lezeris</span><span class="mapa-sitio-nota">país vecino</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/mapa_ruinas_de_nereth.html" data-mapa-sitio="s1"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Ruinas de Nereth</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/ruinas_de_nereth.html" data-mapa-sitio="s1"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Ruinas de Nereth</span><span class="mapa-sitio-nota">país vecino</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/mapa_santo_camino_de_kada.html" data-mapa-sitio="s4"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Santo Camino de Kada</span><span class="mapa-sitio-nota">país vecino · otro mapa</span></a></li><li class="mapa-sitio-item"><a class="mapa-sitio es-enlace" href="/wiki/mapamundi/archipielagos/tierras_encantadas/santo_camino_de_kada/santo_camino_de_kada.html" data-mapa-sitio="s4"><span class="mapa-sitio-color" style="--mapa-color: #9a8fb0" aria-hidden="true"></span><span class="mapa-sitio-nombre">Santo Camino de Kada</span><span class="mapa-sitio-nota">país vecino</span></a></li></ul></nav>
+
+            <a class="mundo-volver mundo-volver-abajo" href="/wiki/mapamundi/archipielagos/tierras_encantadas/infierno_frondoso/infierno_frondoso.html">← volver a Infierno Frondoso</a>
+        </section>
+    </main>
+</body>
+</html>

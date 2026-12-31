@@ -1108,6 +1108,11 @@ function contenidoDeSeccionMundo(grupo, fichas, irA) {
         caja.appendChild(vacia);
         return caja;
     }
+    if ((grupo || "").toString().trim().toLowerCase() === "lugares") {
+        caja.appendChild(lugaresPorCarpetasMundo(fichas));
+        filtrosDeSeccionMundo(caja, fichas, grupo);
+        return caja;
+    }
     const sueltas = fichas.filter((f) => !etiquetasDeReparto(f).length);
     if (sueltas.length) {
         caja.appendChild(listaDeFichasMundo(sueltas));
@@ -1168,6 +1173,79 @@ function contenidoDeSeccionMundo(grupo, fichas, irA) {
     });
     filtrosDeSeccionMundo(caja, fichas, grupo);
     return caja;
+}
+function lugaresPorCarpetasMundo(fichas) {
+    const raiz = { hijos: new Map(), fichas: [] };
+    fichas.forEach((f) => {
+        const partes = (f.carpeta || "").toString().split("/").filter(Boolean);
+        if (partes.length && partes[0].toLowerCase() === "lugares") {
+            partes.shift();
+        }
+        let nodo = raiz;
+        partes.slice(0, 2).forEach((p) => {
+            if (!nodo.hijos.has(p)) {
+                nodo.hijos.set(p, { hijos: new Map(), fichas: [] });
+            }
+            nodo = nodo.hijos.get(p);
+        });
+        nodo.fichas.push(f);
+    });
+    const queEs = (f) => ((f.que || (Array.isArray(f.sub) && f.sub[0]) || "Otros") + "").trim() || "Otros";
+    const porClase = (lista) => {
+        const caja = document.createDocumentFragment();
+        const clases = new Map();
+        lista.forEach((f) => {
+            const q = queEs(f);
+            if (!clases.has(q)) {
+                clases.set(q, []);
+            }
+            clases.get(q).push(f);
+        });
+        [...clases.keys()].sort((a, b) => a.localeCompare(b, "es")).forEach((q) => {
+            const titulo = document.createElement("h5");
+            titulo.className = "mundo-lugares-clase";
+            titulo.textContent = q + " (" + clases.get(q).length + ")";
+            caja.appendChild(titulo);
+            caja.appendChild(listaDeFichasMundo(clases.get(q).sort((a, b) => a.titulo.localeCompare(b.titulo, "es")), true));
+        });
+        return caja;
+    };
+    const cuantas = (nodo) => nodo.fichas.length + [...nodo.hijos.values()].reduce((n, h) => n + cuantas(h), 0);
+    const parte = (nombre, nodo, nivel) => {
+        const det = document.createElement("details");
+        det.className = "mundo-seccion-parte" + (nivel > 1 ? " es-pais" : "");
+        det.open = nivel === 1;
+        const cabecera = document.createElement("summary");
+        cabecera.className = "mundo-seccion-parte-cabecera";
+        cabecera.id = "ventana-" + idDeSubMundo(nombre);
+        const flecha = document.createElement("span");
+        flecha.className = "mundo-sub-flecha";
+        flecha.setAttribute("aria-hidden", "true");
+        flecha.textContent = "▾";
+        cabecera.appendChild(flecha);
+        const titulo = document.createElement(nivel === 1 ? "h3" : "h4");
+        titulo.className = "mundo-seccion-parte-titulo";
+        titulo.textContent = nombre;
+        cabecera.appendChild(titulo);
+        const cuenta = document.createElement("span");
+        cuenta.className = "mundo-grupo-cuenta";
+        const n = cuantas(nodo);
+        cuenta.textContent = n === 1 ? "1 lugar" : n + " lugares";
+        cabecera.appendChild(cuenta);
+        det.appendChild(cabecera);
+        if (nodo.fichas.length) {
+            det.appendChild(porClase(nodo.fichas));
+        }
+        [...nodo.hijos.keys()].sort((a, b) => a.localeCompare(b, "es")).forEach((k) => det.appendChild(parte(k, nodo.hijos.get(k), nivel + 1)));
+        return det;
+    };
+    const salida = document.createElement("div");
+    salida.className = "mundo-lugares";
+    if (raiz.fichas.length) {
+        salida.appendChild(porClase(raiz.fichas));
+    }
+    [...raiz.hijos.keys()].sort((a, b) => a.localeCompare(b, "es")).forEach((k) => salida.appendChild(parte(k, raiz.hijos.get(k), 1)));
+    return salida;
 }
 function filtrosDeSeccionMundo(caja, fichas, grupo) {
     if ((grupo || "").toString().toLowerCase() === "mapamundi") {

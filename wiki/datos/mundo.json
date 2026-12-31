@@ -734,6 +734,29 @@
         "miniatura": ""
     },
     {
+        "titulo": "Horda de Rul",
+        "url": "/wiki/mapamundi/partaria/horda_de_rul/horda_de_rul.html",
+        "carpeta": "Mapamundi/Partaria/Horda de Rul",
+        "etiquetas": [
+            "Mapamundi",
+            "Partaria"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Partaria"
+        ],
+        "que": "País",
+        "resumen": "Horda de Rul está en Partaria.",
+        "region": "Partaria",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/horda_de_rul.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "Imperio Friscadio",
         "url": "/wiki/mapamundi/partaria/imperio_friscadio/imperio_friscadio.html",
         "carpeta": "Mapamundi/Partaria/Imperio Friscadio",
@@ -1416,6 +1439,29 @@
         "miniatura": ""
     },
     {
+        "titulo": "Confín de Bodo",
+        "url": "/wiki/mapamundi/archipielagos/confin_de_bodo/confin_de_bodo.html",
+        "carpeta": "Mapamundi/Archipiélagos/Confín de Bodo",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Confín de Bodo es una isla independiente del Mar Ignoto del Este.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/confin_de_bodo.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "Corona de Mogla",
         "url": "/wiki/mapamundi/archipielagos/archipielago_de_lunas/corona_de_mogla/corona_de_mogla.html",
         "carpeta": "Mapamundi/Archipiélagos/Archipiélago de Lunas/Corona de Mogla",
@@ -1508,6 +1554,29 @@
         "miniatura": ""
     },
     {
+        "titulo": "Dominio de Drul",
+        "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/dominio_de_drul/dominio_de_drul.html",
+        "carpeta": "Mapamundi/Archipiélagos/Tierras Encantadas/Dominio de Drul",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Dominio de Drul está en Tierras Encantadas.",
+        "region": "Tierras Encantadas",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/dominio_de_drul.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "Dominio de Lyca",
         "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/archipielago_fragmentado/dominio_de_lyca/dominio_de_lyca.html",
         "carpeta": "Mapamundi/Archipiélagos/Tierras Encantadas/Archipiélago Fragmentado/Dominio de Lyca",
@@ -1595,6 +1664,29 @@
         "subraza_de": "",
         "relleno": true,
         "bandera": "/wiki/imagenes/franja_de_turia.webp",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Gema de Antorok",
+        "url": "/wiki/mapamundi/archipielagos/gema_de_antorok/gema_de_antorok.html",
+        "carpeta": "Mapamundi/Archipiélagos/Gema de Antorok",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Gema de Antorok es una isla independiente del Mar Ignoto del Este.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/gema_de_antorok.webp",
         "miniatura": ""
     },
     {
@@ -1755,6 +1847,52 @@
         "relleno": false,
         "bandera": "",
         "miniatura": "/wiki/imagenes/situacion/peque/isla_de_arbenia.webp"
+    },
+    {
+        "titulo": "Isla de Clomania",
+        "url": "/wiki/mapamundi/archipielagos/isla_de_clomania/isla_de_clomania.html",
+        "carpeta": "Mapamundi/Archipiélagos/Isla de Clomania",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Isla de Clomania es una isla independiente del Mar Ignoto del Oeste.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/isla_de_clomania.webp",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Isla de Serevla",
+        "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/isla_de_serevla/isla_de_serevla.html",
+        "carpeta": "Mapamundi/Archipiélagos/Tierras Encantadas/Isla de Serevla",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Isla de Serevla está en Tierras Encantadas.",
+        "region": "Tierras Encantadas",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/isla_de_serevla.webp",
+        "miniatura": ""
     },
     {
         "titulo": "Isla de Telvetia",
@@ -2169,6 +2307,29 @@
         "miniatura": ""
     },
     {
+        "titulo": "Peñón de Mira",
+        "url": "/wiki/mapamundi/archipielagos/penon_de_mira/penon_de_mira.html",
+        "carpeta": "Mapamundi/Archipiélagos/Peñón de Mira",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Peñón de Mira es un peñón independiente del Mar Ignoto del Oeste.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/penon_de_mira.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "Popalola",
         "url": "/wiki/mapamundi/archipielagos/faros_del_mar_ciego/popalola/popalola.html",
         "carpeta": "Mapamundi/Archipiélagos/Faros del Mar Ciego/Popalola",
@@ -2212,6 +2373,52 @@
         "subraza_de": "",
         "relleno": true,
         "bandera": "/wiki/imagenes/paramo_de_esnirma.webp",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Páramo Esmeralda",
+        "url": "/wiki/mapamundi/archipielagos/paramo_esmeralda/paramo_esmeralda.html",
+        "carpeta": "Mapamundi/Archipiélagos/Páramo Esmeralda",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Páramo Esmeralda es una isla independiente del Mar Ignoto del Este.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/paramo_esmeralda.webp",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Reino de Amiel",
+        "url": "/wiki/mapamundi/archipielagos/reino_de_amiel/reino_de_amiel.html",
+        "carpeta": "Mapamundi/Archipiélagos/Reino de Amiel",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Reino de Amiel es un reino de dos islas del Mar Ignoto del Oeste.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/reino_de_amiel.webp",
         "miniatura": ""
     },
     {
@@ -2307,6 +2514,29 @@
         "miniatura": ""
     },
     {
+        "titulo": "República de Tirnael",
+        "url": "/wiki/mapamundi/archipielagos/republica_de_tirnael/republica_de_tirnael.html",
+        "carpeta": "Mapamundi/Archipiélagos/República de Tirnael",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "República de Tirnael es una república de tres islas del Mar Ignoto del Oeste.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/republica_de_tirnael.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "Ruinas de Nereth",
         "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/ruinas_de_nereth/ruinas_de_nereth.html",
         "carpeta": "Mapamundi/Archipiélagos/Tierras Encantadas/Ruinas de Nereth",
@@ -2399,6 +2629,52 @@
         "miniatura": ""
     },
     {
+        "titulo": "Sharvargfell",
+        "url": "/wiki/mapamundi/archipielagos/sharvargfell/sharvargfell.html",
+        "carpeta": "Mapamundi/Archipiélagos/Sharvargfell",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Sharvargfell es una isla independiente del Mar Ignoto del Este.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/sharvargfell.webp",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Skarhreim",
+        "url": "/wiki/mapamundi/archipielagos/skarhreim/skarhreim.html",
+        "carpeta": "Mapamundi/Archipiélagos/Skarhreim",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Skarhreim es una isla independiente del Mar Ignoto del Este.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/skarhreim.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "Talaiva",
         "url": "/wiki/mapamundi/archipielagos/faros_del_mar_ciego/talaiva/talaiva.html",
         "carpeta": "Mapamundi/Archipiélagos/Faros del Mar Ciego/Talaiva",
@@ -2468,6 +2744,52 @@
         "miniatura": ""
     },
     {
+        "titulo": "Tierra Ciega",
+        "url": "/wiki/mapamundi/archipielagos/tierra_ciega/tierra_ciega.html",
+        "carpeta": "Mapamundi/Archipiélagos/Tierra Ciega",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Tierra Ciega es una isla independiente del Mar Ignoto del Oeste.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/tierra_ciega.webp",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tierra de Espectros",
+        "url": "/wiki/mapamundi/archipielagos/tierra_de_espectros/tierra_de_espectros.html",
+        "carpeta": "Mapamundi/Archipiélagos/Tierra de Espectros",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Tierra de Espectros es una isla independiente del Mar Ignoto del Este.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/tierra_de_espectros.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "Tierras Encantadas",
         "url": "/wiki/mapamundi/archipielagos/tierras_encantadas/tierras_encantadas.html",
         "carpeta": "Mapamundi/Archipiélagos/Tierras Encantadas",
@@ -2487,6 +2809,29 @@
         "relleno": false,
         "bandera": "",
         "miniatura": "/wiki/imagenes/situacion/peque/tierras_encantadas.webp"
+    },
+    {
+        "titulo": "Tir-na-Fae",
+        "url": "/wiki/mapamundi/archipielagos/tir_na_fae/tir_na_fae.html",
+        "carpeta": "Mapamundi/Archipiélagos/Tir-na-Fae",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Tir-na-Fae es una isla independiente del Mar Ignoto del Oeste.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/tir_na_fae.webp",
+        "miniatura": ""
     },
     {
         "titulo": "Tzeibalba",
@@ -2650,6 +2995,29 @@
         "miniatura": ""
     },
     {
+        "titulo": "Última lágrima",
+        "url": "/wiki/mapamundi/archipielagos/ultima_lagrima/ultima_lagrima.html",
+        "carpeta": "Mapamundi/Archipiélagos/Última lágrima",
+        "etiquetas": [
+            "Mapamundi",
+            "Archipiélagos"
+        ],
+        "grupo": "Mapamundi",
+        "sub": [
+            "Archipiélagos"
+        ],
+        "que": "País",
+        "resumen": "Última lágrima es una isla independiente del Mar Ignoto del Este.",
+        "region": "",
+        "filtros": {
+            "qué es": "País"
+        },
+        "subraza_de": "",
+        "relleno": true,
+        "bandera": "/wiki/imagenes/ultima_lagrima.webp",
+        "miniatura": ""
+    },
+    {
         "titulo": "La Cosmología de Cralëa",
         "url": "/wiki/cosmologia/la_cosmologia_de_cralea.html",
         "carpeta": "Cosmología",
@@ -2786,8 +3154,8 @@
     },
     {
         "titulo": "El Ciclo de los Heraldos",
-        "url": "/wiki/calendario/el_ciclo_de_los_heraldos.html",
-        "carpeta": "Calendario",
+        "url": "/wiki/utilidades/calendario/el_ciclo_de_los_heraldos.html",
+        "carpeta": "Utilidades/Calendario",
         "etiquetas": [
             "Cosmología",
             "Calendario"
@@ -2801,6 +3169,6219 @@
         "region": "",
         "filtros": {
             "qué es": "Calendario"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Belmouret",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/belmouret.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ciudades"
+        ],
+        "grupo": "lugares",
+        "sub": [],
+        "que": "Ciudad",
+        "resumen": "Belmouret es",
+        "region": "",
+        "filtros": {
+            "qué es": "Ciudad",
+            "ubicación": "Vauperrin, Condado de Burcrelle",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Clovignon",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/clovignon.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ciudades"
+        ],
+        "grupo": "lugares",
+        "sub": [],
+        "que": "Ciudad",
+        "resumen": "Clovignon es",
+        "region": "",
+        "filtros": {
+            "qué es": "Ciudad",
+            "ubicación": "Flemasse, Condado de Burcrelle",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Jouloix",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/jouloix.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ciudades"
+        ],
+        "grupo": "lugares",
+        "sub": [],
+        "que": "Ciudad",
+        "resumen": "Jouloix es",
+        "region": "",
+        "filtros": {
+            "qué es": "Ciudad",
+            "ubicación": "Clairmurmulle, Condado de Burcrelle",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Landemois",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/landemois.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ciudades"
+        ],
+        "grupo": "lugares",
+        "sub": [],
+        "que": "Ciudad",
+        "resumen": "Landemois es",
+        "region": "",
+        "filtros": {
+            "qué es": "Ciudad",
+            "ubicación": "Saint-Réval, Condado de Burcrelle",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Lonteblois",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/lonteblois.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ciudades"
+        ],
+        "grupo": "lugares",
+        "sub": [],
+        "que": "Ciudad",
+        "resumen": "Lonteblois es",
+        "region": "",
+        "filtros": {
+            "qué es": "Ciudad",
+            "ubicación": "Brumecôte, Condado de Burcrelle",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tilleforge",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/tilleforge.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ciudades"
+        ],
+        "grupo": "lugares",
+        "sub": [],
+        "que": "Ciudad",
+        "resumen": "Tilleforge es",
+        "region": "",
+        "filtros": {
+            "qué es": "Ciudad",
+            "ubicación": "Bréval, Condado de Burcrelle",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Algaroll",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/algaroll.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Algaroll es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Castelroux, Reino de Neclaverna",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Almedina",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/almedina.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Almedina es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Qamaría, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Almodons",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/almodons.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Almodons es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ardeluna, Reino de Neclaverna",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Almonesta",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/almonesta.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Almonesta es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Alvarena, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Alnabejo",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/alnabejo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Alnabejo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Qamaría, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Altajara",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/altajara.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Altajara es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Alvarena, Reino de Telzaria",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Altoceniza",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/altoceniza.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Altoceniza es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Alzaira",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/alzaira.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Alzaira es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Alvarena, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Alzamur",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/alzamur.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Alzamur es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Cendoblo, Reino de Zaustilla",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ambraversa",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/ambraversa.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Ambraversa es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Campodorado, Reino de Prunia",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Astracena",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/astracena.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Astracena es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Valdepliego, Reino de Zaustilla",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Aubrignet",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/aubrignet.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Aubrignet es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Clairmurmulle, Condado de Burcrelle",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bajoceleste",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/bajoceleste.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Bajoceleste es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Terrafilosa, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bargelina",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/bargelina.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Bargelina es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Merovena, Marquesado de Setra",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bataça",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/bataca.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Bataça es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Benalora",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/benalora.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Benalora es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Qamaría, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Beneluna",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/beneluna.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Beneluna es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Zoravena, Reino de Telzaria",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bercemuda",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/bercemuda.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Bercemuda es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Tormesía, Reino de Zaustilla",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Berransa",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/berransa.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Berransa es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Dracalenya, Reino de Neclaverna",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bezzaro",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/bezzaro.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Bezzaro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Belmontezza, Marquesado de Setra",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Botingas",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/botingas.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Botingas es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bozollín",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/bozollin.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Bozollín es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñadraca, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brozalodo",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/brozalodo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Brozalodo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brujamar",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/brujamar.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Brujamar es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brujeza",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/brujeza.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Brajalud es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñadraca, Reino de Zaustilla",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brujoblás",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/brujoblas.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Brujoblás es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñadraca, Reino de Zaustilla",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brumária",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/brumaria.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Brumária es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Carvalheda",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/carvalheda.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Carvalheda es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Castrayuno",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/castrayuno.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Castrayuno es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Valdepliego, Reino de Zaustilla",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cazalberro",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/cazalberro.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Cazalberro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Alvarena, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ceranello",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/ceranello.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Ceranello es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Vesperia, Marquesado de Setra",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cobreira",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/cobreira.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Cobreira es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Corohondo",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/corohondo.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Corohondo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñafría, Reino de Zaustilla",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Corvault",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/corvault.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Corvault es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Bréval, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Costavora",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/costavora.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Costavora es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Tormesía, Reino de Zaustilla",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Danteuf",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/danteuf.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Danteuf es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Vauperrin, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Deldouro",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/deldouro.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Deldouro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Denaloria",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/denaloria.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Denaloria es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ardeluna, Reino de Neclaverna",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Draclavel",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/draclavel.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Draclavel es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Dracalenya, Reino de Neclaverna",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Durnèges",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/durneges.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Durnèges es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Flemasse, Condado de Burcrelle",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ebravega",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/ebravega.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Ebravega es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Tormesía, Reino de Zaustilla",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Edelels",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/edelels.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Edelels es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ardeluna, Reino de Neclaverna",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Elazzo",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/elazzo.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Elazzo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Vesperia, Marquesado de Setra",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Elbezena",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/elbezena.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Elbezena es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Zayhara, Reino de Telzaria",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Esquimia",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/esquimia.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Esquimia es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Castelroux, Reino de Neclaverna",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Estêvão",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/estevao.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Estêvão es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Feralobro",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/feralobro.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Feralobro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Cendoblo, Reino de Zaustilla",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Fergreneux",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/fergreneux.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Fergreneux es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Vauperrin, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Flacobeso",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/flacobeso.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Flacobeso es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Brisamiga, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Gallovalle",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/gallovalle.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Gallovalle es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Campodorado, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Grotunain",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/grotunain.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Grotunain es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Brumecôte, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Guadabroja",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/guadabroja.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Guadabroja es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Qamaría, Reino de Telzaria",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Lagarteira",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/lagarteira.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Lagarteira es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Leneza",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/leneza.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Leneza es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñadraca, Reino de Zaustilla",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Lispina",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/lispina.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Lispina es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Vesperia, Marquesado de Setra",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Llanonegro",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/llanonegro.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Llanonegro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Loulães",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/loulaes.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Loulães es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Luzímio",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/luzimio.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Luzímio es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Lélac",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/lelac.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Lélac es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Saint-Réval, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Martenègre",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/martenegre.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Martenègre es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Flemasse, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Mascavento",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/mascavento.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Mascavento es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Belmontezza, Marquesado de Setra",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Mersagona",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/mersagona.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Mersagona es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Castelroux, Reino de Neclaverna",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Miélago",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/mielago.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Miegobro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Valdepliego, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Moltaret",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/moltaret.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Moltaret es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Dracalenya, Reino de Neclaverna",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Mondogo",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/mondogo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Mondogo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Monteleña",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/montelena.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Monteleña es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Campodorado, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Mouraçopo",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/mouracopo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Mouraçopo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ménestière",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/menestiere.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Ménestière es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Flemasse, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Nargueiro",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/nargueiro.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Nargueiro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Neblagón",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/neblagon.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Neblagón es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Tormesía, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Nescalupo",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/nescalupo.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Nescalupo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Litorria, Marquesado de Setra",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Olaspuras",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/olaspuras.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Olaspuras es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Olveira",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/olveira.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Olveira es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Orebica",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/orebica.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Orebica es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñafría, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Pasoaciago",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/pasoaciago.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Pasoaciago es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Paspana",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/paspana.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Paspana es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Serenza, Marquesado de Setra",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Petrapura",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/petrapura.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Petrapura es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Valle Espada, Reino de Prunia",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Pinzacharcos",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/pinzacharcos.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Pinzacharcos es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Costafantasma, Reino de Prunia",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Plumedal",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/plumedal.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Plumedal es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Tormesía, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Pomarino",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/pomarino.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Pomarino es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Serenza, Marquesado de Setra",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Pradotina",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/pradotina.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Pradotina es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Brisamiga, Reino de Prunia",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Puertosoñado",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/puertosonado.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Puertosoñado es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Cuentolumbre, Reino de Prunia",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ritordano",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/ritordano.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Ritordano es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Belmontezza, Marquesado de Setra",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Savalta",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/savalta.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Savalta es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Llorençà, Reino de Neclaverna",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Serpeses",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/serpeses.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Serpeses es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Brumassà, Reino de Neclaverna",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Serrameu",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/serrameu.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Serrameu es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Sirovello",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/sirovello.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Sirovello es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Serenza, Marquesado de Setra",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Soploque",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/soploque.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Soploque es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñafría, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Sorroblo",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/sorroblo.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Sorroblo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Cendoblo, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Sotto",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/sotto.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Sotto es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Belmontezza, Marquesado de Setra",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Soutelo",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/soutelo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Soutelo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Taladela",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/taladela.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Taladela es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Brumassà, Reino de Neclaverna",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Talquets",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/talquets.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Talquets es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Llorençà, Reino de Neclaverna",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tenfositi",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/tenfositi.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Tenfositi es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Litorria, Marquesado de Setra",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tomança",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/tomanca.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Tomança es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tornavilla",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/tornavilla.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Tornavilla es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Cendoblo, Reino de Zaustilla",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Torrealta",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/torrealta.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Torrealta es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Costafantasma, Reino de Prunia",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Trudencia",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/trudencia.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Trudencia es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Peñadraca, Reino de Zaustilla",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tudiconne",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/tudiconne.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Tudiconne es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Flemasse, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tuvacieri",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/tuvacieri.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Tuvacieri es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Merovena, Marquesado de Setra",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Udeuvre",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/udeuvre.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Udeuvre es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Bréval, Condado de Burcrelle",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Uzcalebla",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/uzcalebla.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Uzcalebla es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Alqamar, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Valdebruna",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/valdebruna.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Valdebruna es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Alqamar, Reino de Telzaria",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Valsenna",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/valsenna.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Valsenna es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Vesperia, Marquesado de Setra",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Vegasombría",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/vegasombria.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Vegasombría es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Costafantasma, Reino de Prunia",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Vestaccio",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/vestaccio.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Vestaccio es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Castoria, Marquesado de Setra",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Villaespumosa",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/villaespumosa.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Villaespumosa es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Cuentolumbre, Reino de Prunia",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Villafría",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/villafria.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Cuelgacuervos es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Costafantasma, Reino de Prunia",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Virbalho",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/virbalho.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Virbalho es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Vistaespejo",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/vistaespejo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Vistaespejo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Brisamiga, Reino de Prunia",
+            "tipo": "Puerto"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Zalmora",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/zalmora.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Zalmora es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Zoravena, Reino de Telzaria",
+            "tipo": "Ciudad"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Zalmozar",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/zalmozar.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Asentamientos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Asentamientos"
+        ],
+        "que": "Asentamiento",
+        "resumen": "Zalmozar es",
+        "region": "",
+        "filtros": {
+            "qué es": "Asentamiento",
+            "ubicación": "Zayhara, Reino de Telzaria",
+            "tipo": "Pueblo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bosque Aciago",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/bosque_aciago.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Bosque Aciago es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bosque Augurio",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/bosque_augurio.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Bosque Augurio es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bosque de Murmullos",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/bosque_de_murmullos.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Bosque de Murmullos es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bosque de Zalmora",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/bosque_de_zalmora.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Bosque de Zalmora es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bosque Lumbre",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/bosque_lumbre.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Bosque Lumbre es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bosque Nubloso",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/bosque_nubloso.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Bosque Nubloso es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bosque Udol",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/bosque_udol.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Bosque Udol es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Campo de Ánimas",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/campo_de_animas.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Campo de Ánimas es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Encinar de Corbazora",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/encinar_de_corbazora.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Encinar de Corbazora es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Mata Adormecida",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/mata_adormecida.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Mata Adormecido es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Mata de Névora",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/mata_de_nevora.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Bosques"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Bosques"
+        ],
+        "que": "Bosque",
+        "resumen": "Mata de Névora es",
+        "region": "",
+        "filtros": {
+            "qué es": "Bosque",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Bosque"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Caldemera",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/caldemera.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Caldemera es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Brumassà, Reino de Neclaverna",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Castillo Clodia",
+        "url": "/wiki/lugares/azarasia/orden_de_clodia/castillo_clodia.html",
+        "carpeta": "Lugares/Azarasia/Orden de Clodia",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Castillo Clodia es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Campos de Valor, Orden de Clodia",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cerejeira",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/cerejeira.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Cerejeira es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Flambruca",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/flambruca.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Flambruca es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Peñadraca, Reino de Zaustilla",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Medinazara",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/medinazara.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Medinazara es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Qamaría, Reino de Telzaria",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Sarcola",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/sarcola.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Sarcola es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Castoria, Marquesado de Setra",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ségrange",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/segrange.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Ségrange es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Clairmurmulle, Condado de Burcrelle",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Torrelodosa",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/torrelodosa.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Capitales"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Capitales"
+        ],
+        "que": "Capital",
+        "resumen": "Torrelodosa es",
+        "region": "",
+        "filtros": {
+            "qué es": "Capital",
+            "ubicación": "Terrafilosa, Reino de Prunia",
+            "tipo": "Capital"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Carpatti",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/carpatti.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Carpatti es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Merovena, Marquesado de Setra",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cumbrehueso",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/cumbrehueso.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Cumbrehueso es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Terrafilosa, Reino de Prunia",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Docelobro",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/docelobro.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Docelobro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Litorria, Marquesado de Setra",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Flégriffe",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/flegriffe.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Flégriffe es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Bréval, Condado de Burcrelle",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Fort Sonbrumel",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/fort_sonbrumel.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Fort Sonbrumel es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Castelroux, Reino de Neclaverna",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Fuerte Aullido",
+        "url": "/wiki/lugares/azarasia/orden_de_clodia/fuerte_aullido.html",
+        "carpeta": "Lugares/Azarasia/Orden de Clodia",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Fuerte Aullido es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Campos de Valor, Orden de Clodia",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Fuerte Ceniza",
+        "url": "/wiki/lugares/azarasia/orden_de_clodia/fuerte_ceniza.html",
+        "carpeta": "Lugares/Azarasia/Orden de Clodia",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Fuerte Ceniza es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Campos de Valor, Orden de Clodia",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Fuerte Cortiza",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/fuerte_cortiza.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Fuerte Cortiza es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Zayhara, Reino de Telzaria",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Fuerte Goldamira",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/fuerte_goldamira.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Fuerte Goldamira es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Zoravena, Reino de Telzaria",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Sangrorrisco",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/sangrorrisco.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Sangrorrisco es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Sémir",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/semir.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Sémir es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Flemasse, Condado de Burcrelle",
+            "tipo": "Fortaleza"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Valdescalofrío",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/valdescalofrio.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Fortalezas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Fortalezas"
+        ],
+        "que": "Fortaleza",
+        "resumen": "Valdescalofrío es",
+        "region": "",
+        "filtros": {
+            "qué es": "Fortaleza",
+            "ubicación": "Cuentolumbre, Reino de Prunia",
+            "tipo": "Torre"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Lago Clodia",
+        "url": "/wiki/lugares/azarasia/orden_de_clodia/lago_clodia.html",
+        "carpeta": "Lugares/Azarasia/Orden de Clodia",
+        "etiquetas": [
+            "Lugares",
+            "Lagos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Lagos"
+        ],
+        "que": "Lago",
+        "resumen": "Lago Clodia es",
+        "region": "",
+        "filtros": {
+            "qué es": "Lago",
+            "ubicación": "Orden de Clodia",
+            "tipo": "Lago"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Lago Ponzoña",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/lago_ponzona.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Lagos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Lagos"
+        ],
+        "que": "Lago",
+        "resumen": "Lago Ponzoña es",
+        "region": "",
+        "filtros": {
+            "qué es": "Lago",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Lago"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Lago Valor",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/lago_valor.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Lagos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Lagos"
+        ],
+        "que": "Lago",
+        "resumen": "Lago Valor es",
+        "region": "",
+        "filtros": {
+            "qué es": "Lago",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Lago"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Runabrea",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/runabrea.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Mazmorras y ruinas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Mazmorras y ruinas"
+        ],
+        "que": "Mazmorra o ruina",
+        "resumen": "Runabrea es",
+        "region": "",
+        "filtros": {
+            "qué es": "Mazmorra o ruina",
+            "ubicación": "Ciénaga de Almas, Reino de Prunia",
+            "tipo": "Ruina"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Simavoraz",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/simavoraz.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Mazmorras y ruinas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Mazmorras y ruinas"
+        ],
+        "que": "Mazmorra o ruina",
+        "resumen": "Simavoraz es",
+        "region": "",
+        "filtros": {
+            "qué es": "Mazmorra o ruina",
+            "ubicación": "Valle Espada, Reino de Prunia",
+            "tipo": "Ruina"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Columna Calcinada",
+        "url": "/wiki/lugares/azarasia/union_de_las_cumbres_calcinadas/columna_calcinada.html",
+        "carpeta": "Lugares/Azarasia/Unión de las Cumbres Calcinadas",
+        "etiquetas": [
+            "Lugares",
+            "Montañas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Montañas"
+        ],
+        "que": "Montaña",
+        "resumen": "Columna Calcinada es",
+        "region": "",
+        "filtros": {
+            "qué es": "Montaña",
+            "ubicación": "Unión de las Cumbres Calcinadas",
+            "tipo": "Montaña"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cordillera de Los Filos",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/cordillera_de_los_filos.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Montañas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Montañas"
+        ],
+        "que": "Montaña",
+        "resumen": "Cordillera de Los Filos es",
+        "region": "",
+        "filtros": {
+            "qué es": "Montaña",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Montaña"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cumbre Iblis",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/cumbre_iblis.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Montañas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Montañas"
+        ],
+        "que": "Montaña",
+        "resumen": "Cumbre Iblis es",
+        "region": "",
+        "filtros": {
+            "qué es": "Montaña",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Montaña"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Montañas Bravas",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/montanas_bravas.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Montañas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Montañas"
+        ],
+        "que": "Montaña",
+        "resumen": "Montañas Bravas es",
+        "region": "",
+        "filtros": {
+            "qué es": "Montaña",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Montaña"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Picos Canailles",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/picos_canailles.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Montañas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Montañas"
+        ],
+        "que": "Montaña",
+        "resumen": "Picos Canailles es",
+        "region": "",
+        "filtros": {
+            "qué es": "Montaña",
+            "ubicación": "Condado de Burcrelle, Reino de Oritania",
+            "tipo": "Montaña"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Valle Mergano",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/valle_mergano.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Montañas"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Montañas"
+        ],
+        "que": "Montaña",
+        "resumen": "Valle Mergano es",
+        "region": "",
+        "filtros": {
+            "qué es": "Montaña",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Montaña"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ciénaga de Almas",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/cienaga_de_almas.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Pantanos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Pantanos"
+        ],
+        "que": "Pantano",
+        "resumen": "Ciénaga de Almas es",
+        "region": "",
+        "filtros": {
+            "qué es": "Pantano",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Pantano"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Alqamar",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/alqamar.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Alqamar es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Alvarena",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/alvarena.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Alvarena es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Ardeluna",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/ardeluna.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Ardeluna es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Belmontezza",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/belmontezza.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Belmontera es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brisamiga",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/brisamiga.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Brisamiga es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brumassà",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/brumassa.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Brumassà es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brumecôte",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/brumecote.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Brumecôte es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Bréval",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/breval.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Bréval es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Campodorado",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/campodorado.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Campodorado es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Campos de Valor",
+        "url": "/wiki/lugares/azarasia/orden_de_clodia/campos_de_valor.html",
+        "carpeta": "Lugares/Azarasia/Orden de Clodia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Campos de Valor es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Orden de Clodia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Castelroux",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/castelroux.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Castelroux es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Castoria",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/castoria.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Castoria es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cendoblo",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/cendoblo.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Cendoblo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Clairmurmulle",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/clairmurmulle.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Clairmurmulle es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Costafantasma",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/costafantasma.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Costafantasma es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Cuentolumbre",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/cuentolumbre.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Cuentolumbre es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Dracalenya",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/dracalenya.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Dracalenya es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Flemasse",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/flemasse.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Flemasse es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Litorria",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/litorria.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Litorria es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Llorençà",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/llorenca.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Llorençà es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Merovena",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/merovena.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Merovena es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Peñadraca",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/penadraca.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Peñadraca es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Peñafría",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/penafria.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Peñafría es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Costafantasma, Reino de Zaustilla, Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Qamaría",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/qamaria.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Qamaría es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Saint-Réval",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/saint_reval.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Saint-Réval es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Serenza",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/serenza.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Serenza es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Terrafilosa",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/terrafilosa.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Terrafilosa es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tierras del Valor",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/tierras_del_valor.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Tierras del Valor es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Tormesía",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/tormesia.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Tormesia es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Valdepliego",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/valdepliego.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Valdepliego es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Valle Espada",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/valle_espada.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Valle Espada es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Vauperrin",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/vauperrin.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Vauperrin es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Vesperia",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/vesperia.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Vesperia es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Zayhara",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/zayhara.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Zayhara es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Zoravena",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/zoravena.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Provincias"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Provincias"
+        ],
+        "que": "Provincia",
+        "resumen": "Zoravena es",
+        "region": "",
+        "filtros": {
+            "qué es": "Provincia",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Provincia"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Acarno",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/rio_acarno.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Acarno es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Alnajara",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/rio_alnajara.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Alnajara es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Aneda",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_aneda.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Aneda es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Belmejo",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/rio_belmejo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Belmejo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Brucerbo",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/rio_brucerbo.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Brucerbo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Calebre",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/rio_calebre.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Calebre es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Cendero",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/rio_cendero.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Cendero es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Cerón",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_ceron.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Cerón es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Clavo",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_clavo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Clavo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Clodia",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/rio_clodia.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Clodia es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Crota",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/rio_crota.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Crota es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Cárdena",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_cardena.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Cárdena es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Debro",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_debro.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Debro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Eldera",
+        "url": "/wiki/lugares/azarasia/orden_de_clodia/rio_eldera.html",
+        "carpeta": "Lugares/Azarasia/Orden de Clodia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Eldera es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Orden de Clodia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Entanilla",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/rio_entanilla.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Entanilla es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Erbello",
+        "url": "/wiki/lugares/azarasia/reino_de_telzaria/rio_erbello.html",
+        "carpeta": "Lugares/Azarasia/Reino de Telzaria",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Erbello es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Telzaria",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Ereda",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_ereda.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Ereda es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Esna",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_esna.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Esna es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Freda",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/rio_freda.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Freda es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Frigi",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_frigi.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Frigi es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Ginto",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_ginto.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Ginto es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Godalha",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/rio_godalha.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Godalha es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Graco",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_graco.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Graco es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Iblis",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_iblis.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Iblis es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia, Reino de Telzaria",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Leta",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/rio_leta.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Leta es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Linde",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_linde.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Linde es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Melo",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/rio_melo.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Melo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Meyo",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_meyo.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Meyo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Millo",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_millo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Millo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Mochico",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/rio_mochico.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Mochico es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Negro",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/rio_negro.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Negro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Neclaverna, Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Palas",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_palas.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Palas es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Peste",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_peste.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Peste es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Ploro",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_ploro.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Ploro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Runí",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/rio_runi.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Runí es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Sevro",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_sevro.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Sevro es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Sobado",
+        "url": "/wiki/lugares/azarasia/reino_de_oritania/rio_sobado.html",
+        "carpeta": "Lugares/Azarasia/Reino de Oritania",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Sobado es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Oritania",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Teleré",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/rio_telere.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Teleré es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Teria",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_teria.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Teria es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Tolgo",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_tolgo.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Tolgo es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Valbra",
+        "url": "/wiki/lugares/azarasia/reino_de_neclaverna/rio_valbra.html",
+        "carpeta": "Lugares/Azarasia/Reino de Neclaverna",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Valbra es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Neclaverna",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Valeta",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_valeta.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Valeta es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Valor",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_valor.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Valor es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Varenne",
+        "url": "/wiki/lugares/azarasia/condado_de_burcrelle/rio_varenne.html",
+        "carpeta": "Lugares/Azarasia/Condado de Burcrelle",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Varenne es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Condado de Burcrelle",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Vitra",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/rio_vitra.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Vitra es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Zarza",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/rio_zarza.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Zarza es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Río Zieri",
+        "url": "/wiki/lugares/azarasia/marquesado_de_setra/rio_zieri.html",
+        "carpeta": "Lugares/Azarasia/Marquesado de Setra",
+        "etiquetas": [
+            "Lugares",
+            "Ríos"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Ríos"
+        ],
+        "que": "Río",
+        "resumen": "Río Zieri es",
+        "region": "",
+        "filtros": {
+            "qué es": "Río",
+            "ubicación": "Marquesado de Setra",
+            "tipo": "Río"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Brisaeterna",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/brisaeterna.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Templos y santuarios"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Templos y santuarios"
+        ],
+        "que": "Templo",
+        "resumen": "Brisaeterna es",
+        "region": "",
+        "filtros": {
+            "qué es": "Templo",
+            "ubicación": "Brisamiga, Reino de Prunia",
+            "tipo": "Templo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Forjaceleste",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/forjaceleste.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Templos y santuarios"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Templos y santuarios"
+        ],
+        "que": "Templo",
+        "resumen": "Forjaceleste es",
+        "region": "",
+        "filtros": {
+            "qué es": "Templo",
+            "ubicación": "Terrafilosa, Reino de Prunia",
+            "tipo": "Templo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Fosalumbre",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/fosalumbre.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Templos y santuarios"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Templos y santuarios"
+        ],
+        "que": "Templo",
+        "resumen": "Fosalumbre es",
+        "region": "",
+        "filtros": {
+            "qué es": "Templo",
+            "ubicación": "Cuentolumbre, Reino de Prunia",
+            "tipo": "Templo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Pozovalor",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/pozovalor.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Templos y santuarios"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Templos y santuarios"
+        ],
+        "que": "Templo",
+        "resumen": "Pozovalor es",
+        "region": "",
+        "filtros": {
+            "qué es": "Templo",
+            "ubicación": "Valle Espada, Reino de Prunia",
+            "tipo": "Templo"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Montes Tiznados",
+        "url": "/wiki/lugares/archipielagos/reino_de_zaustilla/montes_tiznados.html",
+        "carpeta": "Lugares/Archipiélagos/Reino de Zaustilla",
+        "etiquetas": [
+            "Lugares",
+            "Valles"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Valles"
+        ],
+        "que": "Valle",
+        "resumen": "Montes Tiznados es",
+        "region": "",
+        "filtros": {
+            "qué es": "Valle",
+            "ubicación": "Reino de Zaustilla",
+            "tipo": "Valle"
+        },
+        "subraza_de": "",
+        "relleno": false,
+        "bandera": "",
+        "miniatura": ""
+    },
+    {
+        "titulo": "Valle Musgoso",
+        "url": "/wiki/lugares/azarasia/reino_de_prunia/valle_musgoso.html",
+        "carpeta": "Lugares/Azarasia/Reino de Prunia",
+        "etiquetas": [
+            "Lugares",
+            "Valles"
+        ],
+        "grupo": "lugares",
+        "sub": [
+            "Valles"
+        ],
+        "que": "Valle",
+        "resumen": "Valle Musgoso es",
+        "region": "",
+        "filtros": {
+            "qué es": "Valle",
+            "ubicación": "Reino de Prunia",
+            "tipo": "Valle"
         },
         "subraza_de": "",
         "relleno": false,
@@ -3323,13 +9904,13 @@
         "grupo": "mapas",
         "sub": [],
         "que": "mapa interactivo",
-        "vista": "/wiki/imagenes/vista_mapa_mapamundi_de_cralea.svg",
+        "vista": "/wiki/imagenes/mapamundi_de_cralea_mapa_3-peque.webp",
         "resumen": ""
     },
     {
         "titulo": "Conversor de fechas",
-        "url": "/wiki/utilidades/conversor_de_fechas.html",
-        "carpeta": "Utilidades",
+        "url": "/wiki/utilidades/calendario/conversor_de_fechas.html",
+        "carpeta": "Utilidades/Calendario",
         "etiquetas": [
             "Herramientas"
         ],

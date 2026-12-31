@@ -22,7 +22,7 @@
     width: 52px;
     height: 52px;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--surface);
     color: var(--yellow);
     /* El doble reborde del botón «Aa»: un anillo del color del fondo por
@@ -38,6 +38,7 @@
     transition: opacity 0.15s linear, transform 0.15s ease,
                 visibility 0s linear 0.15s,
                 background-color 0.15s linear, color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .subir.is-visible {

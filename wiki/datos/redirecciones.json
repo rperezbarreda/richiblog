@@ -1,0 +1,55 @@
+{
+    "_explicacion": "Las direcciones viejas de la wiki y adónde llevan ahora. Las apunta la app de worldbuilding al mover o renombrar una página o un mapa. Se pueden borrar a mano las que ya no hagan falta.",
+    "redirecciones": [
+        {
+            "de": "/wiki/lugares/azarasia/reino_de_prunia/cuelgacuervos.html",
+            "a": "/wiki/lugares/azarasia/reino_de_prunia/villafria.html",
+            "fecha": "2026-12-28"
+        },
+        {
+            "de": "/wiki/lugares/azarasia/reino_de_prunia/valdespada.html",
+            "a": "/wiki/lugares/azarasia/reino_de_prunia/valle_espada.html",
+            "fecha": "2026-12-28"
+        },
+        {
+            "de": "/wiki/lugares/archipielagos/reino_de_zaustilla/brajalud.html",
+            "a": "/wiki/lugares/archipielagos/reino_de_zaustilla/brujeza.html",
+            "fecha": "2026-12-28"
+        },
+        {
+            "de": "/wiki/lugares/archipielagos/reino_de_zaustilla/miegobro.html",
+            "a": "/wiki/lugares/archipielagos/reino_de_zaustilla/mielago.html",
+            "fecha": "2026-12-27"
+        },
+        {
+            "de": "/wiki/lugares/azarasia/marquesado_de_setra/belmontera.html",
+            "a": "/wiki/lugares/azarasia/marquesado_de_setra/belmontezza.html",
+            "fecha": "2026-12-27"
+        },
+        {
+            "de": "/wiki/lugares/azarasia/reino_de_oritania/mata_adormecido.html",
+            "a": "/wiki/lugares/azarasia/reino_de_oritania/mata_adormecida.html",
+            "fecha": "2026-12-25"
+        },
+        {
+            "de": "/wiki/calendario/el_ciclo_de_los_heraldos.html",
+            "a": "/wiki/utilidades/calendario/el_ciclo_de_los_heraldos.html",
+            "fecha": "2026-12-21"
+        },
+        {
+            "de": "/wiki/utilidades/conversor_de_fechas.html",
+            "a": "/wiki/utilidades/calendario/conversor_de_fechas.html",
+            "fecha": "2026-12-21"
+        },
+        {
+            "de": "/wiki/lugares/segrange.html",
+            "a": "/wiki/lugares/azarasia/condado_de_burcrelle/segrange.html",
+            "fecha": "2026-12-21"
+        },
+        {
+            "de": "/wiki/mapamundi/azarasia/condado_de_burcrelle/segrange.html",
+            "a": "/wiki/lugares/azarasia/condado_de_burcrelle/segrange.html",
+            "fecha": "2026-12-21"
+        }
+    ]
+}

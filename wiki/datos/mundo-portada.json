@@ -6,40 +6,40 @@
     },
     "cambios": [
         {
-            "titulo": "Relaciones",
-            "url": "/wiki/utilidades/relaciones.html",
-            "fecha": "2026-11-13"
+            "titulo": "Brisamiga",
+            "url": "/wiki/lugares/azarasia/reino_de_prunia/brisamiga.html",
+            "fecha": "2026-12-28"
         },
         {
-            "titulo": "Generador de nombres",
-            "url": "/wiki/utilidades/generador_de_nombres.html",
-            "fecha": "2026-11-13"
+            "titulo": "Pradotina",
+            "url": "/wiki/lugares/azarasia/reino_de_prunia/pradotina.html",
+            "fecha": "2026-12-28"
         },
         {
-            "titulo": "Diccionario",
-            "url": "/wiki/utilidades/diccionario.html",
-            "fecha": "2026-11-13"
+            "titulo": "Brisaeterna",
+            "url": "/wiki/lugares/azarasia/reino_de_prunia/brisaeterna.html",
+            "fecha": "2026-12-28"
         },
         {
-            "titulo": "Conversor de fechas",
-            "url": "/wiki/utilidades/conversor_de_fechas.html",
-            "fecha": "2026-11-13"
+            "titulo": "Vistaespejo",
+            "url": "/wiki/lugares/azarasia/reino_de_prunia/vistaespejo.html",
+            "fecha": "2026-12-28"
         },
         {
-            "titulo": "Verdos",
-            "url": "/wiki/religiones/panteon/verdos.html",
-            "fecha": "2026-11-13"
+            "titulo": "Flacobeso",
+            "url": "/wiki/lugares/azarasia/reino_de_prunia/flacobeso.html",
+            "fecha": "2026-12-28"
         },
         {
-            "titulo": "Sedril",
-            "url": "/wiki/religiones/panteon/sedril.html",
-            "fecha": "2026-11-13"
+            "titulo": "Cuentolumbre",
+            "url": "/wiki/lugares/azarasia/reino_de_prunia/cuentolumbre.html",
+            "fecha": "2026-12-28"
         }
     ],
     "progreso": {
-        "paginas": 146,
-        "escritas": 39,
-        "campos": 2174,
-        "decididos": 462
+        "paginas": 410,
+        "escritas": 287,
+        "campos": 3853,
+        "decididos": 1532
     }
 }

@@ -30,3 +30,13 @@
         --mapa-alto: 75vh;
     }
 }
+@media (max-width: 860px) {
+    main.es-mapa-entero {
+        margin: 60px 0 0;
+        width: auto;
+    }
+    main.es-mapa-entero .mundo-cabecera:not(.esta-plegada),
+    main.es-mapa-entero .mundo-cabecera.esta-plegada {
+        padding: 12px 12px 8px;
+    }
+}

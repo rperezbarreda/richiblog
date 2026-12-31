@@ -22,9 +22,10 @@ body.lightbox-open {
 .lightbox-image {
     max-width: 90vw;
     max-height: 85vh;
-    border: 3px solid var(--yellow);
-    box-shadow: 8px 8px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     object-fit: contain;
+    border-radius: var(--radio);
 }
 
 .lightbox-close {
@@ -36,7 +37,7 @@ body.lightbox-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     /* La tipografía venía del bloque duplicado que había en base.css:
@@ -47,6 +48,7 @@ body.lightbox-open {
     font-size: 1.125rem;
     font-weight: 500;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .lightbox-close:hover,
@@ -100,13 +102,14 @@ body.lightbox-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 2rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .lightbox-anterior {

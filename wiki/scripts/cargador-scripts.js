@@ -68,7 +68,7 @@
     const VERSIONES = {
         // ==== generado ====
         "/wiki/fragmentos/ajustes.html": "1a94f589",
-        "/wiki/fragmentos/menu-wiki.html": "5ef6cab9",
+        "/wiki/fragmentos/menu-wiki.html": "3d55788b",
         // ==== fin del generado ====
     };
 

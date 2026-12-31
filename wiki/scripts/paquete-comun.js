@@ -1610,6 +1610,9 @@ function buscarPagina() {
     }
     let mejor = null;
     principal.querySelectorAll("*").forEach((nodo) => {
+        if (nodo instanceof SVGElement) {
+            return;
+        }
         if (!puedeDesplazarse(nodo)) {
             return;
         }
@@ -1673,6 +1676,9 @@ function marcarCajas() {
         }
     });
     principal.querySelectorAll("*").forEach((zona) => {
+        if (zona instanceof SVGElement) {
+            return;
+        }
         if (zona === tecladoMarcada || zona.hasAttribute("data-teclado-marca")) {
             return;
         }
