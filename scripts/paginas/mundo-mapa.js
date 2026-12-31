@@ -254,6 +254,80 @@ function prepararSesionesDeMapa(mando) {
         // Cuando el mapa ya tiene su tamaño (si no, no sabe dónde centrar).
         requestAnimationFrame(() => elegir(pedida, true));
     }
+    prepararElViajeDeMapa(mando, casillas, rutas);
+}
+
+// EL VIAJE, SESIÓN A SESIÓN: debajo de las casillas, ‹ y › para ir
+// siguiendo el camino. Cada paso enseña las rutas hasta esa sesión (las
+// de antes, más tenues) y lleva el mapa a la de esa sesión. Lo que se
+// está viendo lo dice una línea con role="status", que es lo que oye el
+// lector de pantalla. Elegir una casilla de arriba sale de este modo.
+function prepararElViajeDeMapa(mando, casillas, rutas) {
+    const numeros = [...new Set(casillas.map((c) => c.value).filter(Boolean))]
+        .map(Number).sort((a, b) => a - b);
+    const grupo = casillas[0].closest("fieldset");
+    if (numeros.length < 2 || !grupo) {
+        return;
+    }
+    const nombreDe = (n) => {
+        const c = casillas.find((x) => x.value === String(n));
+        return c && c.parentElement ? c.parentElement.textContent.trim() : "sesión " + n;
+    };
+    const caja = document.createElement("div");
+    caja.className = "mapa-viaje";
+    const titulo = document.createElement("p");
+    titulo.className = "mapa-viaje-titulo";
+    titulo.textContent = "el viaje, sesión a sesión";
+    const fila = document.createElement("div");
+    fila.className = "mapa-viaje-fila";
+    const atras = document.createElement("button");
+    atras.type = "button";
+    atras.className = "mapa-viaje-boton";
+    atras.innerHTML = '<span aria-hidden="true">‹</span><span class="visually-hidden">Sesión anterior</span>';
+    const alante = document.createElement("button");
+    alante.type = "button";
+    alante.className = "mapa-viaje-boton";
+    alante.innerHTML = '<span aria-hidden="true">›</span><span class="visually-hidden">Sesión siguiente</span>';
+    const dice = document.createElement("p");
+    dice.className = "mapa-viaje-dice";
+    dice.setAttribute("role", "status");
+    dice.textContent = "pulsa › para empezar";
+    fila.append(atras, alante);
+    caja.append(titulo, fila, dice);
+    grupo.appendChild(caja);
+
+    let paso = -1;
+    const ir = (nuevo) => {
+        paso = Math.max(0, Math.min(numeros.length - 1, nuevo));
+        const hasta = numeros[paso];
+        casillas.forEach((c) => {
+            c.checked = false;
+        });
+        rutas.forEach((r) => {
+            const n = Number(r.getAttribute("data-mapa-sesion"));
+            r.classList.toggle("es-apagada", n > hasta);
+            r.classList.toggle("es-pasada", n < hasta);
+            r.classList.toggle("es-actual", n === hasta);
+        });
+        const suya = rutas.find((r) => Number(r.getAttribute("data-mapa-sesion")) === hasta);
+        if (suya) {
+            irASitioDeMapa(mando, suya);
+        }
+        dice.textContent = nombreDe(hasta) + " (" + (paso + 1) + " de " + numeros.length + ")";
+        atras.disabled = paso === 0;
+        alante.disabled = paso === numeros.length - 1;
+    };
+    atras.disabled = true;
+    atras.addEventListener("click", () => ir(paso - 1));
+    alante.addEventListener("click", () => ir(paso + 1));
+    // Al volver a las casillas de siempre, fuera las marcas del viaje.
+    casillas.forEach((c) => c.addEventListener("change", () => {
+        paso = -1;
+        rutas.forEach((r) => r.classList.remove("es-pasada", "es-actual"));
+        atras.disabled = true;
+        alante.disabled = false;
+        dice.textContent = "pulsa › para empezar";
+    }));
 }
 
 

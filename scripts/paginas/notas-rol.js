@@ -2150,10 +2150,12 @@ function llenarLosDocumentos(cuerpo, documentos) {
 // =========================================
 // LA HISTORIA HASTA AHORA (la crónica de la campaña)
 // =========================================
-// Toda la campaña de un tirón, de la primera sesión a la última: de cada
-// una, su resumen y lo que pasó en ella según el resto del JSON (las
-// misiones que se abrieron y las que se cerraron, lo que se consiguió del
-// botín y el dinero que entró o salió), con su enlace a las notas. Sale
+// Toda la campaña de un tirón, de la primera sesión a la última, como una
+// línea de tiempo: de cada una, su resumen, a quién conocimos (los NPC con
+// esa sesión en «primera») y lo que pasó en ella según el resto del JSON
+// (las misiones que se abrieron y las que se cerraron, lo que se consiguió
+// del botín y el dinero que entró o salió), con su enlace a las notas y a
+// la ruta en el mapa. Sale
 // de lo mismo que ya está apuntado: no hay que escribir nada aparte.
 // Solo las sesiones publicadas. Con su botón en el índice («la historia
 // hasta ahora →»), que no sale si no hay ninguna.
@@ -2178,6 +2180,64 @@ function prepararLaCronica(campana, publicadas) {
             llenar: (cuerpo) => llenarLaCronica(cuerpo, campana, enOrden),
         })
     );
+}
+
+// Los NPC de la campaña (datos/notas_rol/npcs-<clave>.json), para poner
+// en cada sesión a quién conocimos (su campo «primera»). Se piden una vez
+// y la crónica los pone cuando llegan; si no llegan, sale sin ellos.
+let NPCS_DE_LA_CRONICA = null;
+
+function npcsDeLaCronica(campana) {
+    const clave = (campana.clave || "").toString().trim();
+    if (!NPCS_DE_LA_CRONICA) {
+        NPCS_DE_LA_CRONICA = !/^[a-z0-9_-]+$/i.test(clave)
+            ? Promise.resolve([])
+            : window.pedirDatos("/datos/notas_rol/npcs-" + clave + ".json")
+                .then((r) => (r.ok ? r.json() : {}))
+                .then((d) => (Array.isArray(d && d.personajes) ? d.personajes : []))
+                .catch(() => []);
+    }
+    return NPCS_DE_LA_CRONICA;
+}
+
+function ponerNpcsDeLaSesion(caja, npcs, n) {
+    const suyos = npcs.filter((x) => x && x.nombre && Number(x.primera) === n);
+    if (!suyos.length) {
+        return;
+    }
+    const sub = document.createElement("h4");
+    sub.className = "cronica-subtitulo";
+    sub.textContent = "Conocimos a";
+    const lista = document.createElement("ul");
+    lista.className = "cronica-npcs";
+    suyos.forEach((x) => {
+        const li = document.createElement("li");
+        li.className = "cronica-npc";
+        const foto = rutaSeguraNotas(String(x.token_mini || x.token || ""));
+        if (foto && foto !== "#") {
+            const img = document.createElement("img");
+            img.src = foto;
+            img.alt = "";
+            img.loading = "lazy";
+            img.className = "cronica-npc-foto";
+            li.appendChild(img);
+        } else {
+            const ini = document.createElement("span");
+            ini.className = "cronica-npc-foto cronica-npc-inicial";
+            ini.setAttribute("aria-hidden", "true");
+            ini.textContent = x.nombre.toString().trim().charAt(0);
+            li.appendChild(ini);
+        }
+        const nombre = document.createElement("span");
+        nombre.className = "cronica-npc-nombre";
+        nombre.textContent = x.nombre.toString().trim() + (x.que ? " · " + x.que : "");
+        li.appendChild(nombre);
+        lista.appendChild(li);
+    });
+    // Antes de «lo que pasó» si lo hay; si no, antes de los enlaces.
+    const antesDe = caja.querySelector(".cronica-subtitulo, .campana-resumen-leer");
+    caja.insertBefore(sub, antesDe);
+    caja.insertBefore(lista, antesDe);
 }
 
 function llenarLaCronica(cuerpo, campana, sesiones) {
@@ -2256,6 +2316,7 @@ function llenarLaCronica(cuerpo, campana, sesiones) {
         caja.appendChild(leer);
         ponerRutaDeLaSesion(caja, sesion);
         cuerpo.appendChild(caja);
+        npcsDeLaCronica(campana).then((npcs) => ponerNpcsDeLaSesion(caja, npcs, n));
     });
 }
 

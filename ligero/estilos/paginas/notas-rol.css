@@ -901,10 +901,69 @@
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
 }
-.cronica-sesion + .cronica-sesion {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 2px dashed var(--border);
+.cronica-sesion {
+    position: relative;
+    margin-left: 10px;
+    padding: 0 0 26px 26px;
+    border-left: 2px solid var(--yellow);
+}
+.cronica-sesion:last-child {
+    padding-bottom: 4px;
+    border-left-color: transparent;
+}
+.cronica-sesion::before {
+    content: "";
+    position: absolute;
+    top: 0.35em;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    background: var(--surface);
+}
+.cronica-sesion:last-child::before {
+    background: var(--yellow);
+}
+.cronica-sesion:last-child::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -2px;
+    height: 0.4em;
+    border-left: 2px solid var(--yellow);
+}
+.cronica-sesion:only-child::after {
+    display: none;
+}
+.cronica-npcs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 4px 0 8px;
+    padding: 0;
+    list-style: none;
+}
+.cronica-npc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+}
+.cronica-npc-foto {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.cronica-npc-inicial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--grosor) solid var(--yellow);
+    color: var(--yellow);
+    font-family: var(--fuente-titular);
 }
 .cronica-fecha {
     margin: -6px 0 8px;

@@ -1431,3 +1431,58 @@ button.mapa-sitio {
 button.mapa-sitio > img {
     display: none;
 }
+.mapa-viaje {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: var(--grosor) solid var(--border);
+}
+.mapa-viaje-titulo {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.mapa-viaje-fila {
+    display: flex;
+    gap: 6px;
+}
+.mapa-viaje-boton {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--purple);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
+    color: var(--yellow);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.mapa-viaje-boton:hover:not(:disabled) {
+    background: var(--yellow);
+    color: var(--yellow-contrast);
+}
+.mapa-viaje-boton:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+}
+.mapa-viaje-boton:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.mapa-viaje-dice {
+    margin: 6px 0 0;
+    color: var(--white);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+}
+.mapa-linea-sitio.es-pasada {
+    opacity: 0.45;
+}
+.mapa-linea-sitio.es-actual .mapa-linea {
+    stroke-width: 6px;
+}
