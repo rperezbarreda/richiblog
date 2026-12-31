@@ -1093,7 +1093,7 @@ CIERRA = "<!-- ==== fin del CSS ==== -->"
 # LAS MARCAS VAN SOLAS, SIN EXPLICACIÓN. Esto se escribe en todas las
 # páginas, así que cada línea de explicación se copiaba treinta y tantas
 # veces y la bajaba cada visita. El porqué de cada cosa está AQUÍ, que es
-# donde se toca, y en herramientas/LEEME.txt («LA CABECERA DE LAS
+# donde se toca, y en herramientas/LEEME-completo.txt («LA CABECERA DE LAS
 # PÁGINAS»): ahí pone que este bloque lo escribe la herramienta y no se
 # toca a mano. Las marcas se quedan porque son como esta herramienta
 # encuentra el bloque la vez siguiente (y quitar-comentarios.py las
@@ -1333,7 +1333,7 @@ def bloque(ruta):
 #
 # Sale compacto a propósito: es código generado, se repite 38 veces y no
 # se lee ni se toca a mano. El porqué de cada cosa está en scripts/tema.js
-# y en herramientas/LEEME.txt.
+# y en herramientas/LEEME-completo.txt.
 
 TEMA_JS = RAIZ / "scripts" / "tema.js"
 ABRE_TEMA = "<!-- ==== TEMA ===="
