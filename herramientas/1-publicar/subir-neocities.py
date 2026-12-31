@@ -8,6 +8,10 @@ SUBIR EL SITIO A NEOCITIES, con su API: solo lo que ha cambiado.
     python herramientas/1-publicar/subir-neocities.py --borrar   además, borra de Neocities lo que
                                                                  ya no está aquí (pregunta aparte)
     python herramientas/1-publicar/subir-neocities.py --clave    cambia la clave guardada
+    python herramientas/1-publicar/subir-neocities.py --sin-preguntar
+                                    sube lo cambiado sin preguntar (lo usan el editor y
+                                    guardar-y-subir.py). Nunca borra nada, y sin clave
+                                    guardada falla en vez de pedirla.
 
 CÓMO SABE QUÉ HA CAMBIADO. Neocities da la lista de todo lo que hay en el
 sitio con la huella (SHA-1) de cada archivo. Aquí se saca la de cada
@@ -281,10 +285,16 @@ def borrar(clave, rutas):
 
 def principal(argumentos):
     ensayo = "--ensayo" in argumentos
-    con_borrar = "--borrar" in argumentos
+    sin_preguntar = "--sin-preguntar" in argumentos
+    # Borrar es lo único que no tiene vuelta atrás: sin preguntar, nunca.
+    con_borrar = "--borrar" in argumentos and not sin_preguntar
     print("\n  SUBIR EL SITIO A NEOCITIES\n")
 
     clave = "" if "--clave" in argumentos else leer_clave()
+    if not clave and sin_preguntar:
+        print("  Todavía no hay clave de la API guardada. Sube una vez a mano (te la pedirá)")
+        print("  con: python herramientas/1-publicar/subir-neocities.py\n")
+        return 1
     if not clave:
         clave = pedir_clave()
         if not clave:
@@ -353,7 +363,8 @@ def principal(argumentos):
 
     rechazados = []
     if lista:
-        if not preguntar("\n  ¿Subo " + ("ese archivo" if len(lista) == 1 else f"esos {len(lista)} archivos") + "? (s/n): "):
+        if not sin_preguntar and not preguntar(
+                "\n  ¿Subo " + ("ese archivo" if len(lista) == 1 else f"esos {len(lista)} archivos") + "? (s/n): "):
             print("  Vale, no se ha subido nada.\n")
             return 0
         print()

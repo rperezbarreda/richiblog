@@ -156,6 +156,7 @@ NOMBRES_DE_PASOS = {
     "inyecciones.py": "Lo que se pega sin escapar",
     "guardar-en-github.py": "Guardando en GitHub",
     "traer-y-guardar.py": "Trayendo la wiki y guardándola",
+    "guardar-y-subir.py": "Guardando y subiendo",
 }
 
 
@@ -2692,6 +2693,12 @@ def guardar_en_github(peticion):
     return empezar_tarea([paso("1-publicar/guardar-en-github.py", *argumentos)], primero="Guardando en GitHub")
 
 
+def guardar_y_subir(peticion):
+    mensaje = " ".join(str(peticion.get("mensaje") or "").split())[:200]
+    argumentos = ["--sin-preguntar"] + (["--mensaje", mensaje] if mensaje else [])
+    return empezar_tarea([paso("1-publicar/guardar-y-subir.py", *argumentos)], primero="Guardando y subiendo")
+
+
 def traer_y_guardar(peticion):
     argumentos = ["--sin-preguntar"] + ([] if peticion.get("pantalla", True) else ["--solo-wiki"])
     return empezar_tarea([paso("1-publicar/traer-y-guardar.py", *argumentos)], primero="Trayendo la wiki")
@@ -3132,4 +3139,6 @@ def atender_post(ruta, peticion):
         return guardar_en_github(peticion)
     if ruta == "/api/web/traer-y-guardar":
         return traer_y_guardar(peticion)
+    if ruta == "/api/web/guardar-y-subir":
+        return guardar_y_subir(peticion)
     return None

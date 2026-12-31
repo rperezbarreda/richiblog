@@ -2612,3 +2612,14 @@ button.enlace-boton:hover {
 .fila + .ayuda {
     margin-top: 12px;
 }
+
+.inicio-atajo {
+    margin: -12px 0 24px;
+}
+
+/* El bloque de «Todo de una vez», recuadrado para que se vea el primero. */
+.bloque-destacado {
+    padding: 16px 18px;
+    border: 2px solid var(--acento);
+    border-radius: 6px;
+}

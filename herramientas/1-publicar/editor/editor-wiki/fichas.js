@@ -1344,6 +1344,21 @@ async function traerYGuardarWeb() {
     }
 }
 
+async function guardarYSubirWeb() {
+    const campo = $("#git-mensaje");
+    const mensaje = campo && !$('[data-vista="github"]').hidden ? campo.value.trim() : "";
+    const botones = document.querySelectorAll("[data-git-guardar], [data-traer-guardar], [data-guardar-subir]");
+    ocuparWeb(botones, true);
+    const hecho = await seguirTareaWeb(await pedirEditor("/api/web/guardar-y-subir", { mensaje }),
+        "Guardando y subiendo…");
+    ocuparWeb(botones, false);
+    if (hecho.error) {
+        avisarEditor("No se ha podido terminar: mira lo que dice abajo.", true, hecho.salida);
+    } else {
+        avisarEditor("Guardado en GitHub y subido a richi.blog.", false, hecho.salida);
+    }
+}
+
 // ---- PUBLICAR EN NEOCITIES ----
 // Si la clave de la API ya está guardada (si no, subir la pedirá), y los
 // botones, que abren subir-neocities.py en su ventana de comandos.
@@ -1397,6 +1412,7 @@ function empezarFichasWeb() {
     $("[data-git-mirar]").addEventListener("click", pintarGitWeb);
     $("[data-git-guardar]").addEventListener("click", guardarEnGitWeb);
     document.querySelectorAll("[data-traer-guardar]").forEach((b) => b.addEventListener("click", traerYGuardarWeb));
+    document.querySelectorAll("[data-guardar-subir]").forEach((b) => b.addEventListener("click", guardarYSubirWeb));
     $("#git-mensaje").addEventListener("input", pintarPasosDeGitWeb);
     $("[data-comando-menu]").addEventListener("click", () => abrirComandoWeb(""));
     document.querySelectorAll("[data-traer-repo]").forEach((b) => b.addEventListener("click",
