@@ -1,0 +1,29 @@
+/* Copia sin comentarios. La escribe actualizar-cabeceras.py: no se edita.
+   fuente: /estilos/paginas/estanteria.responsive.css
+*/
+@media (max-width: 860px) {
+    .estanteria-page {
+        padding: 24px 16px 40px;
+    }
+    .estanteria {
+        gap: 22px;
+    }
+    .est-rejilla {
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: 18px 12px;
+    }
+    .est-numeros-lista {
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: 8px;
+    }
+    .est-numero-cifra {
+        font-size: 1.625rem;
+    }
+    .est-busca {
+        flex-basis: 100%;
+    }
+    .est-ficha {
+        grid-template-columns: 96px 1fr;
+        gap: 14px 16px;
+    }
+}

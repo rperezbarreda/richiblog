@@ -83,13 +83,14 @@
     gap: 8px;
     align-self: flex-start;
     padding: 8px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     letter-spacing: 1px;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .npcs-volver:hover,
@@ -237,7 +238,7 @@
     padding-bottom: 10px;
     /* Más gorda que la de un grupo: es el encabezado de arriba del todo y
        tiene que verse que lo de debajo cuelga de él. */
-    border-bottom: 3px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-titular);
     font-size: 1.375rem;
@@ -309,7 +310,7 @@
     gap: 2px 10px;
     margin: 0;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 1rem;
@@ -381,7 +382,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: var(--purple-lighter);
     /* SIN LA SOMBRA DURA del resto del sitio: aquí son redondeles, y la
@@ -414,7 +415,7 @@
 
 .npc-token:hover .npc-token-marco,
 .npc-token:focus-visible .npc-token-marco {
-    transform: translate(-2px, -2px);
+    transform: translateY(-2px);
 }
 
 .npc-token-nombre {
@@ -468,7 +469,7 @@
     right: -10%;
     top: 50%;
     height: 0;
-    border-top: 3px solid var(--yellow);
+    border-top: var(--grosor) solid var(--yellow);
     transform: rotate(-30deg);
 }
 
@@ -497,8 +498,9 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 
 /* Mientras no haya retrato: pequeño y cuadrado. Un marco de 3x4 vacío

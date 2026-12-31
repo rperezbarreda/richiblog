@@ -43,8 +43,9 @@
     margin-bottom: 24px;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .acc-bloque-cuerpo {
     margin-top: 14px;

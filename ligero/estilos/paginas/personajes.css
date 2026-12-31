@@ -99,13 +99,14 @@
     gap: 8px;
     align-self: flex-start;
     padding: 8px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     letter-spacing: 1px;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 .oc-volver:hover,
 .oc-volver:focus-visible {
@@ -175,7 +176,7 @@
 }
 .oc-tarjeta:hover .oc-tarjeta-foto,
 .oc-tarjeta:focus-visible .oc-tarjeta-foto {
-    transform: translate(-2px, -3px);
+    transform: translateY(-2px);
 }
 .oc-inicial {
     color: var(--oc-color);
@@ -211,7 +212,7 @@
     gap: 8px;
     width: 100%;
     padding: 6px 10px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     border-left: 8px solid var(--oc-color);
     background: var(--purple-lighter);
     font-family: var(--fuente-mono);
@@ -219,6 +220,7 @@
     font-weight: 700;
     line-height: 1.4;
     overflow-wrap: anywhere;
+    border-radius: var(--radio);
 }
 .oc-tarjeta:hover .oc-tarjeta-completo,
 .oc-tarjeta:focus-visible .oc-tarjeta-completo {
@@ -336,10 +338,11 @@
 .oc-panel {
     min-height: 22rem;
     padding: 20px 22px;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 6px 6px 0 var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
+    border-radius: var(--radio);
 }
 .oc-menu {
     display: flex;
@@ -523,7 +526,8 @@
     max-width: 100%;
     height: auto;
     margin: 0.6em 0;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 .oc-texto .mundo-enlace-vacio {
     border-bottom: 1px dashed var(--muted);
@@ -538,10 +542,11 @@
     position: relative;
     min-width: 0;
     padding: 16px;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 6px 6px 0 var(--yellow);
+    box-shadow: var(--sombra);
     overflow: hidden;
+    border-radius: var(--radio);
 }
 .oc-hoja-caja::before {
     content: "";
@@ -632,8 +637,9 @@
     flex-direction: column;
     align-items: center;
     min-width: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 .oc-cajita-nombre {
     width: 100%;
@@ -712,7 +718,7 @@
     flex-shrink: 0;
     width: 12px;
     height: 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: transparent;
 }
@@ -757,7 +763,7 @@
 }
 .oc-ataques thead th {
     padding-top: 0;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-size: 0.6875rem;
     font-weight: 400;
@@ -776,9 +782,10 @@
 .oc-ataques .oc-dado {
     display: inline-block;
     padding: 3px 9px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-weight: 700;
+    border-radius: var(--radio);
 }
 .oc-ataque-dano .oc-dado {
     background: var(--yellow);
@@ -839,13 +846,14 @@
     width: 1.375rem;
     height: 1.375rem;
     padding: 0;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     font-weight: 700;
     line-height: 1;
+    border-radius: var(--radio);
 }
 button.oc-casilla {
     cursor: pointer;
@@ -910,20 +918,21 @@ button.oc-casilla[aria-pressed="true"]:hover {
     gap: 8px;
     height: 100%;
     padding: 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     list-style: none;
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: var(--radio);
 }
 .oc-objeto-detalles > summary::-webkit-details-marker {
     display: none;
 }
 .oc-objeto-detalles > summary:hover {
-    box-shadow: 4px 4px 0 var(--yellow);
-    transform: translate(-2px, -2px);
+    box-shadow: var(--sombra-alta);
+    transform: translateY(-2px);
 }
 .oc-objeto-detalles > summary:focus-visible {
     outline: 3px solid var(--yellow);
@@ -1117,7 +1126,7 @@ li > .oc-origen {
     width: 5.5rem;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: var(--purple);
 }
@@ -1177,7 +1186,8 @@ li > .oc-origen {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 .oc-foto .lightbox-trigger:focus-visible,
 .oc-retrato.lightbox-trigger:focus-visible {
@@ -1194,7 +1204,7 @@ li > .oc-origen {
     padding: 16px 16px 18px;
     background: var(--yellow);
     color: var(--yellow-contrast);
-    box-shadow: 4px 5px 0 var(--oc-color);
+    box-shadow: var(--sombra);
 }
 .oc-postit-cabeza {
     display: flex;
@@ -1222,13 +1232,14 @@ li > .oc-origen {
     max-width: 100%;
     margin: 0 0 0 auto;
     padding: 1px 6px;
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 0.6875rem;
     font-weight: 700;
     overflow-wrap: anywhere;
+    border-radius: var(--radio);
 }
 .oc-postit .oc-cabecera {
     justify-content: center;
@@ -1304,19 +1315,21 @@ li > .oc-origen {
     right: 6px;
     bottom: 6px;
     padding: 1px 8px;
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     font-weight: 700;
+    border-radius: var(--radio);
 }
 .oc-retrato img {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border: 3px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
+    border-radius: var(--radio);
 }
 .oc-retrato.es-sin-foto {
     display: flex;
@@ -1363,8 +1376,9 @@ li > .oc-origen {
     flex-direction: column;
     align-items: center;
     padding: 6px 2px 8px;
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     text-align: center;
+    border-radius: var(--radio);
 }
 .oc-stat dt {
     font-family: var(--fuente-mono);
@@ -1425,9 +1439,9 @@ li > .oc-origen {
     flex: 1 1 auto;
     min-width: 0;
     padding: 7px 8px;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 4px 4px 0 var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
@@ -1436,6 +1450,7 @@ li > .oc-origen {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-boton-pdf,
 .oc-boton-dados {
@@ -1509,10 +1524,11 @@ li > .oc-origen {
     flex-direction: column;
     width: min(22rem, calc(100vw - 32px));
     max-height: min(36rem, calc(100vh - 110px));
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 6px 6px 0 var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
+    border-radius: var(--radio);
 }
 .oc-dados[hidden] {
     display: none;
@@ -1524,7 +1540,7 @@ li > .oc-origen {
     justify-content: space-between;
     gap: 10px;
     padding: 7px 8px 7px 14px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--yellow);
     font-family: var(--fuente-ventana);
@@ -1556,12 +1572,13 @@ li > .oc-origen {
     width: 28px;
     height: 28px;
     padding: 0;
-    border: 2px solid currentColor;
+    border: var(--grosor) solid currentColor;
     background: transparent;
     color: inherit;
     font-size: 0.875rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-dados-mando:hover,
 .oc-dados-mando:focus-visible {
@@ -1616,13 +1633,14 @@ li > .oc-origen {
 .oc-dados-vaciar,
 .oc-dados-paso {
     padding: 6px 4px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-dados-cara:hover,
 .oc-dados-modo:hover,
@@ -1685,7 +1703,7 @@ li > .oc-origen {
 }
 .oc-dados-cara-paso {
     padding: 1px 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-top: 0;
     background: var(--purple);
     color: var(--yellow);
@@ -1694,6 +1712,7 @@ li > .oc-origen {
     font-weight: 700;
     line-height: 1.2;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-dados-cara-paso + .oc-dados-cara-paso {
     border-left: 0;
@@ -1758,11 +1777,12 @@ li > .oc-origen {
     -moz-appearance: textfield;
     appearance: textfield;
     padding: 4px 6px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.9375rem;
+    border-radius: var(--radio);
 }
 .oc-dados-modos,
 .oc-dados-acciones {
@@ -1841,8 +1861,9 @@ li > .oc-origen {
 }
 .oc-dados-tirada {
     padding: 8px 10px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple);
+    border-radius: var(--radio);
 }
 .oc-dados-tirada:first-child {
     border-color: var(--yellow);
@@ -1998,7 +2019,7 @@ li > .oc-origen {
     width: 34px;
     height: 34px;
     padding: 0;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: var(--purple);
     color: var(--yellow);
@@ -2027,7 +2048,7 @@ li > .oc-origen {
     border: 4px solid var(--yellow);
     border-radius: 14px;
     background: var(--purple-lighter);
-    box-shadow: 6px 6px 0 var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
 }
 .oc-carta-cabeza {
@@ -2091,10 +2112,11 @@ li > .oc-origen {
 .oc-carta-texto {
     margin-top: -12px;
     padding: 10px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-top: 0;
     font-size: 0.9375rem;
     line-height: 1.6;
+    border-radius: var(--radio);
 }
 .oc-carta-pie {
     display: flex;
@@ -2116,7 +2138,7 @@ li > .oc-origen {
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -2141,8 +2163,9 @@ li > .oc-origen {
     width: 100%;
     max-height: 45vh;
     object-fit: contain;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple);
+    border-radius: var(--radio);
 }
 .oc-carta-imagen.es-sin-foto {
     display: flex;
@@ -2185,7 +2208,7 @@ li > .oc-origen {
 .oc-combo-coste {
     justify-self: start;
     padding: 2px 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
@@ -2193,6 +2216,7 @@ li > .oc-origen {
     letter-spacing: 0.5px;
     text-transform: uppercase;
     white-space: nowrap;
+    border-radius: var(--radio);
 }
 .oc-combo-coste.es-accion {
     background: var(--yellow);
@@ -2217,9 +2241,10 @@ li > .oc-origen {
 .oc-combo-tirada .oc-dado {
     display: inline-block;
     padding: 1px 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-weight: 700;
+    border-radius: var(--radio);
 }
 .oc-combo-tirada.es-dano .oc-dado {
     background: var(--yellow);
@@ -2262,12 +2287,13 @@ li > .oc-origen {
     flex-direction: column;
     gap: 8px;
     padding: 0 0 0;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
-    box-shadow: 6px 6px 0 var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
     font-size: 0.9375rem;
     line-height: 1.5;
+    border-radius: var(--radio);
 }
 .oc-bloque > :not(.oc-bloque-nombre):not(.oc-bloque-pie):not(.oc-bloque-raya) {
     margin-right: 14px;
@@ -2280,7 +2306,7 @@ li > .oc-origen {
 .oc-bloque-nombre {
     margin: 0;
     padding: 6px 14px;
-    border-bottom: 3px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-size: clamp(1.5rem, 2.6vw, 2rem);
@@ -2366,10 +2392,11 @@ li > .oc-origen {
     width: 8rem;
     aspect-ratio: 1 / 1;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
     cursor: zoom-in;
     overflow: hidden;
+    border-radius: var(--radio);
 }
 .oc-bloque-foto img {
     display: block;
@@ -2378,7 +2405,7 @@ li > .oc-origen {
     object-fit: cover;
 }
 .oc-bloque-foto:hover {
-    box-shadow: 4px 4px 0 var(--yellow);
+    box-shadow: var(--sombra-alta);
 }
 .oc-bloque-foto:focus-visible {
     outline: 2px solid var(--yellow);
@@ -2399,7 +2426,7 @@ li > .oc-origen {
     margin-top: 6px;
     margin-bottom: 0;
     padding-bottom: 2px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-size: 1.125rem;
     font-variant: small-caps;
@@ -2473,7 +2500,7 @@ li > .oc-origen {
     gap: 14px 10px;
     margin: 0;
     padding: 12px 10px 0;
-    border-top: 2px solid var(--yellow);
+    border-top: var(--grosor) solid var(--yellow);
     list-style: none;
 }
 .oc-arbol-enlace {
@@ -2493,7 +2520,7 @@ li > .oc-origen {
     width: 3.25rem;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: var(--purple);
 }
@@ -2576,7 +2603,7 @@ a.oc-arbol-enlace:focus-visible {
     align-items: baseline;
     gap: 2px;
     padding: 4px 0;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     list-style: none;
     cursor: pointer;
 }
@@ -2643,9 +2670,10 @@ a.oc-arbol-enlace:focus-visible {
     height: 100%;
     margin: 0;
     padding: 16px 18px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 4px 4px 0 var(--oc-color);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .oc-frase blockquote {
     margin: 0;
@@ -2707,13 +2735,14 @@ a.oc-arbol-enlace:focus-visible {
 }
 .oc-cancion-escuchar {
     padding: 4px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     font-weight: 700;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-cancion-escuchar:hover {
     background: var(--purple);
@@ -2747,13 +2776,14 @@ a.oc-arbol-enlace:focus-visible {
 .oc-color {
     display: flex;
     flex-direction: column;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 .oc-color-muestra {
     display: block;
     aspect-ratio: 3 / 2;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
 }
 .oc-color-nombre {
     padding: 6px 8px 0;
@@ -2804,9 +2834,10 @@ a.oc-arbol-enlace:focus-visible {
     display: block;
     width: 100%;
     padding: 6px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
     cursor: zoom-in;
+    border-radius: var(--radio);
 }
 .oc-mood .lightbox-trigger:focus-visible {
     outline: 3px solid var(--yellow);
@@ -2898,11 +2929,12 @@ a.oc-arbol-enlace:focus-visible {
 .oc-recurso-numero {
     justify-self: start;
     padding: 0 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 1rem;
     font-weight: 700;
+    border-radius: var(--radio);
 }
 .oc-recurso-texto {
     color: var(--white);
@@ -2968,13 +3000,15 @@ button.oc-casilla[data-estado="libre"]:hover {
 }
 .oc-piramide-cosas > li {
     padding: 4px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--white);
+    border-radius: var(--radio);
 }
 .oc-piramide-fila.es-mediocre .oc-piramide-escalon {
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: transparent;
     color: var(--muted);
+    border-radius: var(--radio);
 }
 .oc-piramide-fila.es-mediocre .oc-piramide-cosas {
     font-size: 0.75rem;
@@ -3089,13 +3123,14 @@ button.oc-casilla[data-estado="libre"]:hover {
 .oc-resultado-cerrar {
     min-height: 36px;
     padding: 4px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     font-weight: 700;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-resultado-ver:hover,
 .oc-resultado-cerrar:hover {
@@ -3210,7 +3245,8 @@ button.oc-casilla[data-estado="libre"]:hover {
 .oc-vida-cantidad {
     width: 6rem;
     min-height: 44px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 .oc-vida-acciones,
 .oc-vida-descansos {
@@ -3221,13 +3257,14 @@ button.oc-casilla[data-estado="libre"]:hover {
 .oc-vida-accion {
     min-height: 44px;
     padding: 6px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     font-weight: 700;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-vida-accion:hover,
 .oc-vida-accion.es-principal {
@@ -3284,11 +3321,12 @@ button.oc-casilla[data-estado="libre"]:hover {
     width: 100%;
     min-height: 40px;
     padding: 4px 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
+    border-radius: var(--radio);
 }
 .oc-dados-texto:focus-visible {
     outline: 2px solid var(--yellow);
@@ -3330,11 +3368,12 @@ button.oc-casilla[data-estado="libre"]:hover {
     align-items: flex-start;
     min-width: 0;
     padding: 6px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     text-align: left;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-guardada-tirar:hover {
     background: var(--yellow);
@@ -3383,11 +3422,12 @@ button.oc-casilla[data-estado="libre"]:hover {
     min-width: 44px;
     min-height: 36px;
     padding: 2px 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     font-family: initial;
     font-size: 0.875rem;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-ataque-ambas-boton:hover {
     background: var(--yellow);
@@ -3440,9 +3480,10 @@ button.oc-casilla[data-estado="libre"]:hover {
     align-items: center;
     gap: 6px 10px;
     padding: 4px 8px 4px 0;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     border-left: 10px solid var(--yellow);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 .oc-ini-fila.es-su-turno {
     border-color: var(--yellow);
@@ -3451,7 +3492,7 @@ button.oc-casilla[data-estado="libre"]:hover {
 .oc-ini-fila.es-arrastrado {
     position: relative;
     z-index: 2;
-    box-shadow: 6px 6px 0 var(--oc-color);
+    box-shadow: var(--sombra);
 }
 .oc-ini-asa {
     grid-area: asa;
@@ -3522,12 +3563,13 @@ button.oc-casilla[data-estado="libre"]:hover {
     width: 3rem;
     min-height: 36px;
     padding: 2px 4px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     text-align: center;
+    border-radius: var(--radio);
 }
 .oc-ini-numero:focus-visible {
     outline: 2px solid var(--yellow);
@@ -3542,11 +3584,12 @@ button.oc-casilla[data-estado="libre"]:hover {
     width: 36px;
     height: 36px;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-size: 0.875rem;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-ini-mando:hover {
     background: var(--yellow);
@@ -3565,12 +3608,13 @@ button.oc-casilla[data-estado="libre"]:hover {
 .oc-ini-modo {
     min-height: 40px;
     padding: 6px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-weight: 700;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-ini-modo[aria-selected="true"] {
     background: var(--yellow);
@@ -3670,11 +3714,12 @@ button.oc-casilla[data-estado="libre"]:hover {
 .oc-ini-marca-rapida {
     min-height: 36px;
     padding: 4px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-size: 0.875rem;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-ini-marca-rapida[aria-pressed="true"] {
     background: var(--yellow);
@@ -3786,11 +3831,12 @@ button.oc-casilla[data-estado="libre"]:hover {
     width: 30px;
     height: 30px;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: #14101a;
     font-size: 1rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-ini-forma:focus-visible {
     outline: 3px solid var(--yellow);
@@ -3863,8 +3909,9 @@ button.oc-casilla[data-estado="libre"]:hover {
     width: 30px;
     height: 30px;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-ini-color[aria-checked="true"] {
     box-shadow: 0 0 0 3px var(--purple-lighter), 0 0 0 6px var(--yellow);
@@ -3899,13 +3946,14 @@ button.oc-casilla[data-estado="libre"]:hover {
     min-height: 14rem;
     margin-bottom: 10px;
     padding: 10px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.9375rem;
     line-height: 1.5;
     resize: vertical;
+    border-radius: var(--radio);
 }
 .oc-notas-texto:focus-visible {
     outline: 2px solid var(--yellow);
@@ -3956,7 +4004,7 @@ button.oc-casilla[data-estado="libre"]:hover {
     height: 100%;
     min-height: 6.5rem;
     padding: 10px 6px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -3965,6 +4013,7 @@ button.oc-casilla[data-estado="libre"]:hover {
     line-height: 1.25;
     text-align: center;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-regla-boton:hover {
     background: var(--yellow);
@@ -4001,13 +4050,14 @@ button.oc-casilla[data-estado="libre"]:hover {
     gap: 8px;
     min-height: 40px;
     padding: 4px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     font-weight: 700;
     list-style: none;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .oc-regla summary::-webkit-details-marker {
     display: none;
@@ -4025,9 +4075,10 @@ button.oc-casilla[data-estado="libre"]:hover {
 }
 .oc-regla .oc-texto {
     padding: 10px 12px 4px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-top: 0;
     font-size: 0.9375rem;
+    border-radius: var(--radio);
 }
 .oc-dados-reserva {
     display: flex;
@@ -4043,11 +4094,12 @@ button.oc-casilla[data-estado="libre"]:hover {
     flex: 0 1 12rem;
     min-width: 0;
     padding: 4px 6px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
+    border-radius: var(--radio);
 }
 .oc-dados-elegir:focus-visible {
     outline: 2px solid var(--yellow);

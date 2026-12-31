@@ -94,7 +94,7 @@
     gap: 10px;
     margin-top: 14px;
     padding: 11px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
@@ -104,6 +104,7 @@
     text-align: center;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .contact-email-btn:hover,
@@ -342,11 +343,12 @@
 .guestbook-field input,
 .guestbook-editor {
     padding: 10px 12px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--muted);
     background: var(--purple);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
+    border-radius: var(--radio);
 }
 
 .guestbook-field input:focus-visible,
@@ -393,13 +395,14 @@
     width: 2rem;
     height: 2rem;
     padding: 0;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple);
     color: var(--white);
     font-size: 0.875rem;
     line-height: 1;
     cursor: pointer;
     transition: color 0.12s linear, border-color 0.12s linear, background-color 0.12s linear;
+    border-radius: var(--radio);
 }
 
 .guestbook-fmt:hover {
@@ -477,7 +480,7 @@
 .guestbook-submit {
     align-self: center;
     padding: 10px 28px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     text-transform: uppercase;
@@ -485,6 +488,7 @@
     font-size: 0.8125rem;
     letter-spacing: 1px;
     transition: color 0.1s linear, background-color 0.1s linear;
+    border-radius: var(--radio);
 }
 
 .guestbook-submit:hover,

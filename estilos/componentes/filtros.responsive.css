@@ -23,7 +23,7 @@
         flex: 1 1 auto;
         max-width: 240px;
         padding: 9px 13px;
-        border: 2px solid var(--yellow);
+        border: var(--grosor) solid var(--yellow);
         background: transparent;
         color: var(--yellow);
         font-family: var(--fuente-mono);
@@ -33,7 +33,8 @@
         text-transform: lowercase;
         letter-spacing: 1px;
         cursor: pointer;
-    }
+        border-radius: var(--radio);
+}
 
     .filtros-toggle:focus-visible {
         outline: 2px solid var(--yellow);
@@ -73,10 +74,11 @@
         width: 100%;
         max-width: 240px;
         margin-top: 4px;
-        border: 2px solid var(--yellow);
+        border: var(--grosor) solid var(--yellow);
         background: var(--purple-lighter);
-        box-shadow: 5px 5px 0 var(--yellow);
-    }
+        box-shadow: var(--sombra);
+        border-radius: var(--radio);
+}
 
     .filtros.is-open .filtros-list {
         display: flex;

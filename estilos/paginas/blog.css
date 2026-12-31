@@ -51,7 +51,7 @@
     flex: 0 0 auto;
     margin-top: 24px;
     padding: 10px 20px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
@@ -60,6 +60,7 @@
     letter-spacing: 1.5px;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .blog-feed-button:hover,
@@ -124,8 +125,9 @@
     overflow: hidden;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 /* En el archivo las entradas van en columnas, no en una tira de una
@@ -231,13 +233,14 @@ body:has(.blog-post-page) main {
        que lleva los colores invertidos: relleno oscuro y texto claro.
        En hueco se leía bien, pero relleno destaca como el botón que es
        y no se confunde con el título. */
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     background: var(--yellow-contrast);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .blog-post-back:hover,
@@ -273,9 +276,10 @@ body:has(.blog-post-page) main {
     min-height: 0;
     width: 100%;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     overflow: hidden;
+    border-radius: var(--radio);
 }
 
 .blog-post::before {
@@ -481,8 +485,9 @@ body:has(.blog-post-page) main {
     flex: none;
     padding: 16px;
     background: var(--purple);
-    border: 3px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .blog-post-otras .entries-list {
@@ -495,8 +500,9 @@ body:has(.blog-post-page) main {
     width: 100%;
     height: auto;
     flex: 0 0 auto;
-    border: 3px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 /* El «gif» de una entrada es un vídeo, y se para pulsándolo (ver
@@ -683,13 +689,14 @@ body:has(.blog-post-page) main {
 
 .blog-tag-btn {
     padding: 6px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
     letter-spacing: 0.5px;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .blog-tag-btn:hover {
@@ -737,7 +744,7 @@ body:has(.blog-post-page) main {
 .diario-nav {
     flex: 0 0 auto;
     padding: 6px 11px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -746,6 +753,7 @@ body:has(.blog-post-page) main {
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .diario-nav:hover:enabled,
@@ -821,8 +829,9 @@ body:has(.blog-post-page) main {
        fondo de ese color desaparecían y el mes se quedaba sin cuadrícula.
        Mismo criterio que .blog-post-otras. */
     background: var(--purple);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 /* El calendario, centrado dentro de la ventana: la barra del mes es un
@@ -880,8 +889,9 @@ body:has(.blog-post-page) main {
     width: var(--dia);
     height: var(--dia);
     padding: 0;
-    border: 2px solid var(--purple-lighter);
+    border: var(--grosor) solid var(--purple-lighter);
     vertical-align: top;
+    border-radius: var(--radio);
 }
 
 /* Casilla de relleno: fuera del mes. Lleva también .diario-dia para
@@ -926,11 +936,12 @@ body:has(.blog-post-page) main {
     min-width: calc(var(--dia) - 9px);
     min-height: calc(var(--dia) - 9px);
     padding: 2px 5px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
     color: var(--yellow);
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .diario-enlace:hover,
@@ -988,8 +999,9 @@ body:has(.blog-post-page) main {
     min-height: 0;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .diario-lista .entries-list {

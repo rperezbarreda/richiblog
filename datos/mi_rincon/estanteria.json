@@ -1,0 +1,22 @@
+{
+    "cosas": [
+        {
+            "titulo": "El ojo de la novia frenopática",
+            "de": "Matt Dinniman",
+            "tipo": "libro",
+            "estado": "en curso",
+            "progreso": 14,
+            "enlace": "https://www.goodreads.com/book/show/254125747-el-ojo-de-la-novia-frenop-tica",
+            "enlaceTexto": "en Goodreads"
+        },
+        {
+            "titulo": "Draco and the Seven Scales",
+            "de": "Ice Goat Games",
+            "tipo": "juego",
+            "estado": "en curso",
+            "enlace": "https://store.steampowered.com/app/2559690/Draco_and_the_Seven_Scales/",
+            "enlaceTexto": "en Steam",
+            "idioma": "en"
+        }
+    ]
+}

@@ -37,10 +37,11 @@
     max-height: 100%;
     color: inherit;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     overflow: hidden auto;
     transition: transform 0.15s ease;
+    border-radius: var(--radio);
 }
 .pet-card:hover,
 .pet-card:has(.pet-card-link:focus-visible) {
@@ -62,7 +63,7 @@
     min-height: 0;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-bottom: 3px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
 }
 .pet-card-credit {
     position: absolute;
@@ -124,13 +125,14 @@ body:has(.pet-page) main {
     flex-shrink: 0;
     margin-bottom: 16px;
     padding: 8px 18px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 .pet-back:hover,
 .pet-back:focus-visible {
@@ -149,9 +151,10 @@ body:has(.pet-page) main {
     min-height: 0;
     width: 100%;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     overflow: hidden;
+    border-radius: var(--radio);
 }
 .pet-window::before {
     content: "";
@@ -229,10 +232,11 @@ body:has(.pet-page) main {
 .lightbox-trigger {
     display: block;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: none;
     cursor: pointer;
     overflow: hidden;
+    border-radius: var(--radio);
 }
 .lightbox-trigger img {
     display: block;

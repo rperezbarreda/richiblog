@@ -39,11 +39,12 @@
     flex: 1;
     min-width: 0;
     padding: 12px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
     color: var(--white);
     font-family: var(--fuente-texto);
     font-size: 1rem;
+    border-radius: var(--radio);
 }
 
 .buscar-form-campo::placeholder {
@@ -62,13 +63,14 @@
     gap: 8px;
     flex-shrink: 0;
     padding: 12px 18px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     letter-spacing: 1px;
     transition: color 0.12s linear, background-color 0.12s linear;
+    border-radius: var(--radio);
 }
 
 .buscar-form-enviar:hover {
@@ -110,7 +112,7 @@
     left: 0;
     width: 0.68em;
     height: 0.68em;
-    border: 2px solid currentColor;
+    border: var(--grosor) solid currentColor;
     border-radius: 50%;
 }
 
@@ -166,8 +168,9 @@
 
 .busq-item {
     padding: 16px 18px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 
 .busq-item + .busq-item {
@@ -377,13 +380,14 @@
     height: 48px;
     margin: 0;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     /* El doble reborde del botón «Aa». */
     box-shadow: 0 0 0 3px var(--purple);
     background: var(--purple);
     color: var(--yellow);
     font-size: 1.3rem;
     line-height: 1;
+    border-radius: var(--radio);
 }
 
 .buscar-flotante:hover,
@@ -416,9 +420,10 @@
     margin: auto;
     padding: 0;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 8px 8px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
+    border-radius: var(--radio);
 }
 
 .buscar-modal::backdrop {

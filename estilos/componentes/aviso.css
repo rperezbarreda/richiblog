@@ -15,9 +15,10 @@
     max-height: calc(100vh - 110px);
     padding: 16px;
     background: var(--surface);
-    border: 3px solid var(--yellow);
-    box-shadow: 8px 8px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     animation: notice-in 0.25s ease-out;
+    border-radius: var(--radio);
 }
 
 .notice[hidden] {
@@ -105,7 +106,7 @@
 .notice-dismiss {
     align-self: flex-start;
     padding: 8px 18px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     text-transform: uppercase;
@@ -113,6 +114,7 @@
     font-size: 0.75rem;
     letter-spacing: 1px;
     transition: color 0.1s linear, background-color 0.1s linear;
+    border-radius: var(--radio);
 }
 
 .notice-dismiss:hover,

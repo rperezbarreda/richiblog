@@ -31,7 +31,7 @@
        amarilla —las entradas del blog y los relatos tienen una, y el
        botón cae justo ahí— es lo que lo despega del amarillo de detrás.
        Sin él, botón amarillo sobre barra amarilla y desaparece. */
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     box-shadow: 0 0 0 3px var(--purple);
     background: var(--yellow);
     color: var(--yellow-contrast);
@@ -40,6 +40,7 @@
     font-weight: 600;
     line-height: 1;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .ajustes-abrir:hover {
@@ -101,9 +102,10 @@
     display: flex;
     flex-direction: column;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 8px 8px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
+    border-radius: var(--radio);
 }
 
 .ajustes::backdrop {
@@ -126,7 +128,7 @@
     gap: 12px;
     padding: 12px 12px 10px 16px;
     background: var(--purple);
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-ventana);
     font-size: 1.15rem;
@@ -149,10 +151,11 @@
     flex: 0 0 auto;
     width: 1.5rem;
     height: 1.5rem;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     transition: color 0.12s linear, background-color 0.12s linear;
+    border-radius: var(--radio);
 }
 
 .ajustes-cerrar:hover {
@@ -232,7 +235,7 @@
     margin-top: 10px;
     padding: 10px 22px 10px 10px;
     border: 1px solid var(--border);
-    border-radius: 0;
+    border-radius: var(--radio);
     background: var(--purple-lighter);
     color: var(--muted);
     font-family: var(--fuente-mono);
@@ -371,13 +374,13 @@
 .ajustes-rango::-webkit-slider-runnable-track {
     height: 4px;
     background: var(--muted);
-    border-radius: 0;
+    border-radius: var(--radio);
 }
 
 .ajustes-rango::-moz-range-track {
     height: 4px;
     background: var(--muted);
-    border-radius: 0;
+    border-radius: var(--radio);
 }
 
 /* El agarre. 1,6rem —unos 35px con el tamaño de siempre— para que se
@@ -391,7 +394,7 @@
        del carril. */
     margin-top: calc((4px - 1.6rem) / 2);
     background: var(--yellow);
-    border: 3px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     box-shadow: 0 0 0 2px var(--yellow);
     border-radius: 50%;
     appearance: none;
@@ -403,7 +406,7 @@
     width: 1.6rem;
     height: 1.6rem;
     background: var(--yellow);
-    border: 3px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     box-shadow: 0 0 0 2px var(--yellow);
     border-radius: 50%;
     cursor: pointer;
@@ -443,7 +446,8 @@
     font-size: 0.8125rem;
     text-align: center;
     white-space: nowrap;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
+    border-radius: var(--radio);
 }
 
 /* Los botones de elegir una de varias (separación y letra). Mismo
@@ -451,12 +455,13 @@
    de "esto se elige" en esta web. */
 .ajustes-opcion {
     padding: 6px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .ajustes-opcion:hover {
@@ -639,7 +644,8 @@
     margin: 16px 0 0;
     padding: 16px;
     background: var(--purple);
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 
 .ajustes-ejemplo-titulo {
@@ -712,11 +718,12 @@
 
 .ajustes-ejemplo-boton {
     padding: 6px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
+    border-radius: var(--radio);
 }
 
 .ajustes-ejemplo-boton-macizo {
@@ -802,7 +809,7 @@
    ::after puesto detrás no valía: acababa tapando el texto del propio
    panel y los nombres de los mandos salían apagados. */
 .ajustes.ajustes-a-mano {
-    box-shadow: 8px 8px 0 var(--yellow), 0 0 0 100vmax rgba(0, 0, 0, 0.72);
+    box-shadow: var(--sombra), 0 0 0 100vmax rgba(0, 0, 0, 0.72);
 }
 
 /* ==== EN ESCRITORIO: DOS COLUMNAS ==== */
@@ -908,7 +915,7 @@
         margin: 0;
         /* Marco entero: aquí no llega a ningún borde, es una ventana
            más de las del sitio. */
-        box-shadow: 4px 4px 0 var(--yellow);
+        box-shadow: var(--sombra);
     }
 
     .ajustes-ejemplo-cuerpo {
@@ -1148,13 +1155,14 @@
     gap: 8px;
     width: 100%;
     padding: 8px 12px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: transparent;
     color: var(--muted);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
     letter-spacing: 1px;
     transition: color 0.12s linear, border-color 0.12s linear;
+    border-radius: var(--radio);
 }
 
 /* La flecha de deshacer. En em para que crezca con la letra del botón,

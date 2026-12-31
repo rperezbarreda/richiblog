@@ -31,12 +31,13 @@
     width: 100%;
     max-width: 100%;
     padding: 7px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     letter-spacing: 0.5px;
+    border-radius: var(--radio);
 }
 .buscar-campo::placeholder {
     color: var(--muted);

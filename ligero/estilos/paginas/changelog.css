@@ -32,8 +32,9 @@
     overflow: visible;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .changelog-titulo {
     margin: 0 0 10px;

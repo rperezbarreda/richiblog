@@ -54,8 +54,9 @@
     min-width: 0;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .ando-bloque-cuerpo {
     margin-top: 2px;
@@ -113,8 +114,9 @@
     height: 0.75rem;
     display: block;
     overflow: hidden;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 .ando-barra-lleno {
     display: block;
@@ -189,11 +191,12 @@
     display: inline-flex;
     align-items: center;
     padding: 6px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .ando-boton:hover,
 .ando-boton:focus-visible {
@@ -219,11 +222,12 @@
     align-self: flex-start;
     margin-top: 10px;
     padding: 8px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     text-decoration: none;
+    border-radius: var(--radio);
 }
 .ando-volver:hover,
 .ando-volver:focus-visible {

@@ -69,8 +69,9 @@
     flex-direction: column;
     align-items: center;
     min-width: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 .stat-box-name {
     width: 100%;
@@ -114,7 +115,7 @@
     width: 260px;
     margin-top: 10px;
     padding: 8px 16px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     text-transform: uppercase;
@@ -122,13 +123,14 @@
     font-size: 0.8125rem;
     letter-spacing: 1px;
     transition: color 0.15s linear, background-color 0.15s linear, transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: var(--radio);
 }
 .character-inspiration-btn:hover,
 .character-inspiration-btn:focus-visible {
     color: var(--yellow-contrast);
     background: var(--yellow);
     transform: translateY(-2px);
-    box-shadow: 4px 4px 0 var(--yellow-glow-strong);
+    box-shadow: var(--sombra-alta);
 }
 .character-inspiration-btn:focus-visible {
     outline: 2px solid var(--yellow);
@@ -165,7 +167,7 @@
     width: 220px;
     height: 220px;
     border-radius: 50%;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
     object-fit: cover;
 }
@@ -309,7 +311,7 @@
     flex-shrink: 0;
     width: 12px;
     height: 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: transparent;
 }
@@ -344,7 +346,7 @@
     gap: 6px;
     margin: 10px 0 0 12px;
     padding: 5px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -353,6 +355,7 @@
     letter-spacing: 1px;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 .companero-btn:hover,
 .companero-btn:focus-visible {
@@ -381,8 +384,8 @@
     margin: 0;
     padding: 4px 11px;
     background: var(--purple);
-    border: 2px solid var(--yellow);
-    box-shadow: 3px 3px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     color: var(--white);
     font-family: var(--fuente-mono);
     font-size: 0.625rem;
@@ -392,6 +395,7 @@
     transform: rotate(-5deg);
     transition: color 0.15s linear, background-color 0.15s linear,
         border-color 0.15s linear, transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: var(--radio);
 }
 .orgullo-label:hover,
 .orgullo-label:focus-visible {
@@ -399,7 +403,7 @@
     border-color: #d60270;
     color: #fff;
     transform: rotate(-5deg) translateY(-2px);
-    box-shadow: 4px 4px 0 #0038a8;
+    box-shadow: var(--sombra-alta);
 }
 .orgullo-label:focus-visible {
     outline: 2px solid var(--yellow);

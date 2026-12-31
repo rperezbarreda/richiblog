@@ -8,8 +8,9 @@
     flex-direction: column;
     flex: 0 0 auto;
     position: relative;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--surface);
+    border-radius: var(--radio);
 }
 .mapa-mandos {
     display: flex;
@@ -17,7 +18,7 @@
     align-items: center;
     gap: 8px 20px;
     padding: 10px 12px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
 }
 @media (min-width: 861px) {
     html.js .mapa-caja {
@@ -187,13 +188,14 @@ html:not(.js) .mapa-ayuda {
     min-width: 44px;
     min-height: 44px;
     padding: 0 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 1rem;
     line-height: 1;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .mapa-boton-ancho {
     font-size: 0.875rem;
@@ -440,7 +442,7 @@ html:not(.js) .mapa-ayuda {
 }
 .mapa-caja > .mapa-leyenda {
     padding: 12px 14px 0;
-    border-top: 2px solid var(--yellow);
+    border-top: var(--grosor) solid var(--yellow);
 }
 .mapa-caja > .mapa-leyenda.es-flotante {
     position: absolute;
@@ -449,9 +451,10 @@ html:not(.js) .mapa-ayuda {
     width: min(22rem, calc(100% - 20px));
     padding: 12px 16px 4px;
     overflow-y: auto;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--surface);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    border-radius: var(--radio);
 }
 .mapa-leyenda.es-flotante ul {
     flex-direction: column;
@@ -473,8 +476,9 @@ html:not(.js) .mapa-ayuda {
     box-sizing: border-box;
     width: 100%;
     padding: 8px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--white);
+    border-radius: var(--radio);
 }
 .mapa-ruta[hidden] {
     display: none;
@@ -524,11 +528,12 @@ html:not(.js) .mapa-ayuda {
     width: 100%;
     min-height: 44px;
     padding: 0 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     color: var(--white);
     font: inherit;
     font-weight: 400;
+    border-radius: var(--radio);
 }
 .mapa-ruta-campo input:focus-visible {
     outline: 2px solid var(--yellow);
@@ -885,12 +890,13 @@ path.mapa-ruta-campo {
     z-index: 2;
     max-width: min(20rem, 70%);
     padding: 6px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     line-height: 1.35;
     pointer-events: none;
+    border-radius: var(--radio);
 }
 .mapa-globo[hidden] {
     display: none;
@@ -949,7 +955,7 @@ path.mapa-ruta-campo {
 .mapa-sitios-titulo {
     margin: 0;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 1rem;

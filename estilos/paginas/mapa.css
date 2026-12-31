@@ -77,8 +77,9 @@
     overflow-x: auto;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .mapa-scroll:focus-visible {
@@ -96,7 +97,7 @@
 
 .mapa-tabla th {
     padding: 0 12px 10px 0;
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
@@ -120,7 +121,7 @@
     /* 8px por la izquierda, los mismos que llevan las celdas de abajo:
        así el texto de la cabecera cae justo encima del de su columna. */
     padding: 5px 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     /* De la cabecera: mono, pequeña, en mayúsculas. */
@@ -128,6 +129,7 @@
     letter-spacing: inherit;
     text-transform: inherit;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .mapa-ordenar:hover {
@@ -252,7 +254,7 @@
            tres. */
         gap: 5px;
         padding: 0 0 12px;
-        border-bottom: 2px solid var(--yellow);
+        border-bottom: var(--grosor) solid var(--yellow);
     }
 
     .mapa-ordenar {

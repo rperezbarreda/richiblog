@@ -56,11 +56,12 @@
     align-items: center;
     align-self: flex-start;
     padding: 8px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.875rem;
     text-decoration: none;
+    border-radius: var(--radio);
 }
 
 .mundo-volver:hover,

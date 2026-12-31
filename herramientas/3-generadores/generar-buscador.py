@@ -248,6 +248,8 @@ def seccion_de(url):
         return "santuarios"
     if url.startswith("/web/recomendaciones/"):
         return "recomendaciones"
+    if url.startswith("/web/estanteria/"):
+        return "estantería"
     # La wiki de Cralëa, que va tal cual en /wiki/ (traer-wiki.py).
     if url.startswith("/wiki/"):
         return "wiki cralëa"
@@ -444,6 +446,34 @@ def fichas_de_recomendaciones():
     return salida
 
 
+def fichas_de_estanteria():
+    """Lo que hay en la estantería (lo que leo, veo y juego). Igual que
+    las recomendaciones: la página la pinta el navegador con su JSON, así
+    que sin esto buscando un libro que ya terminé no saldría nada. La
+    fecha es la de cuando lo terminé (o empecé, si aún no)."""
+    datos = leer_json(RAIZ / "datos" / "mi_rincon" / "estanteria.json", {}) or {}
+    cosas = datos.get("cosas") if isinstance(datos, dict) else datos
+    salida = []
+    for cosa in cosas or []:
+        if not isinstance(cosa, dict):
+            continue
+        titulo = (cosa.get("titulo") or "").strip()
+        if not titulo:
+            continue
+        trozos = [cosa.get("de"), cosa.get("resena")]
+        salida.append(
+            {
+                "url": "/web/estanteria/estanteria.html",
+                "titulo": titulo,
+                "seccion": "estantería",
+                "fecha": (cosa.get("terminado") or cosa.get("empezado") or "").strip(),
+                "categorias": [c for c in (cosa.get("tipo"), cosa.get("estado")) if c],
+                "texto": " ".join(t.strip() for t in trozos if isinstance(t, str)),
+            }
+        )
+    return salida
+
+
 # Lo que pone la página de "en lo que ando". Igual que las campañas: la
 # página está vacía en el HTML y lo que se ve lo pinta el navegador con
 # datos/mi_rincon/en-lo-que-ando.json, así que buscando lo que estoy leyendo no
@@ -519,6 +549,7 @@ def generar(probar=False):
 
     fichas += fichas_de_rol()
     fichas += fichas_de_recomendaciones()
+    fichas += fichas_de_estanteria()
 
     # Las que tienen fecha primero y de lo más nuevo a lo más viejo; las
     # que no (sobre mí, contacto...), detrás y por título. Así, buscando

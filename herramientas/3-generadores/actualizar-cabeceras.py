@@ -201,6 +201,9 @@ def hojas_de(ruta):
     es_mapa = "/mapa/" in ruta
     es_buscar = "/buscar/" in ruta
     es_recomendaciones = "/recomendaciones/" in ruta
+    # La estantería (lo que leo, veo y juego, con nota): marcos propios y
+    # la ventana modal de siempre para la ficha de cada cosa.
+    es_estanteria = "/estanteria/" in ruta
     # "En lo que ando": cuatro bloques y uno de ellos es el post-it de los
     # pendientes, el mismo que el de las notas de una partida. De ahí que
     # lleve el componente del post-it sin ser una página de rol.
@@ -382,6 +385,13 @@ def hojas_de(ruta):
             "/estilos/componentes/filtros.css",
             "/estilos/componentes/filtros.responsive.css",
         ]
+    elif es_estanteria:
+        hojas += [
+            "/estilos/paginas/estanteria.css",
+            "/estilos/componentes/ventana-modal.css",
+            "/estilos/paginas/estanteria.responsive.css",
+            "/estilos/componentes/ventana-modal.responsive.css",
+        ]
     elif es_mapa_rol:
         # Marcos propios (mundo.css: la página de un mapa) y lo del mapa
         # (el zoom, las capas y el dibujo).
@@ -499,6 +509,7 @@ def scripts_de(ruta):
     es_mapa = "/mapa/" in camino
     es_buscar = "/buscar/" in camino
     es_recomendaciones = "/recomendaciones/" in camino
+    es_estanteria = "/estanteria/" in camino
     es_ando = "/en_lo_que_ando/" in camino
     # Páginas de lectura: una entrada del blog (no el archivo del año)
     # o un relato (no su índice). Ahí va la ventana de "sigue leyendo".
@@ -700,6 +711,12 @@ def scripts_de(ruta):
         js += [
             "/scripts/componentes/filtros.js",
             "/scripts/paginas/recomendaciones.js",
+        ]
+    elif es_estanteria:
+        # ventana-modal.js antes: es quien abre la ficha de cada cosa.
+        js += [
+            "/scripts/componentes/ventana-modal.js",
+            "/scripts/paginas/estanteria.js",
         ]
     elif es_mapa_rol:
         # El mapa de una campaña: el zoom, las capas y el dibujo.

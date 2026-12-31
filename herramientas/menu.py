@@ -116,7 +116,7 @@ APARTADOS = [
         editor("campanas", "Las notas de partida, los NPC, el botín y lo demás de las campañas, con fichas."),
     ]),
 
-    ("Mi rincón", "en lo que ando, recomendaciones y los gatos", [
+    ("Mi rincón", "en lo que ando, la estantería, recomendaciones y los gatos", [
         ("Cambiar lo que pone «en lo que ando»",
          "1-publicar/en-lo-que-ando.py", [],
          "Lo que leo, veo y juego, lo que escribo y el post-it de pendientes."),
@@ -126,7 +126,7 @@ APARTADOS = [
         ("Añadir fotos a la galería de un gato",
          "2-imagenes/generar-galeria.py", [],
          "Hace las miniaturas y pregunta la descripción de cada una."),
-        editor("rincon", "En lo que ando, las recomendaciones y las fotos de los gatos."),
+        editor("rincon", "En lo que ando, la estantería, las recomendaciones y las fotos de los gatos."),
     ]),
 
     ("Imágenes", "traerlas de tu ordenador y dejarlas a punto", [

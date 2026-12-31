@@ -53,11 +53,12 @@
         flex-shrink: 0;
         width: 2.4rem;
         height: 2.4rem;
-        border: 2px solid var(--yellow-contrast);
+        border: var(--grosor) solid var(--yellow-contrast);
         background: var(--yellow-contrast);
         color: var(--yellow);
         font-size: 1.1rem;
-    }
+        border-radius: var(--radio);
+}
 
     .sidebar-toggle:focus-visible {
         outline: 2px solid var(--yellow-contrast);

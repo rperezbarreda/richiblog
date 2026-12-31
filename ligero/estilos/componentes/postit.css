@@ -39,7 +39,7 @@
 }
 :root[data-theme^="puro"] .cuaderno-postit {
     background: var(--yellow);
-    box-shadow: 4px 4px 0 var(--purple-lighter);
+    box-shadow: var(--sombra);
 }
 :root[data-theme^="puro"] .cuaderno-postit::after {
     display: none;
@@ -62,7 +62,7 @@
     letter-spacing: 1px;
     line-height: var(--renglon);
     text-transform: uppercase;
-    border-bottom: 2px solid currentColor;
+    border-bottom: var(--grosor) solid currentColor;
     padding-bottom: calc(var(--renglon) / 2 - 2px);
 }
 .cuaderno-postit p,
@@ -116,7 +116,7 @@
     top: calc((var(--renglon) - 1.05em) / 2);
     width: 1.05em;
     height: 1.05em;
-    border: 2px solid var(--muted);
+    border: var(--grosor) solid var(--muted);
     box-sizing: border-box;
 }
 .cuaderno-tareas > li.hecho::after {

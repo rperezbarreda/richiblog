@@ -110,6 +110,13 @@ SITIOS = {
         "lado": 800,
         "cuadrada": False,
     },
+    "estanteria": {
+        "que": "la portada de algo de la estantería",
+        "carpeta": "imagenes/estanteria",
+        "sufijo": "",
+        "lado": 800,
+        "cuadrada": False,
+    },
     "santuarios": {
         "que": "una foto de un santuario",
         "carpeta": "imagenes/santuarios/{santuario}",

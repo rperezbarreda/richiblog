@@ -45,13 +45,14 @@
     align-self: flex-start;
     flex: 0 0 auto;
     padding: 8px 16px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 .reto-volver:hover,
 .reto-volver:focus-visible {
@@ -120,8 +121,9 @@
     --avance: 0%;
     position: relative;
     height: 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
+    border-radius: var(--radio);
 }
 .reto-avance-barra::before {
     content: "";
@@ -141,8 +143,9 @@
     max-width: none;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .reto-card-body {
     flex: 1;
@@ -170,11 +173,12 @@
     width: 100%;
     min-height: 74px;
     padding: 10px 12px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple);
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear,
         border-color 0.15s linear;
+    border-radius: var(--radio);
 }
 .reto-dia-num {
     color: var(--muted);
@@ -245,8 +249,9 @@
     max-width: 1000px;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .reto-aviso[hidden] {
     display: none;
@@ -288,7 +293,7 @@
     align-items: center;
     flex: 0 0 auto;
     padding: 10px 18px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
@@ -297,6 +302,7 @@
     letter-spacing: 1px;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 .reto-aviso-enlace:hover,
 .reto-aviso-enlace:focus-visible {

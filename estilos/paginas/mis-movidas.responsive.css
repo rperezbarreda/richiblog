@@ -55,6 +55,6 @@
         height: auto;
         aspect-ratio: 3 / 4;
         border-right: none;
-        border-bottom: 3px solid var(--yellow);
+        border-bottom: var(--grosor) solid var(--yellow);
     }
 }

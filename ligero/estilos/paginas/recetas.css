@@ -105,8 +105,9 @@
     flex-direction: column;
     height: 100%;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .receta-tarjeta-foto {
     display: block;
@@ -114,7 +115,7 @@
     height: auto;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    border-bottom: 3px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     background: var(--purple);
 }
 .receta-tarjeta-foto.es-sin-foto {
@@ -179,10 +180,11 @@
     display: block;
     width: 100%;
     padding: 0;
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     background: var(--purple);
     cursor: zoom-in;
+    border-radius: var(--radio);
 }
 .receta-foto img {
     display: block;
@@ -209,14 +211,15 @@
     padding: 0;
     max-width: 72rem;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 .receta-ventana-barra {
     position: relative;
     padding: 10px 3.7rem 8px 14px;
     background: var(--purple);
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-ventana);
 }
@@ -280,12 +283,13 @@
 .receta-boton {
     min-height: 36px;
     padding: 4px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.85rem;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 .receta-boton[hidden] {
     display: none;

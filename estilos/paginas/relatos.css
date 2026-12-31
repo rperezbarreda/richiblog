@@ -67,8 +67,9 @@
     max-width: 1000px;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .relatos-list-body {
@@ -150,9 +151,10 @@ body:has(.relato-page) main {
     min-height: 0;
     width: 100%;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     overflow: hidden;
+    border-radius: var(--radio);
 }
 
 .relato-post::before {
@@ -259,13 +261,14 @@ body:has(.relato-page) main {
        que lleva los colores invertidos: relleno oscuro y texto claro.
        En hueco se leía bien, pero relleno destaca como el botón que es
        y no se confunde con el título. */
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     background: var(--yellow-contrast);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .relato-post-back:hover,
@@ -383,8 +386,9 @@ body:has(.relato-page) main {
     flex: none;
     padding: 16px;
     background: var(--purple);
-    border: 3px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .relato-post-otras .entries-list {
@@ -397,8 +401,9 @@ body:has(.relato-page) main {
     width: 100%;
     height: auto;
     flex: 0 0 auto;
-    border: 3px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 /* El «gif» de una entrada es un vídeo, y se para pulsándolo (ver

@@ -201,7 +201,7 @@
     align-items: center;
     gap: 8px;
     padding: 9px 16px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
@@ -210,6 +210,7 @@
     text-decoration: none;
     cursor: pointer;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .campana-boton:hover,
@@ -238,13 +239,14 @@
     align-self: flex-start;
     flex: 0 0 auto;
     padding: 8px 16px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .campana-volver:hover,
@@ -280,8 +282,9 @@
     max-width: 720px;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .campana-ficha-cuerpo {
@@ -416,7 +419,7 @@
 
 .campana-personaje-token:hover .campana-personaje-marco,
 .campana-personaje-token:focus-visible .campana-personaje-marco {
-    transform: translate(-2px, -2px);
+    transform: translateY(-2px);
 }
 
 /* El nombre en negrita y de su color. La negrita no es decoración: es la
@@ -480,7 +483,7 @@
     gap: 8px;
     padding-bottom: 16px;
     margin-bottom: 18px;
-    border-bottom: 2px solid var(--border);
+    border-bottom: var(--grosor) solid var(--border);
 }
 
 /* En bloque y con el texto centrado, NO en flex: el número va pegado al
@@ -492,7 +495,7 @@
     display: block;
     text-align: center;
     padding: 6px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -500,6 +503,7 @@
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .campana-botin-pestana:hover {
@@ -587,7 +591,8 @@
     flex: 1 1 24rem;
     min-width: 0;
     padding: 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 
 .dinero-derecha {
@@ -600,7 +605,8 @@
 
 .dinero-derecha .campana-conversor {
     padding: 4px 12px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
 }
 
 .dinero-filtros {
@@ -613,12 +619,13 @@
 .dinero-filtro {
     min-height: 36px;
     padding: 4px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .dinero-filtro:hover,
@@ -739,7 +746,7 @@
 }
 
 .campana-dinero-tabla th {
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
 }
 
@@ -770,10 +777,11 @@
 .campana-conversor-fila select {
     min-height: 36px;
     padding: 4px 8px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
     color: var(--white);
     font: inherit;
+    border-radius: var(--radio);
 }
 
 .campana-conversor-fila input {
@@ -967,9 +975,10 @@
        con APCA sobre el fondo de esta ventana daba Lc 0, 12, 19 y 7, y lo
        que no es texto pide 45. Con --muted da entre 76 y 108 en los nueve
        temas que tienen que pasar. Al pasar el ratón, amarillo. */
-    border: 2px solid var(--muted);
+    border: var(--grosor) solid var(--muted);
     background: var(--purple-lighter);
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .campana-botin-foto:hover,
@@ -1219,9 +1228,10 @@
     display: block;
     width: 100%;
     padding: 0;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple);
     cursor: zoom-in;
+    border-radius: var(--radio);
 }
 
 .campana-foto img {
@@ -1537,11 +1547,12 @@
 /* LO URGENTE: la palabra delante, en recuadro, y lo primero de su misión. */
 .misiones-urgente {
     padding: 0 0.4em;
-    border: 2px solid currentColor;
+    border: var(--grosor) solid currentColor;
     font-family: var(--fuente-mono);
     font-size: 0.75em;
     font-weight: 700;
     text-transform: uppercase;
+    border-radius: var(--radio);
 }
 
 /* LAS PISTAS de una misión, plegadas debajo de ella. */
@@ -1571,7 +1582,7 @@
 .misiones-pie {
     margin: 0.9em 0 0;
     padding-top: calc(var(--renglon) / 2);
-    border-top: 2px solid currentColor;
+    border-top: var(--grosor) solid currentColor;
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
 }
@@ -1596,8 +1607,9 @@
     max-width: none;
     padding: 16px;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .campana-card-body {
@@ -1640,13 +1652,14 @@
 .campana-sesion-resumen {
     flex: 0 0 auto;
     padding: 0 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .campana-sesion-resumen:hover,
@@ -1724,12 +1737,13 @@
     align-items: stretch;
     gap: 2px;
     padding: 10px 12px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: transparent;
     color: var(--white);
     font-size: 1rem;
     text-decoration: none;
     transition: border-color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 a.campana-sesion:hover,
@@ -1854,9 +1868,10 @@ body:has(.cuaderno-page) main {
     min-height: 0;
     width: 100%;
     background: var(--purple-lighter);
-    border: 3px solid var(--yellow);
-    box-shadow: 6px 6px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
     overflow: hidden;
+    border-radius: var(--radio);
 }
 
 .cuaderno-post::before {
@@ -1949,7 +1964,7 @@ body:has(.cuaderno-page) main {
     flex-shrink: 0;
     align-items: center;
     padding: 6px 12px;
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     background: transparent;
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
@@ -1958,6 +1973,7 @@ body:has(.cuaderno-page) main {
     text-decoration: none;
     white-space: nowrap;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .cuaderno-post-back:hover,
@@ -2131,10 +2147,11 @@ body:has(.cuaderno-page) main {
        terminales es negra, en los claros es clara— y el contraste con el
        texto está ya medido para los diez. */
     background: var(--surface);
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     /* La sombra dura de todo el sitio, más fina que la de las ventanas:
        es una hoja de papel, no un marco de programa. */
-    box-shadow: 4px 4px 0 var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 /* La cabecera de la hoja: la sesión y la fecha, como en el cuaderno, y
@@ -2319,8 +2336,9 @@ body:has(.cuaderno-page) main {
     display: block;
     max-width: 100%;
     height: auto;
-    border: 3px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .cuaderno-hoja-cuerpo figcaption {
@@ -2439,8 +2457,9 @@ body:has(.cuaderno-page) main {
     margin-right: 0;
     margin-left: 0;
     padding: 0.4em 0.9em 0.5em;
-    border: 2px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 /* El título de la caja. Escrito por el CSS para no tener que ponerlo a
@@ -2724,7 +2743,7 @@ blockquote.cuaderno-documento h4 {
     top: calc((var(--renglon) - 0.46em) / 2);
     width: 0.46em;
     height: 0.46em;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     box-sizing: border-box;
     transform: rotate(45deg);
 }
@@ -2879,7 +2898,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     align-items: center;
     gap: 8px;
     padding: 6px 12px;
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     background: transparent;
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
@@ -2887,6 +2906,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     letter-spacing: 1px;
     white-space: nowrap;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .cuaderno-plegar-todo:hover,
@@ -2952,7 +2972,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -2960,6 +2980,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     letter-spacing: 1px;
     white-space: nowrap;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .cuaderno-paginacion-boton:hover:not(:disabled),
@@ -3133,7 +3154,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
 .cuaderno-pdf {
     display: block;
     padding: 9px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
@@ -3141,6 +3162,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     text-align: center;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .cuaderno-pdf:hover,
@@ -3177,11 +3199,12 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     align-items: baseline;
     gap: 8px;
     padding: 8px 10px;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     color: var(--white);
     font-size: 0.8125rem;
     text-decoration: none;
     transition: border-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .cuaderno-salto:hover,
@@ -3316,8 +3339,9 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: 2px solid var(--border);
+    border: var(--grosor) solid var(--border);
     background: var(--purple-lighter);
+    border-radius: var(--radio);
 }
 
 /* Mientras no haya retrato: pequeño y cuadrado. Un marco de 3x4 vacío al
@@ -3497,7 +3521,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     /* 44px de alto: lo que mide un dedo, como el resto del sitio. */
     min-height: 44px;
     padding: 8px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -3505,6 +3529,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     letter-spacing: 0.5px;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .mesa-ficha-enlace:hover,
@@ -3574,10 +3599,11 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     gap: 0.35rem;
     width: 10rem;
     padding: 0.8rem 0.7rem 0.7rem;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 4px 4px 0 var(--yellow);
+    box-shadow: var(--sombra);
     text-align: center;
+    border-radius: var(--radio);
 }
 
 /* [hidden] pierde contra el display: flex de arriba si no se dice. */
@@ -3594,7 +3620,7 @@ html.js:not([data-sin-plegar]) .cuaderno-plegar-todo {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     border-radius: 50%;
     background: var(--purple);
 }

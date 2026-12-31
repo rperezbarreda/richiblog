@@ -252,6 +252,21 @@
        de abajo de la pantalla y tapaban lo que hubiera allí. */
     --hueco-abajo: 0px;
 
+    /* ===== EL ASPECTO DE LAS VENTANAS (retro suavizado, 2027) =====
+       Hasta 2026 las ventanas llevaban un marco de 2-3px y una sombra
+       maciza desplazada, a lo Windows 95. Ahora el marco es fino, las
+       esquinas van algo redondeadas y la sombra es difusa, más en la
+       línea de la pantalla de escritura de la app de worldbuilding. Las
+       barras de título con sus −■✕ se quedan: son la seña de la casa.
+       Todo el CSS pide estas cuatro variables en vez de los números, así
+       que para afinar el aspecto de todo el sitio basta con tocarlas
+       aquí. Los temas de alto contraste y de terminal las cambian más
+       abajo (más grosor y sin sombras). */
+    --grosor: 1px;
+    --radio: 6px;
+    --sombra: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 28px -16px rgb(0 0 0 / 65%);
+    --sombra-alta: 0 2px 4px rgb(0 0 0 / 30%), 0 18px 34px -14px rgb(0 0 0 / 75%);
+
     /* ===== LOS COLORES, Y POR QUÉ SON ESTOS =====
        Están medidos con APCA, que es el baremo de contraste nuevo, y no
        solo con el cociente de toda la vida (WCAG 2). Los dos miden lo
@@ -268,7 +283,7 @@
        las dos paletas y todas las páginas; si cambias un color de aquí,
        pásalo. */
     color-scheme: dark;
-    --bg-texture: url("/imagenes/dark_bg.webp");
+    --bg-texture: none;
     --purple: #12091c;
     --purple-lighter: #2b1a3d;
     /* Una pizca más claro que el #f4c95d de siempre (a ojo no se
@@ -301,7 +316,9 @@
        tanto como para que el tema deje de parecerse a sí mismo, y el
        peor de los cruces se queda en Lc 77. */
     color-scheme: light;
-    --bg-texture: url("/imagenes/white_bg.webp");
+    --bg-texture: none;
+    --sombra: 0 1px 2px rgb(70 30 10 / 8%), 0 12px 28px -16px rgb(70 30 10 / 30%);
+    --sombra-alta: 0 2px 4px rgb(70 30 10 / 10%), 0 18px 34px -14px rgb(70 30 10 / 38%);
     --purple: #f3e1d6;
     --purple-lighter: #ede5d1;
     /* Sigue siendo el mismo rojo, un punto más hondo: antes se quedaba
@@ -338,6 +355,9 @@
 :root[data-theme="puro-oscuro"] {
     color-scheme: dark;
     --bg-texture: none;
+    --grosor: 2px;
+    --sombra: none;
+    --sombra-alta: none;
     --purple: #000000;
     --purple-lighter: #000000;
     --yellow: #ffffff;
@@ -356,6 +376,9 @@
 :root[data-theme="puro-claro"] {
     color-scheme: light;
     --bg-texture: none;
+    --grosor: 2px;
+    --sombra: none;
+    --sombra-alta: none;
     --purple: #ffffff;
     --purple-lighter: #ffffff;
     --yellow: #000000;
@@ -391,6 +414,8 @@
 :root[data-theme="terminal-verde"] {
     color-scheme: dark;
     --bg-texture: none;
+    --sombra: none;
+    --sombra-alta: 0 0 14px var(--yellow-glow-strong);
     --purple: #000000;
     --purple-lighter: #04170a;
     --yellow: #33ff66;
@@ -406,6 +431,8 @@
 :root[data-theme="terminal-rojo"] {
     color-scheme: dark;
     --bg-texture: none;
+    --sombra: none;
+    --sombra-alta: 0 0 14px var(--yellow-glow-strong);
     --purple: #000000;
     --purple-lighter: #1a0000;
     --yellow: #ff0000;
@@ -428,6 +455,8 @@
 :root[data-theme="terminal-azul"] {
     color-scheme: dark;
     --bg-texture: none;
+    --sombra: none;
+    --sombra-alta: 0 0 14px var(--yellow-glow-strong);
     --purple: #000000;
     --purple-lighter: #001018;
     --yellow: #44ddff;
@@ -467,6 +496,8 @@
 :root[data-theme="tranquilo"] {
     color-scheme: light;
     --bg-texture: none;
+    --sombra: 0 1px 2px rgb(46 42 38 / 7%), 0 10px 24px -16px rgb(46 42 38 / 22%);
+    --sombra-alta: 0 2px 4px rgb(46 42 38 / 8%), 0 16px 30px -14px rgb(46 42 38 / 28%);
     --purple: #f2efe9;
     --purple-lighter: #ebe8e1;
     --yellow: #3f4f66;
@@ -526,6 +557,8 @@
 :root[data-theme="terminal-ambar"] {
     color-scheme: dark;
     --bg-texture: none;
+    --sombra: none;
+    --sombra-alta: 0 0 14px var(--yellow-glow-strong);
     --purple: #000000;
     --purple-lighter: #1a1200;
     --yellow: #ffc83d;
@@ -631,6 +664,16 @@ body::before {
     background-repeat: repeat;
 }
 
+/* Quien pide más contraste al sistema recibe marcos más gruesos y sin
+   sombras difusas, como en los temas puros. */
+@media (prefers-contrast: more) {
+    :root {
+        --grosor: 2px;
+        --sombra: none;
+        --sombra-alta: none;
+    }
+}
+
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
     body::before {
         display: none;
@@ -701,13 +744,14 @@ body::before {
     flex: 0 0 auto;
     margin-bottom: 14px;
     padding: 8px 16px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .volver-inicio:hover,
@@ -735,7 +779,7 @@ body::before {
     font-size: 0.8125rem;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 0;
+    border-radius: var(--radio);
     transition: top 0.1s linear;
 }
 
@@ -755,9 +799,9 @@ main {
     margin: 36px 44px 28px calc(var(--lateral-hueco) + 36px);
     width: calc(100% - var(--lateral-hueco) - 80px);
     background: var(--surface);
-    border: 3px solid var(--yellow);
-    border-radius: 0;
-    box-shadow: 8px 8px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
     overflow: hidden;
 }
 
@@ -834,9 +878,9 @@ main.standalone-main .home {
     margin: 0 44px 44px calc(var(--lateral-hueco) + 36px);
     padding: 14px 24px;
     background: var(--surface);
-    border: 3px solid var(--yellow);
-    border-radius: 0;
-    box-shadow: 8px 8px 0 var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
     overflow: hidden;
 }
 
@@ -950,7 +994,7 @@ section {
 
 ::-webkit-scrollbar-thumb {
     background: var(--yellow);
-    border-radius: 0;
+    border-radius: var(--radio);
 }
 
 /* Al pasar el ratón se apaga en vez de encenderse: como ya está del

@@ -22,7 +22,7 @@
        + los 12px que se dejan al borde. */
     padding: 12px 3.7rem 10px 16px;
     background: var(--purple);
-    border-bottom: 2px solid var(--yellow);
+    border-bottom: var(--grosor) solid var(--yellow);
     color: var(--yellow);
     font-family: var(--fuente-ventana);
     font-size: 1.15rem;

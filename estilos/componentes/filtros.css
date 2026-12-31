@@ -40,7 +40,7 @@
 
 .filtro-btn {
     padding: 6px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -48,6 +48,7 @@
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .filtro-btn:hover {
@@ -88,7 +89,7 @@
 .filtros-rss {
     margin-left: auto;
     padding: 6px 14px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--yellow);
     color: var(--yellow-contrast);
     font-family: var(--fuente-mono);
@@ -97,6 +98,7 @@
     text-transform: uppercase;
     text-decoration: none;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 
 .filtros-rss:hover,

@@ -29,7 +29,7 @@
         z-index: 80;
         display: block;
         padding: 6px 12px;
-        border-bottom: 3px solid var(--yellow);
+        border-bottom: var(--grosor) solid var(--yellow);
         background: var(--purple);
         box-shadow: 0 3px 0 var(--oc-color);
         transition: transform 0.2s ease;
@@ -46,7 +46,7 @@
         width: 100%;
         min-height: 44px;
         padding: 6px 12px;
-        border: 2px solid var(--yellow);
+        border: var(--grosor) solid var(--yellow);
         background: var(--yellow);
         color: var(--yellow-contrast);
         font-family: var(--fuente-mono);
@@ -54,7 +54,8 @@
         font-weight: 700;
         text-align: left;
         cursor: pointer;
-    }
+        border-radius: var(--radio);
+}
 
     .oc-menu-movil-boton:focus-visible {
         outline: 3px solid var(--yellow);
@@ -109,7 +110,7 @@
     .oc-panel {
         min-height: 0;
         padding: 16px 14px;
-        box-shadow: 4px 4px 0 var(--yellow);
+        box-shadow: var(--sombra);
     }
 
     .oc-npc-foto {
@@ -143,9 +144,10 @@
     flex-direction: column;
     width: min(20rem, 100%);
     max-height: calc(100dvh - 40px);
-    border: 3px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: var(--purple-lighter);
-    box-shadow: 6px 6px 0 var(--oc-color);
+    box-shadow: var(--sombra);
+    border-radius: var(--radio);
 }
 
 .oc-menu-ventana-barra {
@@ -168,11 +170,12 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 2px solid var(--yellow-contrast);
+    border: var(--grosor) solid var(--yellow-contrast);
     background: transparent;
     color: var(--yellow-contrast);
     font-size: 1rem;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .oc-menu-ventana-cerrar:focus-visible {
@@ -238,7 +241,7 @@
     width: 100%;
     min-height: 48px;
     padding: 8px 12px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -246,6 +249,7 @@
     font-weight: 700;
     text-align: left;
     cursor: pointer;
+    border-radius: var(--radio);
 }
 
 .oc-menu-ventana-opcion:hover,

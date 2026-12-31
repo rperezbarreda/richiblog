@@ -33,7 +33,7 @@
     gap: 6px;
     min-height: 28px;
     padding: 4px 10px;
-    border: 2px solid var(--yellow);
+    border: var(--grosor) solid var(--yellow);
     background: transparent;
     color: var(--yellow);
     font-family: var(--fuente-mono);
@@ -42,6 +42,7 @@
     letter-spacing: 1px;
     cursor: pointer;
     transition: color 0.15s linear, background-color 0.15s linear;
+    border-radius: var(--radio);
 }
 .quotes-pausa:hover,
 .quotes-pausa:focus-visible {

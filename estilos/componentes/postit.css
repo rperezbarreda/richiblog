@@ -130,7 +130,7 @@
    queda torcida y con su sombra dura, que no llevan color ninguno. */
 :root[data-theme^="puro"] .cuaderno-postit {
     background: var(--yellow);
-    box-shadow: 4px 4px 0 var(--purple-lighter);
+    box-shadow: var(--sombra);
 }
 
 :root[data-theme^="puro"] .cuaderno-postit::after {
@@ -167,7 +167,7 @@
     text-transform: uppercase;
     /* La raya de debajo del título, como la de una libreta de notas.
        currentColor para que sirva en los diez temas sin decir un color. */
-    border-bottom: 2px solid currentColor;
+    border-bottom: var(--grosor) solid currentColor;
     padding-bottom: calc(var(--renglon) / 2 - 2px);
 }
 
@@ -261,7 +261,7 @@
     top: calc((var(--renglon) - 1.05em) / 2);
     width: 1.05em;
     height: 1.05em;
-    border: 2px solid var(--muted);
+    border: var(--grosor) solid var(--muted);
     box-sizing: border-box;
 }
 
