@@ -2,6 +2,38 @@
    fuente: /scripts/paginas/en-lo-que-ando.js
 */
 const ANDO_SESIONES_URL = "/datos/notas_rol/notas-rol.json";
+const ANDO_ESTANTERIA_URL = "/datos/mi_rincon/estanteria.json";
+const ANDO_QUE_DE_TIPO = {
+    libro: "leyendo",
+    "cómic": "leyendo",
+    serie: "viendo",
+    peli: "viendo",
+    anime: "viendo",
+    juego: "jugando",
+    "música": "escuchando",
+};
+async function ahoraDeLaEstanteria() {
+    try {
+        const respuesta = await window.pedirDatos(ANDO_ESTANTERIA_URL);
+        if (!respuesta.ok) {
+            return null;
+        }
+        const datos = await respuesta.json();
+        const cosas = Array.isArray(datos) ? datos : (datos && datos.cosas) || [];
+        return cosas
+            .filter((c) => c && c.estado === "en curso" && (c.titulo || "").toString().trim())
+            .map((c) => ({
+                que: ANDO_QUE_DE_TIPO[c.tipo] || "ahora mismo",
+                titulo: c.titulo,
+                de: c.de || "",
+                porcentaje: c.progreso === undefined || c.progreso === "" ? null : c.progreso,
+                enlace: c.enlace || "",
+                nota: "",
+            }));
+    } catch (error) {
+        return null;
+    }
+}
 initializeEnLoQueAndo();
 async function initializeEnLoQueAndo() {
     const pagina = document.querySelector("[data-ando-datos]");
@@ -26,6 +58,10 @@ async function initializeEnLoQueAndo() {
             aviso.hidden = false;
         }
         return;
+    }
+    const deLaEstanteria = await ahoraDeLaEstanteria();
+    if (deLaEstanteria) {
+        datos.ahora = deLaEstanteria;
     }
     cabeceraDeAndo(datos);
     let puestos = 0;
@@ -98,6 +134,10 @@ function pintarAhora(datos) {
         lista.appendChild(bloque);
     });
     cuerpo.appendChild(lista);
+    const botones = document.createElement("p");
+    botones.className = "ando-botones";
+    unBotonDeAndo(botones, "/web/estanteria/estanteria.html", "la estantería →");
+    cuerpo.appendChild(botones);
     caja.hidden = false;
     return true;
 }

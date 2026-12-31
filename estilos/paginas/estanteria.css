@@ -493,6 +493,23 @@
     text-transform: uppercase;
 }
 
+/* La marca de lo que recomiendo (sale también en recomendaciones). */
+.est-reco {
+    color: var(--yellow);
+    font-family: var(--fuente-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.5px;
+}
+
+.est-ficha-reco {
+    color: var(--white);
+    font-size: 0.875rem;
+}
+
+.est-ficha-reco a {
+    color: var(--yellow);
+}
+
 .est-estado-en-curso {
     border-color: var(--yellow);
     color: var(--yellow);

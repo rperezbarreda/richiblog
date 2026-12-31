@@ -238,6 +238,7 @@ function tarjetaDeEst(c) {
         '<span class="est-pie">' +
         (c.nota ? estrellasDeEst(c.nota) : "") +
         etiqueta +
+        (c.original.recomendado ? '<span class="est-reco"><span aria-hidden="true">♥</span> lo recomiendo</span>' : "") +
         "</span>" +
         "</button>" +
         "</li>"
@@ -318,6 +319,10 @@ function abrirFichaEst(c, boton) {
                 (c.de ? `<p class="est-ficha-de">${escapeEst(c.de)}</p>` : "") +
                 (c.nota ? `<p class="est-ficha-nota">${estrellasDeEst(c.nota, true)}</p>` : "") +
                 (fechas ? `<p class="est-ficha-fechas">${fechas}</p>` : "") +
+                (c.original.recomendado
+                    ? '<p class="est-ficha-reco"><span aria-hidden="true">♥</span> Lo recomiendo: está también en ' +
+                      '<a href="/web/recomendaciones/recomendaciones.html">recomendaciones</a>.</p>'
+                    : "") +
                 (c.progreso !== null && c.estado === "en curso"
                     ? '<p class="est-ficha-progreso"><span class="est-barra" aria-hidden="true">' +
                       `<span class="est-barra-llena" style="width:${c.progreso}%"></span></span>` +

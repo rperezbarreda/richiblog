@@ -488,10 +488,11 @@ def extras_de_en_lo_que_ando():
     if not isinstance(datos, dict):
         return {}
     palabras = [datos.get("intro")]
-    for cosa in datos.get("ahora") or []:
-        if isinstance(cosa, dict):
-            palabras += [cosa.get("que"), cosa.get("titulo"), cosa.get("de"),
-                         cosa.get("nota")]
+    # Lo que tengo entre manos sale de la estantería (lo «en curso»).
+    estanteria = leer_json(RAIZ / "datos" / "mi_rincon" / "estanteria.json", {}) or {}
+    for cosa in (estanteria.get("cosas") if isinstance(estanteria, dict) else None) or []:
+        if isinstance(cosa, dict) and cosa.get("estado") == "en curso":
+            palabras += [cosa.get("titulo"), cosa.get("de")]
     for cosa in datos.get("escribiendo") or []:
         if isinstance(cosa, dict):
             palabras += [cosa.get("titulo"), cosa.get("tipo"),

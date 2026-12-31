@@ -13,21 +13,23 @@
 #
 #     python herramientas/1-publicar/en-lo-que-ando.py
 #
-# y sale un menú: qué estás leyendo, qué estás viendo, qué estás jugando,
-# qué andas escribiendo y los pendientes. Se toca lo que se quiera y se
-# sale; lo que no se toque se queda como estaba.
+# y sale un menú: qué andas escribiendo, los pendientes y la línea de
+# arriba. Se toca lo que se quiera y se sale; lo que no se toque se queda
+# como estaba.
 #
-# DE CADA COSA pregunta el título, de quién es, por dónde vas (en %, y se
-# puede dejar en blanco: entonces no sale barra), una nota y un enlace.
+# LO QUE ESTOY LEYENDO, VIENDO Y JUGANDO YA NO SE ESCRIBE AQUÍ (desde el
+# 31-12-2026): sale solo de lo que está «en curso» en la estantería
+# (datos/mi_rincon/estanteria.json; en el editor, Mi rincón → Estantería).
+# Así se apunta en un único sitio.
 #
 # Si ya sabes a qué vienes, te ahorras el menú:
 #
-#     python herramientas/1-publicar/en-lo-que-ando.py --leyendo
 #     python herramientas/1-publicar/en-lo-que-ando.py --escribiendo
 #     python herramientas/1-publicar/en-lo-que-ando.py --pendientes
 #     python herramientas/1-publicar/en-lo-que-ando.py --ver
 #
-# LO QUE NO SE TOCA AQUÍ: el bloque de la partida de rol. Ése se escribe
+# LO QUE NO SE TOCA AQUÍ: lo de la estantería (arriba) y el bloque de la
+# partida de rol. Ése se escribe
 # solo con lo que haya en datos/notas_rol/notas-rol.json y en el JSON de la campaña;
 # publicar unas notas es lo que lo actualiza. Si hubiera que venir aquí a
 # cambiarlo a mano, el día que se olvidara la página estaría mintiendo.
@@ -54,11 +56,7 @@ from comun import (  # noqa: E402
 )
 
 ARCHIVO = RAIZ / "datos" / "mi_rincon" / "en-lo-que-ando.json"
-
-# Los tres huecos de "ahora mismo" y en qué orden salen. Están escritos
-# aquí y no sacados del archivo a propósito: son siempre estos tres, y así
-# el menú es el mismo esté el archivo como esté.
-HUECOS = ["leyendo", "viendo", "jugando"]
+ESTANTERIA = RAIZ / "datos" / "mi_rincon" / "estanteria.json"
 
 # Lo que se escribe para dejar un hueco vacío.
 BORRAR = "-"
@@ -70,19 +68,8 @@ def cargar():
         print(f"\n  No encuentro {ARCHIVO.relative_to(RAIZ)} o no es lo que espero.")
         print("  Créalo con un {} dentro y vuelve a pasar esto.\n")
         sys.exit(1)
-    # Los tres huecos, siempre los tres y en su orden: si falta alguno en
-    # el archivo se añade vacío, que es lo mismo que no tenerlo pero deja
-    # el menú completo.
-    tenia = {
-        (c.get("que") or "").strip().lower(): c
-        for c in (datos.get("ahora") or [])
-        if isinstance(c, dict)
-    }
-    datos["ahora"] = [
-        tenia.get(hueco, {"que": hueco, "titulo": "", "de": "", "nota": "",
-                          "porcentaje": None, "enlace": ""})
-        for hueco in HUECOS
-    ]
+    # Lo de «ahora mismo» de antes: ahora sale de la estantería.
+    datos.pop("ahora", None)
     datos.setdefault("escribiendo", [])
     datos.setdefault("pendientes", [])
     datos.setdefault("intro", "")
@@ -105,14 +92,19 @@ def ver(datos):
     cuando = (datos.get("actualizado") or "").strip()
     print(f"  última vez que se tocó: {cuando or 'nunca'}\n")
 
-    for cosa in datos["ahora"]:
-        titulo = (cosa.get("titulo") or "").strip()
-        de = (cosa.get("de") or "").strip()
-        cuanto = cosa.get("porcentaje")
-        linea = titulo + (f" — {de}" if de else "") if titulo else "(vacío)"
-        if titulo and cuanto is not None:
+    estanteria = leer_json(ESTANTERIA, {}) or {}
+    en_curso = [c for c in (estanteria.get("cosas") or []) if isinstance(c, dict)
+                and c.get("estado") == "en curso" and (c.get("titulo") or "").strip()]
+    print("  ahora mismo (sale de la estantería; se cambia allí):")
+    for c in en_curso:
+        de = (c.get("de") or "").strip()
+        cuanto = c.get("progreso")
+        linea = c["titulo"].strip() + (f" — {de}" if de else "")
+        if cuanto not in (None, ""):
             linea += f"   [{cuanto}%]"
-        print(f"  {cosa['que']:<10} {linea}")
+        print(f"     {(c.get('tipo') or ''):<8} {linea}")
+    if not en_curso:
+        print("     (nada en curso)")
 
     escritos = [c for c in datos["escribiendo"] if (c.get("titulo") or "").strip()]
     print(f"\n  escribiendo ({len(escritos)}):")
@@ -134,67 +126,8 @@ def ver(datos):
     print()
 
 
-# =========================================
-# LOS TRES HUECOS: LEYENDO, VIENDO, JUGANDO
-# =========================================
-
-def tocar_hueco(datos, cual):
-    cosa = [c for c in datos["ahora"] if c.get("que") == cual][0]
-    antes = (cosa.get("titulo") or "").strip()
-    print(f"\n  ---- {cual} ----")
-    if antes:
-        print(f"  Ahora mismo pone: {antes}")
-    print(f'  (un "{BORRAR}" en el título lo deja en blanco y no sale en la web)')
-
-    titulo = preguntar("Qué", antes)
-    if titulo == BORRAR or not titulo:
-        cosa.update({"titulo": "", "de": "", "nota": "", "enlace": ""})
-        print(f"  {cual}: en blanco.")
-        return True
-
-    cosa["titulo"] = titulo
-    # Si lo que hay es otra cosa distinta, lo de antes no vale como valor
-    # por defecto: sería ofrecer el autor del libro anterior.
-    mismo = titulo == antes
-    cosa["de"] = sin_guion(
-        preguntar("De quién (autor, estudio, quien sea)",
-                  (cosa.get("de") or "") if mismo else "")
-    )
-    cosa["porcentaje"] = pedir_porcentaje(cosa.get("porcentaje") if mismo else None)
-    cosa["nota"] = sin_guion(
-        preguntar("Una nota (por dónde vas, qué te parece)",
-                  (cosa.get("nota") or "") if mismo else "")
-    )
-    cosa["enlace"] = sin_guion(
-        preguntar("Un enlace, si tiene", (cosa.get("enlace") or "") if mismo else "")
-    )
-    avisar_del_enlace(cosa["enlace"])
-    return True
-
-
 def sin_guion(valor):
     return "" if valor.strip() == BORRAR else valor.strip()
-
-
-# POR DÓNDE VAS, de 0 a 100. Es opcional: en blanco no sale barra ninguna.
-# Se admite escribirlo con el % puesto, porque es lo que sale solo al
-# teclearlo, y se recorta a 0-100 sin rechistar: una barra al 150% se sale
-# del riel.
-def pedir_porcentaje(antes):
-    por_defecto = "" if antes is None else str(antes)
-    while True:
-        dicho = preguntar("Por dónde vas, en % (vacío = no poner barra)",
-                          por_defecto).replace("%", "").strip()
-        if not dicho or dicho == BORRAR:
-            return None
-        try:
-            numero = int(round(float(dicho.replace(",", "."))))
-        except ValueError:
-            print("  Eso no es un número. Escribe algo como 45, o déjalo en blanco.")
-            continue
-        if not 0 <= numero <= 100:
-            print(f"  {numero} se sale de 0 a 100. Lo dejo en {max(0, min(100, numero))}.")
-        return max(0, min(100, numero))
 
 
 # Las direcciones las comprueba también el JavaScript antes de ponerlas
@@ -339,23 +272,19 @@ def menu(datos):
     while True:
         ver(datos)
         print("  ---- qué quieres cambiar ----")
-        for i, hueco in enumerate(HUECOS, start=1):
-            print(f"     {i}. {hueco}")
-        print("     4. en qué ando escribiendo")
-        print("     5. los pendientes")
-        print("     6. la línea de arriba (la que explica qué es esta página)")
+        print("     1. en qué ando escribiendo")
+        print("     2. los pendientes")
+        print("     3. la línea de arriba (la que explica qué es esta página)")
         print("     0. guardar y salir\n")
 
         elegido = preguntar("Elige", "0")
         if elegido in ("0", "", "salir"):
             return True
-        if elegido in ("1", "2", "3"):
-            tocar_hueco(datos, HUECOS[int(elegido) - 1])
-        elif elegido == "4":
+        if elegido == "1":
             tocar_escribiendo(datos)
-        elif elegido == "5":
+        elif elegido == "2":
             tocar_pendientes(datos)
-        elif elegido == "6":
+        elif elegido == "3":
             datos["intro"] = preguntar("La línea de arriba", datos.get("intro") or "")
         else:
             print(f"\n  {elegido!r} no es ninguna de las opciones.")
@@ -366,9 +295,6 @@ def main():
         description="Cambia lo que pone la página de «en lo que ando».")
     parser.add_argument("--ver", action="store_true",
                         help="enseña lo que hay ahora y no toca nada")
-    parser.add_argument("--leyendo", action="store_true", help="va directo a «leyendo»")
-    parser.add_argument("--viendo", action="store_true", help="va directo a «viendo»")
-    parser.add_argument("--jugando", action="store_true", help="va directo a «jugando»")
     parser.add_argument("--escribiendo", action="store_true",
                         help="va directo a lo que estás escribiendo")
     parser.add_argument("--pendientes", action="store_true", help="va directo al post-it")
@@ -380,16 +306,7 @@ def main():
         ver(datos)
         return 0
 
-    directos = [
-        (args.leyendo, "leyendo"),
-        (args.viendo, "viendo"),
-        (args.jugando, "jugando"),
-    ]
     toco = False
-    for puesto, cual in directos:
-        if puesto:
-            tocar_hueco(datos, cual)
-            toco = True
     if args.escribiendo:
         tocar_escribiendo(datos)
         toco = True

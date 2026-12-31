@@ -18,6 +18,24 @@
 
 const RECOMENDACIONES_URL = "/datos/mi_rincon/recomendaciones.json";
 
+// LO RECOMENDADO DESDE LA ESTANTERÍA
+// ----------------------------------
+// Lo que en la estantería (datos/mi_rincon/estanteria.json) lleva
+// "recomendado": true sale también aquí, en la ventanita de su tipo, con
+// su reseña como texto: así no hay que apuntarlo dos veces. Si ya está
+// escrito a mano en recomendaciones.json con el mismo título, manda el de
+// aquí y no se repite.
+const REC_ESTANTERIA_URL = "/datos/mi_rincon/estanteria.json";
+const REC_CLAVE_DE_TIPO = {
+    libro: "libros",
+    "cómic": "libros",
+    serie: "series",
+    peli: "pelis",
+    anime: "anime",
+    juego: "juegos",
+    "música": "musica",
+};
+
 initializeRecomendaciones();
 
 async function initializeRecomendaciones() {
@@ -35,6 +53,7 @@ async function initializeRecomendaciones() {
         const bloques = (Array.isArray(datos) ? datos : []).filter(
             (bloque) => bloque && (bloque.nombre || "").trim()
         );
+        await sumarDeLaEstanteriaRec(bloques);
 
         if (bloques.length === 0) {
             caja.innerHTML =
@@ -56,6 +75,44 @@ async function initializeRecomendaciones() {
         caja.innerHTML =
             '<p class="entries-error">No se han podido cargar las recomendaciones ahora mismo.</p>';
     }
+}
+
+async function sumarDeLaEstanteriaRec(bloques) {
+    let cosas = [];
+    try {
+        const respuesta = await window.pedirDatos(REC_ESTANTERIA_URL);
+        if (!respuesta.ok) {
+            return;
+        }
+        const datos = await respuesta.json();
+        cosas = Array.isArray(datos) ? datos : (datos && datos.cosas) || [];
+    } catch (error) {
+        return;
+    }
+    const yaEsta = (bloque, titulo) => (bloque.cosas || []).some(
+        (c) => (c.titulo || "").toString().trim().toLowerCase() === titulo.toLowerCase()
+    );
+    cosas.filter((c) => c && c.recomendado && (c.titulo || "").toString().trim()).forEach((c) => {
+        const clave = REC_CLAVE_DE_TIPO[c.tipo] || "";
+        const bloque = bloques.find((b) => claveDeRec(b) === clave);
+        const titulo = c.titulo.toString().trim();
+        if (!bloque || yaEsta(bloque, titulo)) {
+            return;
+        }
+        const anyo = /(\d{4})$/.exec((c.terminado || c.empezado || "").toString().trim());
+        bloque.cosas = (bloque.cosas || []).concat([{
+            titulo,
+            autor: c.de || "",
+            anyo: anyo ? anyo[1] : "",
+            texto: (c.resena || "").toString().replace(/\s*\n\s*\n\s*/g, " ").trim(),
+            imprescindible: Number(String(c.nota || "").replace(",", ".")) >= 5,
+            imagen: c.portada || "",
+            alt: c.alt || "",
+            enlace: c.enlace || "",
+            enlaceTexto: c.enlaceTexto || "",
+            idioma: c.idioma || "",
+        }]);
+    });
 }
 
 // =========================================

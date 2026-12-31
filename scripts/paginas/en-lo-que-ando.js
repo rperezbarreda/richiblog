@@ -3,7 +3,11 @@
 // =========================================
 // Cuatro bloques en una página:
 //
-//   1. AHORA MISMO     lo que estoy leyendo, viendo y jugando.
+//   1. AHORA MISMO     lo que estoy leyendo, viendo y jugando. NO se
+//                      escribe aquí: sale de lo que está «en curso» en la
+//                      estantería (datos/mi_rincon/estanteria.json), así
+//                      se apunta en un único sitio. Si un día no llegara
+//                      ese archivo, valdría el "ahora" de antes, si lo hay.
 //   2. LA PARTIDA      la campaña de rol. Éste NO se escribe: sale solo de
 //                      datos/notas_rol/notas-rol.json y del JSON de la campaña.
 //   3. ESCRIBIENDO     lo que tengo a medias.
@@ -20,14 +24,6 @@
 //   {
 //     "intro": "una línea explicando qué es esto",
 //     "actualizado": "06-10-2026",      <- cuándo se tocó por última vez
-//     "ahora": [
-//       { "que": "leyendo",
-//         "titulo": "El Conde de Montecristo",
-//         "de": "Alexandre Dumas",      <- autor, estudio, quien sea
-//         "nota": "por la mitad y enganchadísimo",
-//         "porcentaje": 45,             <- por dónde vas, de 0 a 100
-//         "enlace": "" }                <- opcional, a donde sea
-//     ],
 //     "escribiendo": [
 //       { "titulo": "Writeober 2026", "tipo": "reto",
 //         "estado": "día 2 de 31", "nota": "", "enlace": "/web/..." }
@@ -49,6 +45,46 @@
 // índice de una campaña para saber qué sesiones están publicadas de
 // verdad: una sesión creada pero todavía en borrador no está aquí.
 const ANDO_SESIONES_URL = "/datos/notas_rol/notas-rol.json";
+
+// Lo que tengo entre manos: lo «en curso» de la estantería.
+const ANDO_ESTANTERIA_URL = "/datos/mi_rincon/estanteria.json";
+
+// El verbo de cada tipo de la estantería (el mismo que usa estanteria.js).
+const ANDO_QUE_DE_TIPO = {
+    libro: "leyendo",
+    "cómic": "leyendo",
+    serie: "viendo",
+    peli: "viendo",
+    anime: "viendo",
+    juego: "jugando",
+    "música": "escuchando",
+};
+
+// La estantería pasada a lo que entiende pintarAhora: una cosa por cada
+// una «en curso», con su verbo, su título, de quién es, su progreso y su
+// enlace. null si no se ha podido leer (y entonces vale el "ahora" viejo).
+async function ahoraDeLaEstanteria() {
+    try {
+        const respuesta = await window.pedirDatos(ANDO_ESTANTERIA_URL);
+        if (!respuesta.ok) {
+            return null;
+        }
+        const datos = await respuesta.json();
+        const cosas = Array.isArray(datos) ? datos : (datos && datos.cosas) || [];
+        return cosas
+            .filter((c) => c && c.estado === "en curso" && (c.titulo || "").toString().trim())
+            .map((c) => ({
+                que: ANDO_QUE_DE_TIPO[c.tipo] || "ahora mismo",
+                titulo: c.titulo,
+                de: c.de || "",
+                porcentaje: c.progreso === undefined || c.progreso === "" ? null : c.progreso,
+                enlace: c.enlace || "",
+                nota: "",
+            }));
+    } catch (error) {
+        return null;
+    }
+}
 
 initializeEnLoQueAndo();
 
@@ -76,6 +112,11 @@ async function initializeEnLoQueAndo() {
             aviso.hidden = false;
         }
         return;
+    }
+
+    const deLaEstanteria = await ahoraDeLaEstanteria();
+    if (deLaEstanteria) {
+        datos.ahora = deLaEstanteria;
     }
 
     cabeceraDeAndo(datos);
@@ -171,6 +212,11 @@ function pintarAhora(datos) {
     });
 
     cuerpo.appendChild(lista);
+    // Y a la estantería entera, que es de donde sale esto.
+    const botones = document.createElement("p");
+    botones.className = "ando-botones";
+    unBotonDeAndo(botones, "/web/estanteria/estanteria.html", "la estantería →");
+    cuerpo.appendChild(botones);
     caja.hidden = false;
     return true;
 }

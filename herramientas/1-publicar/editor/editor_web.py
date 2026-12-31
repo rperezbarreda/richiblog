@@ -1849,6 +1849,8 @@ def colecciones():
                                       " (%s)" % str(n / 2).replace(".0", "").replace(".", ",")]
                                      for n in range(10, 0, -1)],
                            ayuda="Vacía: sin estrellas (lo que está a medias o pendiente)."),
+                         C("recomendado", "Lo recomiendo", "si-no", vacio="quitar",
+                           ayuda="Sale también en la página de recomendaciones, con lo que cuentas."),
                          C("progreso", "Por dónde vas (%)", "numero", minimo=0, maximo=100, vacio="nulo",
                            ayuda="Para lo que está en curso. Vacío: sin barra."),
                          C("resena", "Lo que cuento", "largo", grande=True, vacio="quitar",
@@ -1860,19 +1862,13 @@ def colecciones():
                          C("idioma", "Idioma del título", vacio="quitar",
                            ayuda="Solo si el título no está en español: «en», «ja»… (para el lector de pantalla)."),
                      ]}]},
-        {"id": "en-lo-que-ando", "apartado": "rincon", "corto": "Lo de ahora, lo que escribo y los pendientes.", "titulo": "En lo que ando",
-         "ayuda": "Lo que pone la página «en lo que ando». La fecha de «actualizado» se pone sola al guardar.",
+        {"id": "en-lo-que-ando", "apartado": "rincon", "corto": "Lo que escribo y los pendientes.", "titulo": "En lo que ando",
+         "ayuda": "Lo que pone la página «en lo que ando». Lo que estoy leyendo, viendo y jugando sale solo de lo"
+                  " «en curso» de la Estantería. La fecha de «actualizado» se pone sola al guardar.",
          "archivo": "datos/mi_rincon/en-lo-que-ando.json", "herramienta": "en-lo-que-ando", "despues": "buscador",
          "partes": [
              {"id": "intro", "tipo": "objeto", "camino": [], "titulo": "La entradilla", "campos": [
                  C("intro", "Lo que sale arriba", "largo")]},
-             {"id": "ahora", "camino": ["ahora"], "titulo": "Ahora mismo", "fijas": True, "nombre_de": "que",
-              "detalle": ["titulo"], "campos": [
-                  C("que", "Qué", "ver"), C("titulo", "Título", ayuda="Vacío: ese hueco no sale."),
-                  C("de", "De quién es"),
-                  C("porcentaje", "Por dónde vas (%)", "numero", minimo=0, maximo=100,
-                    ayuda="Vacío: sin barra.", vacio="nulo"),
-                  C("nota", "Una nota"), C("enlace", "Enlace", "enlace")]},
              {"id": "escribiendo", "camino": ["escribiendo"], "titulo": "Lo que ando escribiendo",
               "nombre_de": "titulo", "detalle": ["tipo", "estado"], "campos": [
                   C("titulo", "Título", obligatorio=True), C("tipo", "Qué es", ayuda="«reto de escritura», «novela»…"),
