@@ -157,6 +157,7 @@ NOMBRES_DE_PASOS = {
     "guardar-en-github.py": "Guardando en GitHub",
     "traer-y-guardar.py": "Trayendo la wiki y guardándola",
     "guardar-y-subir.py": "Guardando y subiendo",
+    "a-la-vista.py": "Haciendo las capturas",
 }
 
 
@@ -2693,6 +2694,13 @@ def guardar_en_github(peticion):
     return empezar_tarea([paso("1-publicar/guardar-en-github.py", *argumentos)], primero="Guardando en GitHub")
 
 
+def a_la_vista(peticion):
+    # Sin --sin-abrir: si hay cambios, el propio script abre el informe en
+    # el navegador (corre en este mismo ordenador).
+    argumentos = ["--referencia"] if peticion.get("referencia") else []
+    return empezar_tarea([paso("4-comprobar/a-la-vista.py", *argumentos)], primero="Haciendo las capturas")
+
+
 def guardar_y_subir(peticion):
     mensaje = " ".join(str(peticion.get("mensaje") or "").split())[:200]
     argumentos = ["--sin-preguntar"] + (["--mensaje", mensaje] if mensaje else [])
@@ -3141,4 +3149,6 @@ def atender_post(ruta, peticion):
         return traer_y_guardar(peticion)
     if ruta == "/api/web/guardar-y-subir":
         return guardar_y_subir(peticion)
+    if ruta == "/api/web/a-la-vista":
+        return a_la_vista(peticion)
     return None

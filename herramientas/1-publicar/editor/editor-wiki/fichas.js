@@ -1359,6 +1359,23 @@ async function guardarYSubirWeb() {
     }
 }
 
+async function aLaVistaWeb(referencia) {
+    const botones = document.querySelectorAll("[data-a-la-vista], [data-a-la-vista-referencia]");
+    ocuparWeb(botones, true);
+    const hecho = await seguirTareaWeb(await pedirEditor("/api/web/a-la-vista", { referencia }),
+        "Haciendo las capturas…");
+    ocuparWeb(botones, false);
+    if (referencia) {
+        avisarEditor(hecho.error ? "No se han podido guardar las capturas." : "Guardado: así está bien.",
+            Boolean(hecho.error), hecho.salida);
+    } else if (hecho.error) {
+        avisarEditor("Algo ha cambiado (o no hay referencia todavía): mira el informe que se ha abierto y lo de"
+            + " abajo.", true, hecho.salida);
+    } else {
+        avisarEditor("Nada ha cambiado a la vista.", false, hecho.salida);
+    }
+}
+
 // ---- PUBLICAR EN NEOCITIES ----
 // Si la clave de la API ya está guardada (si no, subir la pedirá), y los
 // botones, que abren subir-neocities.py en su ventana de comandos.
@@ -1413,6 +1430,8 @@ function empezarFichasWeb() {
     $("[data-git-guardar]").addEventListener("click", guardarEnGitWeb);
     document.querySelectorAll("[data-traer-guardar]").forEach((b) => b.addEventListener("click", traerYGuardarWeb));
     document.querySelectorAll("[data-guardar-subir]").forEach((b) => b.addEventListener("click", guardarYSubirWeb));
+    $("[data-a-la-vista]").addEventListener("click", () => aLaVistaWeb(false));
+    $("[data-a-la-vista-referencia]").addEventListener("click", () => aLaVistaWeb(true));
     $("#git-mensaje").addEventListener("input", pintarPasosDeGitWeb);
     $("[data-comando-menu]").addEventListener("click", () => abrirComandoWeb(""));
     document.querySelectorAll("[data-traer-repo]").forEach((b) => b.addEventListener("click",

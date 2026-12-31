@@ -15,3 +15,7 @@ desktop.ini
 # Los programas que bajan las herramientas (el ampliador con IA de los
 # mapas): son de este ordenador, no del sitio.
 herramientas/programas/
+
+# Las capturas de herramientas/4-comprobar/a-la-vista.py: son de cada
+# ordenador y pesan; se rehacen cuando hacen falta.
+herramientas/4-comprobar/a-la-vista/
