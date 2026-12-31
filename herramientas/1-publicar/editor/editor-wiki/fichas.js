@@ -1196,9 +1196,9 @@ async function pintarComandosWeb() {
     });
 }
 
-// ---- GUARDAR EN GITHUB: LA GUÍA ----
-// Lo cambiado (si git está y esto es un repositorio) y los comandos, ya
-// con la carpeta, la rama y el mensaje, cada uno con «Copiar».
+// ---- GUARDAR EN GITHUB: LO CAMBIADO Y LA GUÍA ----
+// Lo cambiado (si git está y esto es un repositorio) y, plegados, los
+// comandos para hacerlo a mano, ya con la carpeta, la rama y el mensaje.
 const ESTADO_GIT_WEB = { datos: null };
 
 async function pintarGitWeb() {
@@ -1305,6 +1305,45 @@ function pintarPasosDeGitWeb() {
     pasoDeGitWeb(otros, "Y tu correo (el de GitHub):", "git config --global user.email \"tu@correo\"");
 }
 
+// ---- GUARDAR EN GITHUB Y TRAER LA WIKI, CON UN BOTÓN ----
+// Las dos son tareas con su barra (seguirTareaWeb): guardar-en-github.py y
+// traer-y-guardar.py en el servidor. Al acabar, se vuelve a mirar lo
+// cambiado para que el estado de arriba diga la verdad.
+async function guardarEnGitWeb() {
+    const mensaje = $("#git-mensaje").value.trim();
+    const botones = document.querySelectorAll("[data-git-guardar], [data-traer-guardar]");
+    ocuparWeb(botones, true);
+    const hecho = await seguirTareaWeb(await pedirEditor("/api/web/git/guardar", { mensaje }),
+        "Guardando en GitHub…");
+    ocuparWeb(botones, false);
+    if (hecho.error) {
+        avisarEditor("No se ha podido terminar: mira lo que dice abajo.", true, hecho.salida);
+    } else {
+        avisarEditor("Guardado y subido a GitHub.", false, hecho.salida);
+        $("#git-mensaje").value = "";
+    }
+    pintarGitWeb();
+}
+
+async function traerYGuardarWeb() {
+    const casilla = $("#traer-pantalla");
+    const enGit = !$('[data-vista="github"]').hidden;
+    const pantalla = enGit && casilla ? casilla.checked : true;
+    const botones = document.querySelectorAll("[data-git-guardar], [data-traer-guardar]");
+    ocuparWeb(botones, true);
+    const hecho = await seguirTareaWeb(await pedirEditor("/api/web/traer-y-guardar", { pantalla }),
+        "Trayendo la wiki…");
+    ocuparWeb(botones, false);
+    if (hecho.error) {
+        avisarEditor("No se ha podido terminar: mira lo que dice abajo.", true, hecho.salida);
+    } else {
+        avisarEditor("Hecho: traído y guardado en GitHub (si había algo nuevo).", false, hecho.salida);
+    }
+    if (enGit) {
+        pintarGitWeb();
+    }
+}
+
 // ---- PUBLICAR EN NEOCITIES ----
 // Si la clave de la API ya está guardada (si no, subir la pedirá), y los
 // botones, que abren subir-neocities.py en su ventana de comandos.
@@ -1356,6 +1395,8 @@ function empezarFichasWeb() {
     document.querySelectorAll("[data-neocities]").forEach((b) => b.addEventListener("click",
         () => abrirNeocitiesWeb(b.getAttribute("data-neocities"))));
     $("[data-git-mirar]").addEventListener("click", pintarGitWeb);
+    $("[data-git-guardar]").addEventListener("click", guardarEnGitWeb);
+    document.querySelectorAll("[data-traer-guardar]").forEach((b) => b.addEventListener("click", traerYGuardarWeb));
     $("#git-mensaje").addEventListener("input", pintarPasosDeGitWeb);
     $("[data-comando-menu]").addEventListener("click", () => abrirComandoWeb(""));
     document.querySelectorAll("[data-traer-repo]").forEach((b) => b.addEventListener("click",

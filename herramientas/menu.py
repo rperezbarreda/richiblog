@@ -145,29 +145,35 @@ APARTADOS = [
         editor("repasar", "Elegir la imagen en una ventana en vez de pegar la ruta."),
     ]),
 
-    ("Repasar y subir", "repasar el sitio, rehacer lo generado y subirlo a Neocities", [
-        ("Repasar el sitio entero",
-         REPASAR_TODO, None,
-         "Pasa de golpe las cinco comprobaciones de 4-comprobar/."),
-        ("Repasar que no haya enlaces rotos",
-         "4-comprobar/enlaces-rotos.py", [],
-         "No cambia nada: solo mira y te lo cuenta."),
-        ("Volver a generar los listados, el mapa y las cabeceras",
-         REGENERAR, None,
-         "Solo hace falta si has tocado una página, un CSS o un JS a mano."),
+    ("Guardar y publicar", "traer la wiki, guardar en GitHub y subir a richi.blog", [
+        ("Traer la wiki y la pantalla de máster, y guardarlo en GitHub",
+         "1-publicar/traer-y-guardar.py", [],
+         "Todo solo: trae las dos de GitHub, rehace el buscador y el sitemap y hace el commit (solo de eso)."),
+        ("Guardar lo cambiado en GitHub",
+         "1-publicar/guardar-en-github.py", [],
+         "Te pregunta qué has cambiado y hace el commit, trae lo de GitHub y lo sube."),
         ("Subir el sitio a Neocities",
          "1-publicar/subir-neocities.py", [],
          "Sube solo lo que ha cambiado (pregunta antes). La primera vez pide la clave de la API."),
         ("Ver qué se subiría a Neocities (sin subir nada)",
          "1-publicar/subir-neocities.py", ["--ensayo"],
          "Un ensayo: compara y te lo cuenta."),
+        ("Repasar el sitio entero",
+         REPASAR_TODO, None,
+         "Pasa de golpe las cinco comprobaciones de 4-comprobar/."),
+        ("Volver a generar los listados, el mapa y las cabeceras",
+         REGENERAR, None,
+         "Solo hace falta si has tocado una página, un CSS o un JS a mano."),
+        ("Repasar que no haya enlaces rotos",
+         "4-comprobar/enlaces-rotos.py", [],
+         "No cambia nada: solo mira y te lo cuenta."),
         ("Subir y borrar de Neocities lo que ya no está aquí",
          "1-publicar/subir-neocities.py", ["--borrar"],
          "Como subir, y además borra allí lo que aquí ya no existe (enseña la lista y pregunta aparte)."),
         ("Cambiar la clave de la API de Neocities",
          "1-publicar/subir-neocities.py", ["--clave"],
          "Por si la has cambiado en Neocities."),
-        editor("neocities", "Repasar, ver qué se subiría y subirlo, con botones."),
+        editor("github", "Guardar en GitHub y traer la wiki, con botones."),
     ]),
 ]
 
@@ -231,7 +237,8 @@ def dibujar_apartados():
     for i, (nombre, de_que, _) in enumerate(APARTADOS, start=1):
         print(f"   {i}. {nombre}")
         print(f"      {de_que}")
-    print("\n   0. salir")
+    print("\n   e. abrir el editor en el navegador (lo mismo, con ventanas)")
+    print("   0. salir")
     print("\n  (si ya sabes cuál, «3.2» va directo a la segunda cosa del tercero)\n")
 
 
@@ -358,6 +365,9 @@ def menu_de_texto():
         if elegido in ("0", "", "q", "salir"):
             print("\n  Hasta luego.\n")
             return 0
+        if elegido.lower() in ("e", "editor"):
+            pasar(EDITOR)
+            continue
 
         # «3.2»: directo a la opción, sin pasar por la lista del apartado.
         if "." in elegido:

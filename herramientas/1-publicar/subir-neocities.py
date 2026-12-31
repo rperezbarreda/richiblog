@@ -66,7 +66,9 @@ ARCHIVO_DE_CLAVE = Path.home() / ".richiblog-neocities"
 # publicada, que trae traer-wiki.py de su repo.)
 CARPETAS_QUE_NO = {"herramientas", "mapas-rol"}
 BASURA = {"__pycache__", "Thumbs.db", "desktop.ini", ".DS_Store"}
-EXTENSIONES_QUE_NO = {".pyc", ".py"}
+# Los .bat son los accesos de doble clic de la raíz (Abrir el editor.bat…):
+# para este ordenador, no para la web (y Neocities gratis no los admite).
+EXTENSIONES_QUE_NO = {".pyc", ".py", ".bat", ".cmd"}
 # Lo que una cuenta gratis de Neocities no deja subir (de lo que puede
 # haber en una web como esta). Con cuenta de pago, todo.
 SOLO_CON_CUENTA_DE_PAGO = {".mp4", ".webm", ".mov", ".m4v", ".avi", ".mkv", ".mp3", ".wav", ".ogg", ".oga",

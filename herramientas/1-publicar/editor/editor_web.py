@@ -154,6 +154,8 @@ NOMBRES_DE_PASOS = {
     "enlaces-rotos.py": "Enlaces rotos",
     "nombres-repetidos.py": "Nombres repetidos",
     "inyecciones.py": "Lo que se pega sin escapar",
+    "guardar-en-github.py": "Guardando en GitHub",
+    "traer-y-guardar.py": "Trayendo la wiki y guardándola",
 }
 
 
@@ -2680,6 +2682,26 @@ def regenerar():
 
 
 # =========================================
+# GUARDAR EN GITHUB CON UN BOTÓN
+# =========================================
+# Lo hacen guardar-en-github.py (add, commit, pull --rebase y push) y
+# traer-y-guardar.py (traer la wiki y la pantalla de máster, rehacer el
+# buscador y el sitemap, y guardar solo eso), como cualquier otra tarea
+# con su barra. Van con --sin-preguntar: si GitHub pidiera entrar, fallan
+# con un aviso en vez de quedarse esperando a alguien en la consola.
+
+def guardar_en_github(peticion):
+    mensaje = " ".join(str(peticion.get("mensaje") or "").split())[:200]
+    argumentos = ["--sin-preguntar"] + (["--mensaje", mensaje] if mensaje else [])
+    return empezar_tarea([paso("1-publicar/guardar-en-github.py", *argumentos)], primero="Guardando en GitHub")
+
+
+def traer_y_guardar(peticion):
+    argumentos = ["--sin-preguntar"] + ([] if peticion.get("pantalla", True) else ["--solo-wiki"])
+    return empezar_tarea([paso("1-publicar/traer-y-guardar.py", *argumentos)], primero="Trayendo la wiki")
+
+
+# =========================================
 # LO QUE LE LLEGA AL SERVIDOR
 # =========================================
 # editor-wiki.py le pasa aquí todo lo de /api/web/… (con la contraseña ya
@@ -2895,12 +2917,11 @@ def crear_npc(peticion):
 
 
 # =========================================
-# GITHUB: LA GUÍA DE COMANDOS
+# GITHUB: LO CAMBIADO Y LA GUÍA DE COMANDOS
 # =========================================
-# El editor no sube nada por su cuenta (en el ordenador de Richi git pide
-# sus credenciales en la consola): enseña lo que hay cambiado, si se
-# puede saber, y los comandos para hacerlo uno mismo, ya con la carpeta,
-# la rama y el mensaje puestos.
+# Lo que hay cambiado, si se puede saber, y los comandos para hacerlo uno
+# mismo (plegados en el editor, debajo del botón «Guardar y subir», que
+# es guardar_en_github, más arriba).
 
 REPOSITORIO = "https://github.com/rperezbarreda/richiblog"
 
@@ -3111,4 +3132,8 @@ def atender_post(ruta, peticion):
         return repasar()
     if ruta == "/api/web/regenerar":
         return regenerar()
+    if ruta == "/api/web/git/guardar":
+        return guardar_en_github(peticion)
+    if ruta == "/api/web/traer-y-guardar":
+        return traer_y_guardar(peticion)
     return None

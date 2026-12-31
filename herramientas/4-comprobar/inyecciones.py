@@ -49,7 +49,7 @@ CÓMO USARLO
 -----------
     python herramientas/4-comprobar/inyecciones.py
 
-Lo pasa también «Repasar el sitio entero», en el menú (Repasar y subir).
+Lo pasa también «Repasar el sitio entero», en el menú (Guardar y publicar).
 """
 
 import re

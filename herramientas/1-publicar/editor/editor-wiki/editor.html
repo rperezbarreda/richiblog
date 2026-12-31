@@ -50,12 +50,12 @@
                     <span class="menu-emoji" aria-hidden="true">🛋️</span><span class="menu-texto">Mi rincón</span></button></li>
                 <li><button type="button" data-ir="repasar" aria-keyshortcuts="Alt+6" title="Atajo: Alt+6">
                     <span class="menu-emoji" aria-hidden="true">🖼️</span><span class="menu-texto">Imágenes</span></button></li>
-                <li><button type="button" data-ir="neocities" aria-keyshortcuts="Alt+7" title="Atajo: Alt+7">
-                    <span class="menu-emoji" aria-hidden="true">🚀</span><span class="menu-texto">Neocities</span></button></li>
-                <li><button type="button" data-ir="github" aria-keyshortcuts="Alt+8" title="Atajo: Alt+8">
-                    <span class="menu-emoji" aria-hidden="true">🐙</span><span class="menu-texto">GitHub</span></button></li>
+                <li><button type="button" data-ir="github" aria-keyshortcuts="Alt+7" title="Atajo: Alt+7">
+                    <span class="menu-emoji" aria-hidden="true">🐙</span><span class="menu-texto">Guardar</span></button></li>
+                <li><button type="button" data-ir="neocities" aria-keyshortcuts="Alt+8" title="Atajo: Alt+8">
+                    <span class="menu-emoji" aria-hidden="true">🚀</span><span class="menu-texto">Subir</span></button></li>
                 <li><button type="button" data-ir="comandos" aria-keyshortcuts="Alt+9" title="Atajo: Alt+9">
-                    <span class="menu-emoji" aria-hidden="true">⌨️</span><span class="menu-texto">Comandos</span></button></li>
+                    <span class="menu-emoji" aria-hidden="true">⌨️</span><span class="menu-texto">Más</span></button></li>
             </ul>
         </nav>
         <!-- Cómo se ve el propio editor: el tamaño de la letra, el contraste
@@ -77,45 +77,57 @@
     <main id="principal" tabindex="-1">
         <p class="aviso" role="status" aria-live="polite" data-aviso></p>
 
-        <!-- INICIO: un botón por apartado, los mismos que el menú de la web. -->
+        <!-- INICIO: dos grupos y nada más. Arriba, cambiar lo que hay en la
+             web; abajo, los tres pasos para que salga (traer lo de otros
+             repos, guardarlo en GitHub y subirlo a richi.blog), en el orden
+             en que se hacen. Lo raro, en «Más herramientas». -->
         <section class="vista" data-vista="inicio" aria-labelledby="t-inicio">
             <h1 id="t-inicio">¿Qué quieres hacer?</h1>
-            <p class="ayuda">El menú de arriba está siempre a la vista. Atajos: Alt+1 a Alt+9 van a cada apartado,
-                en el orden del menú; y «Estás en», debajo del menú, lleva de vuelta a donde venías.</p>
-            <div class="grandes">
+
+            <h2 class="inicio-grupo" id="t-inicio-editar"><span aria-hidden="true">✏️</span> Cambiar lo que hay en la web</h2>
+            <div class="grandes" role="group" aria-labelledby="t-inicio-editar">
                 <button type="button" class="grande" data-ir="escribir">
                     <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">✍️</span>Escribir</span>
-                    <span class="grande-que">Una entrada del blog, un relato o un día del reto; seguir con uno, publicarlo.</span>
+                    <span class="grande-que">Entradas del blog, relatos y el reto: hacer una nueva o seguir con una.</span>
                 </button>
                 <button type="button" class="grande" data-ir="campanas">
                     <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">⚔️</span>Campañas</span>
-                    <span class="grande-que">Las notas de una partida, los NPC, la ficha, las misiones, el botín y el dinero.</span>
+                    <span class="grande-que">Notas de partida, NPC, misiones, botín y dinero.</span>
                 </button>
                 <button type="button" class="grande" data-ir="rol">
                     <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">🎲</span>Rol</span>
-                    <span class="grande-que">Lo que no es de ninguna campaña: los recursos que publico y mis personajes.</span>
+                    <span class="grande-que">Los recursos que publico y mis personajes.</span>
                 </button>
                 <button type="button" class="grande" data-ir="rincon">
                     <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">🛋️</span>Mi rincón</span>
-                    <span class="grande-que">En lo que ando, la estantería, las recomendaciones y las fotos de los gatos.</span>
+                    <span class="grande-que">En lo que ando, la estantería, las recomendaciones y los gatos.</span>
                 </button>
                 <button type="button" class="grande" data-ir="repasar">
                     <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">🖼️</span>Imágenes</span>
-                    <span class="grande-que">Traer una imagen de tu ordenador y dejarla en su carpeta, a punto.</span>
-                </button>
-                <button type="button" class="grande" data-ir="neocities">
-                    <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">🚀</span>Publicar en Neocities</span>
-                    <span class="grande-que">Repasar el sitio, ver qué ha cambiado y subirlo a richi.blog.</span>
-                </button>
-                <button type="button" class="grande" data-ir="github">
-                    <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">🐙</span>GitHub</span>
-                    <span class="grande-que">Guardar lo cambiado en GitHub, paso a paso, y deshacer si hace falta.</span>
-                </button>
-                <button type="button" class="grande" data-ir="comandos">
-                    <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">⌨️</span>Comandos</span>
-                    <span class="grande-que">El menú de siempre (menu.py): cada herramienta, en su ventana de comandos.</span>
+                    <span class="grande-que">Traer una imagen de tu ordenador, ya a punto.</span>
                 </button>
             </div>
+
+            <h2 class="inicio-grupo" id="t-inicio-publicar"><span aria-hidden="true">🚀</span> Que salga en la web</h2>
+            <p class="ayuda">Tres pasos, en este orden. El primero solo hace falta si has cambiado la wiki o la
+                pantalla de máster.</p>
+            <ol class="grandes grandes-pasos" aria-labelledby="t-inicio-publicar">
+                <li><button type="button" class="grande" data-traer-guardar>
+                    <span class="grande-titulo"><span class="grande-paso" aria-hidden="true">1</span>Traer la wiki</span>
+                    <span class="grande-que">La wiki de Cralëa y la pantalla de máster, de GitHub, y guardarlas. Todo solo.</span>
+                </button></li>
+                <li><button type="button" class="grande" data-ir="github">
+                    <span class="grande-titulo"><span class="grande-paso" aria-hidden="true">2</span>Guardar en GitHub</span>
+                    <span class="grande-que">Lo que hayas cambiado, con un botón.</span>
+                </button></li>
+                <li><button type="button" class="grande" data-ir="neocities">
+                    <span class="grande-titulo"><span class="grande-paso" aria-hidden="true">3</span>Subir a richi.blog</span>
+                    <span class="grande-que">Repasar el sitio y subirlo a Neocities.</span>
+                </button></li>
+            </ol>
+
+            <p class="inicio-mas"><button type="button" class="enlace-boton" data-ir="comandos">
+                <span aria-hidden="true">⌨️</span> Más herramientas (el menú de comandos de siempre)</button></p>
         </section>
 
         <!-- ESCRIBIR: hacer una nueva y la lista de lo que hay. -->
@@ -231,8 +243,13 @@
                  en una ventana de comandos (fichas.js, como «Comandos»). -->
             <section class="bloque" aria-labelledby="t-traer-repos">
                 <h2 id="t-traer-repos"><span aria-hidden="true">📥</span> Traer a la web lo de otros repos</h2>
-                <p class="ayuda">Copian la última versión de GitHub tal cual. Luego, «Publicar en Neocities».</p>
+                <p class="ayuda">Copian la última versión de GitHub tal cual, cada una en su ventana de comandos.
+                    Lo más cómodo es el primero: trae las dos y lo guarda en GitHub solo.</p>
                 <div class="grandes">
+                    <button type="button" class="grande" data-traer-guardar>
+                        <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">📥</span>Las dos, y guardarlo</span>
+                        <span class="grande-que">La wiki y la pantalla de máster, y el commit en GitHub. Sin preguntar.</span>
+                    </button>
                     <button type="button" class="grande" data-traer-repo="1-publicar/traer-pantalla-master.py">
                         <span class="grande-titulo"><span class="grande-emoji" aria-hidden="true">🛡️</span>La pantalla de máster</span>
                         <span class="grande-que">La app de pantalla_master, en richi.blog/pantalla-master/.</span>
@@ -386,24 +403,49 @@
             </section>
         </section>
 
-        <!-- GITHUB: la guía de comandos para guardar lo cambiado (fichas.js,
-             pintarGitWeb). El editor no sube nada a GitHub él solo. -->
+        <!-- GITHUB: guardar lo cambiado con un botón (guardar-en-github.py,
+             como tarea con su barra) y traer la wiki y guardarla
+             (traer-y-guardar.py). Debajo, plegada, la guía de comandos de
+             siempre (fichas.js, pintarGitWeb), por si hay que hacerlo a mano. -->
         <section class="vista" data-vista="github" aria-labelledby="t-github" hidden>
-            <h1 id="t-github"><span aria-hidden="true">🐙</span> GitHub</h1>
+            <h1 id="t-github"><span aria-hidden="true">🐙</span> Guardar en GitHub</h1>
             <section class="bloque" aria-labelledby="t-git">
-                <h2 id="t-git">Guardar lo cambiado (con la consola)</h2>
-                <p class="ayuda">Los pasos para guardar lo cambiado y subirlo tú. Cada comando tiene su botón
-                    «Copiar»: lo pegas en la ventana de comandos (clic derecho, o Ctrl+V) y pulsas Enter. El mensaje
-                    de abajo ya va puesto en el suyo.</p>
+                <h2 id="t-git">Guardar lo cambiado</h2>
                 <p data-git-estado aria-live="polite"></p>
                 <details class="git-cambios" data-git-cambios-caja hidden>
                     <summary>Ver lo cambiado</summary>
                     <ul data-git-cambios></ul>
                 </details>
                 <div class="campo">
-                    <label for="git-mensaje">Qué has cambiado (el mensaje del commit)</label>
+                    <label for="git-mensaje">Qué has cambiado (sale en el historial de GitHub)</label>
                     <input id="git-mensaje" autocomplete="off">
                 </div>
+                <div class="fila">
+                    <button type="button" class="principal" data-git-guardar>Guardar y subir a GitHub</button>
+                    <button type="button" data-git-mirar>Mirar otra vez lo cambiado</button>
+                </div>
+                <p class="ayuda">Hace el commit con ese mensaje, trae lo que haya en GitHub y lo sube, todo de una
+                    vez. Si algo choca, lo deja como estaba y te dice qué pasa. Si GitHub te pide entrar, hazlo una
+                    vez desde una ventana de comandos (<code>git push</code>) y después ya irá solo.</p>
+            </section>
+
+            <section class="bloque" aria-labelledby="t-git-traer">
+                <h2 id="t-git-traer"><span aria-hidden="true">📥</span> Traer la wiki y guardarla</h2>
+                <p class="ayuda">Trae la última wiki de Cralëa (la rama main de wiki_cralea), rehace el buscador y el
+                    sitemap y lo guarda en GitHub. Solo guarda eso: lo que tengas a medias se queda como está.</p>
+                <div class="campo campo-casilla">
+                    <input type="checkbox" id="traer-pantalla" checked>
+                    <label for="traer-pantalla">Traer también la pantalla de máster</label>
+                </div>
+                <div class="fila">
+                    <button type="button" class="principal" data-traer-guardar>Traer y guardar</button>
+                </div>
+            </section>
+
+            <details class="bloque git-mano">
+                <summary>Hacerlo a mano, con la consola</summary>
+                <p class="ayuda">Los mismos pasos, uno a uno. Cada comando tiene su botón «Copiar»: lo pegas en la
+                    ventana de comandos (clic derecho, o Ctrl+V) y pulsas Enter.</p>
                 <ol class="git-pasos" data-git-pasos></ol>
                 <details class="git-mas">
                     <summary>Deshacer cambios (lo guardado o sin guardar)</summary>
@@ -415,10 +457,7 @@
                     <summary>Otras cosas que a veces hacen falta</summary>
                     <ol class="git-pasos" data-git-otros></ol>
                 </details>
-                <div class="fila">
-                    <button type="button" data-git-mirar>Mirar otra vez lo cambiado</button>
-                </div>
-            </section>
+            </details>
         </section>
 
         <!-- LOS MAPAS DE LAS CAMPAÑAS (los de la wiki de Cralëa están en su

@@ -2,6 +2,48 @@
   EL BLOG DE RICHI — CHULETA DE LAS HERRAMIENTAS
 ===============================================================
 
+  LO MÁS FÁCIL: DOBLE CLIC (desde el 31-12-2026). En la carpeta del
+  blog hay cuatro accesos, que no hace falta ni abrir una consola:
+
+      Abrir el editor.bat          el editor de la web, en el navegador
+      Menu de texto.bat            el menú de siempre, en la ventana
+      Guardar en GitHub.bat        guardar lo cambiado (pregunta el mensaje)
+      Traer la wiki y guardar.bat  traer la wiki y la pantalla de máster,
+                                   y guardarlo en GitHub, todo solo
+
+  No se suben a Neocities (subir-neocities.py se salta los .bat).
+
+  En el editor, el INICIO va en dos grupos: «Cambiar lo que hay en la
+  web» (Escribir, Campañas, Rol, Mi rincón, Imágenes) y «Que salga en la
+  web», con los tres pasos en orden: 1 traer la wiki, 2 guardar en
+  GitHub, 3 subir a richi.blog. Lo demás, en «Más herramientas».
+
+  GUARDAR EN GITHUB, YA SIN COPIAR COMANDOS:
+
+      python herramientas/1-publicar/guardar-en-github.py
+      python herramientas/1-publicar/guardar-en-github.py --mensaje "Nueva entrada"
+
+  Hace el add, el commit, trae lo de GitHub (pull --rebase) y lo sube
+  (push), a la rama en la que estés. Si lo de GitHub choca con lo tuyo,
+  lo deja como estaba y te lo dice; tu commit no se pierde. Si GitHub
+  pide entrar, la primera vez hazlo en una ventana de comandos con
+  git push: luego el Git Credential Manager se acuerda y ya va solo
+  (también desde el editor: «Guardar» → «Guardar y subir a GitHub»).
+
+  TRAER LA WIKI Y GUARDARLA, TODO SOLO:
+
+      python herramientas/1-publicar/traer-y-guardar.py
+      python herramientas/1-publicar/traer-y-guardar.py --solo-wiki
+      python herramientas/1-publicar/traer-y-guardar.py --sin-guardar
+      python herramientas/1-publicar/traer-y-guardar.py --wiki "C:\ruta\wiki_cralea"
+
+  Trae la wiki de Cralëa (rama main de wiki_cralea) y la pantalla de
+  máster, pasa el buscador y el sitemap, y hace el commit y el push de
+  SOLO eso (wiki/, pantalla-master/, el buscador y el sitemap): lo que
+  tengas a medias se queda sin guardar. Si no había nada nuevo, no hace
+  nada. No sube a Neocities: eso sigue siendo aparte.
+
+
   SI NO TE ACUERDAS DE CUÁL ES, NO HACE FALTA QUE TE ACUERDES:
 
       python herramientas/menu.py
@@ -21,7 +63,10 @@
                          (y traer la pantalla de máster y la wiki de Cralëa)
       4. Mi rincón       en lo que ando, estantería, recomendaciones, los gatos
       5. Imágenes        traerlas de tu ordenador y dejarlas a punto
-      6. Repasar y subir repasar el sitio, rehacer lo generado y subirlo a Neocities
+      6. Guardar y publicar  traer la wiki, guardar en GitHub, repasar
+                         y subir a Neocities
+
+  Y «e» abre el editor de la web desde ahí mismo.
 
   Eliges uno, dentro salen sus herramientas, y él llama a la que toca.
   Si ya sabes cuál, «3.3» va directo a la tercera cosa del apartado 3
@@ -376,7 +421,7 @@
 
   LAS DE 1 Y 2 LAS PASAS TÚ. Las de 3 van solas detrás de las de 1.
   Las de 4 no cambian nada: están para pasarlas antes de subir y
-  quedarte tranquilo, y «Repasar y subir → Repasar el sitio entero»
+  quedarte tranquilo, y «Guardar y publicar → Repasar el sitio entero»
   del menú las pasa las cinco de golpe.
 
 
@@ -3720,7 +3765,7 @@
 
       python herramientas/1-publicar/subir-neocities.py
 
-  (en el menú, «Repasar y subir → Subir el sitio a Neocities»; también
+  (en el menú, «Guardar y publicar → Subir el sitio a Neocities»; también
   en el editor, en «🚀 Publicar en Neocities», con botones). Usa la API de Neocities: le pide la
   lista de lo que hay allí con la huella (SHA-1) de cada archivo, la
   compara con la de los de aquí y sube SOLO lo nuevo o cambiado, en
@@ -4048,7 +4093,7 @@
   ------------------------------
   (nuevo.py y publicar.py ya los ejecutan en orden; solo los
   necesitas sueltos si has tocado alguna página a mano, y para eso
-  está «Repasar y subir → Volver a generar…» en el menú)
+  está «Guardar y publicar → Volver a generar…» en el menú)
 
   3-generadores/generar-archivo.py  crea web/blog/<año>/index_<año>.html
                         con un bloque por mes, y mete el año en el
@@ -4097,7 +4142,7 @@
 
   4-COMPROBAR: MIRAN Y NO TOCAN NADA
   ----------------------------------
-  («Repasar y subir → Repasar el sitio entero» las pasa las cinco)
+  («Guardar y publicar → Repasar el sitio entero» las pasa las cinco)
 
   4-comprobar/enlaces-rotos.py  comprueba que todo lo que se enlaza
                         existe, y lista lo que no usa nadie. Con
