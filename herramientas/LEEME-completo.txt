@@ -2490,6 +2490,14 @@
   enseña todo), Qué es y Cómo va, «Ir al mes» (salta a la página de esa
   balda) y las páginas arriba y abajo de las baldas, con «…» si hay
   muchas.
+  COLOCAR A MANO: arrastra un libro con el ratón a otro sitio de su balda
+  (la balda la decide la fecha; para cambiarlo de mes, cambia la fecha).
+  Clic derecho (o la tecla de menú, o Mayús+F10) sobre un libro: un menú
+  para ponerlo de canto, de frente, tumbado, inclinado o en automático,
+  moverlo a izquierda o derecha o editarlo arriba. Con el teclado, Alt+←
+  y Alt+→ lo mueven. Se apunta como "orden" (1, 2, 3…) en todas las de
+  esa balda, y la página lo respeta; lo nuevo de ese mes sin colocar va
+  delante, por fecha.
 
   EN EL MENÚ (desde el 01-01-2027): mi rincón → biblioteca, con «la
   estantería» (el año de ahora) y «recomendaciones». «En lo que ando» y

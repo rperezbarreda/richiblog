@@ -1600,6 +1600,30 @@ function comoEstaEstWeb(f) {
 
 // Las baldas: por meses (de «terminado», o de «empezado»), lo último
 // arriba, y lo que no tiene fecha al final, como en la página.
+// El orden de las cosas, igual que en la página (ordenarEst en
+// scripts/paginas/estanteria.js): por meses, de lo último a lo primero, y
+// lo que no tiene fecha al final. Dentro de un mes, lo colocado a mano
+// («orden», al arrastrar) va en su sitio, detrás de lo nuevo que aún no
+// se ha colocado (eso, por fecha).
+function ordenEstWeb(fa, da, ia, fb, db, ib) {
+    if (!da !== !db) {
+        return da ? -1 : 1;
+    }
+    const mes = (d) => d ? d.getFullYear() * 12 + d.getMonth() : 0;
+    if (mes(da) !== mes(db)) {
+        return mes(db) - mes(da);
+    }
+    const oa = Number(fa.orden) || 0;
+    const ob = Number(fb.orden) || 0;
+    if (!oa !== !ob) {
+        return oa ? 1 : -1;
+    }
+    if (oa && ob && oa !== ob) {
+        return oa - ob;
+    }
+    return ((db ? db.getTime() : 0) - (da ? da.getTime() : 0)) || ia - ib;
+}
+
 function baldasEstWeb(fichas, filtro, filtros) {
     const fil = filtros || {};
     const lista = fichas.map((f, i) => ({ f, i, fecha: fechaEstWeb(f.terminado) || fechaEstWeb(f.empezado) }))
@@ -1607,12 +1631,7 @@ function baldasEstWeb(fichas, filtro, filtros) {
         .filter(({ f, fecha }) => !fil.anyo || (fil.anyo === "sin fecha" ? !fecha : fecha && String(fecha.getFullYear()) === fil.anyo))
         .filter(({ f }) => !fil.tipo || (f.tipo || "libro") === fil.tipo)
         .filter(({ f }) => !fil.estado || (f.estado || "terminado") === fil.estado);
-    lista.sort((a, b) => {
-        if (!a.fecha !== !b.fecha) {
-            return a.fecha ? -1 : 1;
-        }
-        return ((b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0)) || a.i - b.i;
-    });
+    lista.sort((a, b) => ordenEstWeb(a.f, a.fecha, a.i, b.f, b.fecha, b.i));
     const baldas = [];
     lista.forEach((x) => {
         const nombre = x.fecha ? MESES_EST_WEB[x.fecha.getMonth()] + " " + x.fecha.getFullYear() : "sin fecha";
@@ -1801,6 +1820,7 @@ function pintarEstanteriaWeb(sec, parte) {
             li.appendChild(libroEstWeb(x.f, x.i, x.i === elegida, parte));
             repisa.appendChild(li);
         });
+        colocarEstWeb(repisa, parte, fichas, b.cosas.map((x) => x.i));
         caja.appendChild(repisa);
         zona.appendChild(caja);
     });
@@ -1816,6 +1836,222 @@ function pintarEstanteriaWeb(sec, parte) {
     }
 }
 
+// =========================================
+// COLOCAR A MANO: ARRASTRAR, CLIC DERECHO Y TECLADO
+// =========================================
+// En cada balda: se arrastra un libro con el ratón a otro sitio de la
+// MISMA balda (la balda la decide la fecha: para cambiar de mes, la
+// fecha). Con el clic derecho (o la tecla de menú, o Mayús+F10) sale un
+// menú para elegir cómo está (de canto, de frente, tumbado, inclinado) y
+// para moverlo. Con el teclado, Alt+← y Alt+→ lo mueven.
+// Al colocar, todas las de esa balda se apuntan con su «orden» (1, 2,
+// 3…), que es lo que la página respeta.
+
+function moverEstWeb(parte, fichas, orden, desde, hasta) {
+    if (hasta < 0 || hasta >= orden.length || desde === hasta) {
+        return false;
+    }
+    const nuevo = orden.slice();
+    const [movido] = nuevo.splice(desde, 1);
+    nuevo.splice(hasta, 0, movido);
+    nuevo.forEach((i, n) => {
+        fichas[i].orden = n + 1;
+    });
+    estadoFichas.cambiado = true;
+    estadoFichas.elegidas[parte.id] = movido;
+    pintarPartesWeb("est-ed-libro-" + movido);
+    const titulo = String(fichas[movido].titulo || "").trim() || "(sin título)";
+    avisarEditor("«" + titulo + "», en el sitio " + (hasta + 1) + " de " + orden.length + ". Se apunta al guardar.");
+    return true;
+}
+
+function colocarEstWeb(repisa, parte, fichas, orden) {
+    const indiceDe = (el) => {
+        const libro = el && el.closest("[data-est-ed]");
+        return libro ? Number(libro.getAttribute("data-est-ed")) : -1;
+    };
+    const limpiar = () => repisa.querySelectorAll(".est-ed-soltar-antes, .est-ed-soltar-despues, .est-ed-arrastrando")
+        .forEach((x) => x.classList.remove("est-ed-soltar-antes", "est-ed-soltar-despues", "est-ed-arrastrando"));
+    let arrastrado = -1;
+    repisa.addEventListener("dragstart", (e) => {
+        arrastrado = indiceDe(e.target);
+        if (arrastrado < 0) {
+            return;
+        }
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", String(arrastrado));
+        e.target.closest("[data-est-ed]").classList.add("est-ed-arrastrando");
+    });
+    repisa.addEventListener("dragover", (e) => {
+        const i = indiceDe(e.target);
+        if (arrastrado < 0 || i < 0) {
+            return;
+        }
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        const libro = e.target.closest("[data-est-ed]");
+        const caja = libro.getBoundingClientRect();
+        const despues = e.clientX > caja.left + caja.width / 2;
+        repisa.querySelectorAll(".est-ed-soltar-antes, .est-ed-soltar-despues")
+            .forEach((x) => x.classList.remove("est-ed-soltar-antes", "est-ed-soltar-despues"));
+        if (i !== arrastrado) {
+            libro.classList.add(despues ? "est-ed-soltar-despues" : "est-ed-soltar-antes");
+        }
+    });
+    repisa.addEventListener("drop", (e) => {
+        const i = indiceDe(e.target);
+        if (arrastrado < 0 || i < 0) {
+            return;
+        }
+        e.preventDefault();
+        const caja = e.target.closest("[data-est-ed]").getBoundingClientRect();
+        const despues = e.clientX > caja.left + caja.width / 2;
+        const desde = orden.indexOf(arrastrado);
+        let hasta = orden.indexOf(i) + (despues ? 1 : 0);
+        if (hasta > desde) {
+            hasta -= 1;
+        }
+        limpiar();
+        const movido = arrastrado;
+        arrastrado = -1;
+        if (!moverEstWeb(parte, fichas, orden, desde, hasta)) {
+            document.getElementById("est-ed-libro-" + movido)?.focus();
+        }
+    });
+    repisa.addEventListener("dragend", () => {
+        arrastrado = -1;
+        limpiar();
+    });
+    // Soltar en otra balda: no se puede (la balda es el mes).
+    repisa.addEventListener("keydown", (e) => {
+        const i = indiceDe(e.target);
+        if (i < 0 || !e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) {
+            return;
+        }
+        e.preventDefault();
+        const desde = orden.indexOf(i);
+        moverEstWeb(parte, fichas, orden, desde, desde + (e.key === "ArrowLeft" ? -1 : 1));
+    });
+    repisa.addEventListener("contextmenu", (e) => {
+        const i = indiceDe(e.target);
+        if (i < 0) {
+            return;
+        }
+        e.preventDefault();
+        const libro = e.target.closest("[data-est-ed]");
+        // Con el teclado (tecla de menú) no hay ratón: el menú, junto al libro.
+        const caja = libro.getBoundingClientRect();
+        const x = e.clientX || caja.left + caja.width / 2;
+        const y = e.clientY || caja.top + caja.height / 2;
+        abrirMenuEstWeb(x, y, parte, fichas, orden, i, libro);
+    });
+}
+
+const COMO_EST_WEB = [
+    ["", "Automático"],
+    ["lomo", "De canto"],
+    ["portada", "De frente"],
+    ["tumbado", "Tumbado (en pila)"],
+    ["inclinado", "Inclinado"],
+];
+
+function cerrarMenuEstWeb(volverA) {
+    const menu = document.getElementById("est-ed-menu");
+    if (menu) {
+        menu.remove();
+    }
+    document.removeEventListener("mousedown", fueraMenuEstWeb, true);
+    if (volverA) {
+        volverA.focus();
+    }
+}
+
+function fueraMenuEstWeb(e) {
+    if (!e.target.closest("#est-ed-menu")) {
+        cerrarMenuEstWeb(null);
+    }
+}
+
+function abrirMenuEstWeb(x, y, parte, fichas, orden, i, libro) {
+    cerrarMenuEstWeb(null);
+    const f = fichas[i];
+    const menu = crearEditor("div", "est-ed-menu");
+    menu.id = "est-ed-menu";
+    menu.setAttribute("role", "menu");
+    const titulo = String(f.titulo || "").trim() || "(sin título)";
+    menu.setAttribute("aria-label", "Colocar «" + titulo + "»");
+    menu.appendChild(crearEditor("p", "est-ed-menu-titulo", titulo));
+    const opcion = (texto, rol, marcada, accion, desactivada) => {
+        const b = crearEditor("button", "est-ed-menu-opcion", texto);
+        b.type = "button";
+        b.setAttribute("role", rol);
+        b.tabIndex = -1;
+        if (rol === "menuitemradio") {
+            b.setAttribute("aria-checked", marcada ? "true" : "false");
+        }
+        if (desactivada) {
+            b.disabled = true;
+            b.setAttribute("aria-disabled", "true");
+        }
+        b.addEventListener("click", accion);
+        menu.appendChild(b);
+        return b;
+    };
+    const actual = ["lomo", "portada", "tumbado", "inclinado"].includes(f.como) ? f.como : "";
+    COMO_EST_WEB.forEach(([valor, nombre]) => {
+        opcion(nombre, "menuitemradio", valor === actual, () => {
+            if (valor) {
+                f.como = valor;
+            } else {
+                delete f.como;
+            }
+            estadoFichas.cambiado = true;
+            estadoFichas.elegidas[parte.id] = i;
+            cerrarMenuEstWeb(null);
+            pintarPartesWeb("est-ed-libro-" + i);
+            avisarEditor("«" + titulo + "»: " + nombre.toLowerCase() + ". Se apunta al guardar.");
+        });
+    });
+    const raya = crearEditor("div", "est-ed-menu-raya");
+    raya.setAttribute("role", "separator");
+    menu.appendChild(raya);
+    const sitio = orden.indexOf(i);
+    opcion("← Mover a la izquierda", "menuitem", false, () => {
+        cerrarMenuEstWeb(null);
+        moverEstWeb(parte, fichas, orden, sitio, sitio - 1);
+    }, sitio === 0);
+    opcion("Mover a la derecha →", "menuitem", false, () => {
+        cerrarMenuEstWeb(null);
+        moverEstWeb(parte, fichas, orden, sitio, sitio + 1);
+    }, sitio === orden.length - 1);
+    opcion("Editar arriba", "menuitem", false, () => {
+        cerrarMenuEstWeb(null);
+        libro.click();
+    });
+    document.body.appendChild(menu);
+    // Que no se salga de la pantalla.
+    const caja = menu.getBoundingClientRect();
+    menu.style.left = Math.max(8, Math.min(x, window.innerWidth - caja.width - 8)) + "px";
+    menu.style.top = Math.max(8, Math.min(y, window.innerHeight - caja.height - 8)) + "px";
+    const opciones = () => Array.from(menu.querySelectorAll(".est-ed-menu-opcion:not(:disabled)"));
+    (menu.querySelector('[aria-checked="true"]') || opciones()[0]).focus();
+    menu.addEventListener("keydown", (e) => {
+        const lista = opciones();
+        const n = lista.indexOf(document.activeElement);
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            lista[(n + (e.key === "ArrowDown" ? 1 : -1) + lista.length) % lista.length].focus();
+        } else if (e.key === "Home" || e.key === "End") {
+            e.preventDefault();
+            lista[e.key === "Home" ? 0 : lista.length - 1].focus();
+        } else if (e.key === "Escape" || e.key === "Tab") {
+            e.preventDefault();
+            cerrarMenuEstWeb(libro);
+        }
+    });
+    document.addEventListener("mousedown", fueraMenuEstWeb, true);
+}
+
 // Un libro en la balda: un botón que lo pone arriba. De canto, de frente
 // o tumbado, como en la página; el elegido, marcado.
 function libroEstWeb(f, i, elegido, parte) {
@@ -1829,6 +2065,8 @@ function libroEstWeb(f, i, elegido, parte) {
     const b = crearEditor("button", "est-ed-libro est-ed-" + como + " est-ed-f-" + formato
         + " est-ed-tono-" + ((h >> 10) % 3));
     b.type = "button";
+    b.id = "est-ed-libro-" + i;
+    b.draggable = true;
     if (pedido === "inclinado") {
         b.classList.add("est-ed-inclinado");
     }

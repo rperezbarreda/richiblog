@@ -45,6 +45,8 @@
 //     mezclarAdornos    (fuera de «cosas») true: los míos y los de serie, uno y uno
 //     plataforma        de los juegos: switch, playstation, xbox, pc o retro
 //                       (el color de la banda de su caja)
+//     orden             su sitio dentro de la balda (1, 2, 3…; lo pone el
+//                       editor al arrastrar). Sin él, por fecha.
 //     como              cómo está en la balda: «lomo» (de canto), «portada»
 //                       (de frente), «tumbado» (en pila, con el lomo de lado)
 //                       o «inclinado» (apoyado en el de al lado). Vacío: de
@@ -860,10 +862,26 @@ const EST_ADORNOS_DE_SERIE = [
 
 // Lo más reciente arriba; lo que no tiene fecha, al final, y entre
 // iguales, lo que se apuntó después primero.
+// Por meses, de lo último a lo primero, y lo sin fecha al final. Dentro
+// de cada mes, lo colocado a mano en el editor («orden»: arrastrando)
+// en su sitio, detrás de lo nuevo aún sin colocar (eso, por fecha). Igual
+// que ordenEstWeb en el editor.
 function ordenarEst(lista) {
+    const mes = (d) => d ? d.getFullYear() * 12 + d.getMonth() : 0;
     return lista.slice().sort((a, b) => {
         if (!a.fecha !== !b.fecha) {
             return a.fecha ? -1 : 1;
+        }
+        if (mes(a.fecha) !== mes(b.fecha)) {
+            return mes(b.fecha) - mes(a.fecha);
+        }
+        const oa = Number(a.original.orden) || 0;
+        const ob = Number(b.original.orden) || 0;
+        if (!oa !== !ob) {
+            return oa ? 1 : -1;
+        }
+        if (oa && ob && oa !== ob) {
+            return oa - ob;
         }
         const dif = (b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0);
         return dif || a.indice - b.indice;

@@ -638,9 +638,21 @@ const EST_ADORNOS_DE_SERIE = [
     '<path d="M35 24 V50" stroke="var(--linea)" stroke-width="2.5" stroke-linecap="round"/></svg>',
 ];
 function ordenarEst(lista) {
+    const mes = (d) => d ? d.getFullYear() * 12 + d.getMonth() : 0;
     return lista.slice().sort((a, b) => {
         if (!a.fecha !== !b.fecha) {
             return a.fecha ? -1 : 1;
+        }
+        if (mes(a.fecha) !== mes(b.fecha)) {
+            return mes(b.fecha) - mes(a.fecha);
+        }
+        const oa = Number(a.original.orden) || 0;
+        const ob = Number(b.original.orden) || 0;
+        if (!oa !== !ob) {
+            return oa ? 1 : -1;
+        }
+        if (oa && ob && oa !== ob) {
+            return oa - ob;
         }
         const dif = (b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0);
         return dif || a.indice - b.indice;

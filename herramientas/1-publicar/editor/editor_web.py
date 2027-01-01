@@ -1864,6 +1864,9 @@ def colecciones():
                            ayuda="Vacía: sin estrellas (lo que está a medias o pendiente)."),
                          C("recomendado", "Lo recomiendo", "si-no", vacio="quitar",
                            ayuda="Sale también en la página de recomendaciones, con lo que cuentas."),
+                         C("orden", "Sitio en su balda", "numero", minimo=1, vacio="quitar",
+                           ayuda="1 = el primero por la izquierda. Se pone solo al arrastrar el libro en la balda"
+                                 " (o con Alt+← y Alt+→). Vacío: por fecha."),
                          C("como", "Cómo está en la balda", "elegir", vacio="quitar",
                            opciones=[["lomo", "de canto (se ve el lomo)"], ["portada", "de frente (se ve la portada)"],
                                      ["tumbado", "tumbado, en pila (el lomo de lado)"],

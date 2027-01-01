@@ -2897,6 +2897,92 @@ button.enlace-boton:hover {
     transform: translateY(-5px);
 }
 
+/* Arrastrando: el que se mueve, medio transparente, y una raya donde
+   caería (antes o después del de debajo del ratón). */
+.est-ed-libro {
+    cursor: grab;
+}
+
+.est-ed-arrastrando {
+    opacity: 0.4;
+}
+
+.est-ed-soltar-antes {
+    box-shadow: -6px 0 0 -1px var(--acento);
+}
+
+.est-ed-soltar-despues {
+    box-shadow: 6px 0 0 -1px var(--acento);
+}
+
+/* El menú del clic derecho. */
+.est-ed-menu {
+    position: fixed;
+    z-index: 200;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    background: var(--caja);
+    border: 2px solid var(--acento);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+}
+
+.est-ed-menu-titulo {
+    margin: 4px 8px 6px;
+    overflow: hidden;
+    color: var(--suave);
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.est-ed-menu-opcion {
+    display: block;
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 8px 10px 8px 30px;
+    position: relative;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: inherit;
+    font-weight: 400;
+    text-align: left;
+}
+
+.est-ed-menu-opcion[aria-checked="true"]::before {
+    content: "●";
+    position: absolute;
+    left: 11px;
+    color: var(--acento);
+}
+
+.est-ed-menu-opcion:hover:not(:disabled),
+.est-ed-menu-opcion:focus-visible {
+    background: var(--acento);
+    color: var(--caja);
+    outline: none;
+}
+
+.est-ed-menu-opcion:hover[aria-checked="true"]::before,
+.est-ed-menu-opcion:focus-visible[aria-checked="true"]::before {
+    color: var(--caja);
+}
+
+.est-ed-menu-opcion:disabled {
+    opacity: 0.45;
+}
+
+.est-ed-menu-raya {
+    height: 1px;
+    margin: 6px 4px;
+    background: var(--acento);
+    opacity: 0.35;
+}
+
 .est-ed-libro[aria-pressed="true"] {
     outline: 3px solid var(--acento);
     outline-offset: 3px;
