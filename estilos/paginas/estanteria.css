@@ -333,7 +333,7 @@
 .est-baldas {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 36px;
 }
 
 .est-balda {
@@ -343,13 +343,17 @@
     padding: 0;
 }
 
+/* El mes, como la plaquita del mueble. */
 .est-balda-titulo {
-    display: flex;
+    display: inline-flex;
     align-items: baseline;
     gap: 10px;
-    margin: 0 0 14px;
-    padding-bottom: 8px;
-    border-bottom: var(--grosor) solid var(--border);
+    margin: 0;
+    padding: 4px 16px 6px;
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio) var(--radio) 0 0;
+    border-bottom: 0;
+    background: var(--purple-lighter);
     color: var(--yellow);
     font-family: var(--fuente-titular);
     font-size: 1.5rem;
@@ -357,11 +361,26 @@
     font-weight: 400;
 }
 
+.est-balda-titulo::before {
+    content: "❧";
+    font-size: 1rem;
+    font-style: normal;
+    opacity: 0.8;
+}
+
 .est-balda-cuantas {
+    padding: 1px 8px;
+    border: var(--grosor) solid var(--muted);
+    border-radius: 999px;
     color: var(--muted);
     font-family: var(--fuente-mono);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-style: normal;
+}
+
+/* La plaquita va pegada al mueble, encima. */
+.est-balda-titulo + .est-repisa {
+    border-top-left-radius: 0;
 }
 
 /* ==== LA REPISA ====
@@ -372,23 +391,53 @@
    hueco de la balda, una raya del color del tema y la madera. */
 .est-repisa {
     --alto-balda: 210px;
-    --hueco-filas: 26px;
+    --hueco-filas: 30px;
+    --tabla: 14px;
+    /* Luz y sombra para dar volumen (neutras: valen en todos los temas). */
+    --luz: rgb(255 255 255 / 22%);
+    --oscuro: rgb(0 0 0 / 30%);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--hueco-filas) 6px;
+    gap: var(--hueco-filas) 5px;
     margin: 0;
-    padding: 0 14px 14px;
+    padding: 22px 26px 20px;
     list-style: none;
-    background-image: repeating-linear-gradient(to bottom,
-        transparent 0,
-        transparent var(--alto-balda),
-        var(--yellow) var(--alto-balda),
-        var(--yellow) calc(var(--alto-balda) + 3px),
-        var(--purple-lighter) calc(var(--alto-balda) + 3px),
-        var(--purple-lighter) calc(var(--alto-balda) + 14px),
-        transparent calc(var(--alto-balda) + 14px),
-        transparent calc(var(--alto-balda) + var(--hueco-filas)));
+    /* EL MUEBLE: el fondo, con las paredes de los lados y sombra arriba,
+       como si los libros estuvieran metidos dentro. */
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
+    background-color: var(--purple-lighter);
+    box-shadow:
+        inset 10px 0 0 var(--yellow),
+        inset -10px 0 0 var(--yellow),
+        inset 0 18px 22px -16px var(--oscuro),
+        var(--sombra);
+    /* LAS TABLAS: encima, el canto con su brillo, el borde de abajo y la
+       sombra que echa en el fondo; debajo, la madera del color del tema.
+       Se cuentan desde el contenido, así coinciden con cada fila. */
+    background-origin: content-box;
+    background-image:
+        repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent var(--alto-balda),
+            var(--luz) var(--alto-balda),
+            var(--luz) calc(var(--alto-balda) + 2px),
+            transparent calc(var(--alto-balda) + 2px),
+            transparent calc(var(--alto-balda) + var(--tabla) - 2px),
+            var(--oscuro) calc(var(--alto-balda) + var(--tabla) - 2px),
+            var(--oscuro) calc(var(--alto-balda) + var(--tabla) + 2px),
+            transparent calc(var(--alto-balda) + var(--tabla) + 16px),
+            transparent calc(var(--alto-balda) + var(--hueco-filas))),
+        repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent var(--alto-balda),
+            var(--yellow) var(--alto-balda),
+            var(--yellow) calc(var(--alto-balda) + var(--tabla)),
+            transparent calc(var(--alto-balda) + var(--tabla)),
+            transparent calc(var(--alto-balda) + var(--hueco-filas)));
+    background-size: calc(100% + 52px) calc(100% + var(--hueco-filas));
+    background-position: -26px 0;
 }
 
 .est-hueco {
@@ -424,12 +473,28 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 3px 3px 1px 1px;
-    box-shadow: var(--sombra);
+    border-radius: 4px 4px 2px 2px;
+    /* El lomo es redondo: brillo a un lado, sombra al otro. */
+    box-shadow:
+        inset 4px 0 5px -3px var(--luz),
+        inset -6px 0 8px -4px var(--oscuro),
+        2px 0 3px -1px var(--oscuro);
+}
+
+/* Alguno, apoyado en el de al lado, como en una balda de verdad. */
+.est-lomo-libro.est-apoyado {
+    margin-left: 14px;
+    transform: rotate(-6deg);
+    transform-origin: bottom left;
+}
+
+.est-lomo-libro.est-apoyado:hover,
+.est-lomo-libro.est-apoyado:focus-visible {
+    transform: rotate(-6deg) translateY(-6px);
 }
 
 .est-lomo-texto {
-    max-height: calc(100% - 34px);
+    max-height: calc(100% - 40px);
     overflow: hidden;
     writing-mode: vertical-rl;
     text-overflow: ellipsis;
@@ -437,6 +502,7 @@
     font-family: var(--fuente-titular);
     font-size: 0.8125rem;
     font-style: italic;
+    letter-spacing: 0.5px;
     line-height: 1;
 }
 
@@ -496,6 +562,27 @@
     opacity: 0.5;
 }
 
+.est-dibujo-2::before {
+    content: "✦";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    font-size: 0.625rem;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.est-dibujo-2::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    bottom: 10px;
+    border-top: 1px solid currentColor;
+    opacity: 0.6;
+}
+
 /* Con portada: la portada de fondo y el título en una etiqueta. */
 .est-lomo-libro.con-portada {
     background-position: center;
@@ -548,7 +635,22 @@
     height: 100%;
     object-fit: cover;
     border-radius: 2px 5px 5px 2px;
-    box-shadow: var(--sombra);
+    box-shadow: 3px 3px 8px -2px var(--oscuro), var(--sombra);
+}
+
+/* El lomo del libro de frente: un canto oscuro a la izquierda y un brillo
+   al lado, como una tapa dura. */
+.est-de-frente::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: 10px;
+    border-radius: 2px 0 0 2px;
+    background: linear-gradient(to right, var(--oscuro), transparent 45%, var(--luz) 60%, transparent);
+    pointer-events: none;
 }
 
 .est-de-frente .est-cinta {
@@ -574,8 +676,11 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 1px;
-    box-shadow: var(--sombra);
+    border-radius: 2px 4px 4px 2px;
+    box-shadow:
+        inset 0 3px 4px -2px var(--luz),
+        inset 0 -5px 6px -3px var(--oscuro),
+        0 2px 3px -1px var(--oscuro);
 }
 
 .est-monton > li:nth-child(even) .est-tumbado {

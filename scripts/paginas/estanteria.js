@@ -390,12 +390,14 @@ function lomoDeEst(c) {
     const alto = 76 + ((h >> 5) % 25);    // 76-100 % de la balda
     const tono = (h >> 10) % 4;           // cuatro vestidos
     const adorno = (h >> 13) % 3;         // y tres dibujos de lomo
+    const apoyado = (h >> 17) % 9 === 0;  // uno de cada nueve, inclinado
     const fondo = fondoSeguroEst(rutaDeImagenEst(c.original.portada));
     const estilo = `width:${ancho}px;height:${alto}%` +
         (fondo ? `;background-image:url('${escapeEst(fondo)}')` : "");
     return (
         '<li class="est-hueco">' +
-        `<button class="est-libro est-lomo-libro est-tono-${tono} est-dibujo-${adorno}${fondo ? " con-portada" : ""}"` +
+        `<button class="est-libro est-lomo-libro est-tono-${tono} est-dibujo-${adorno}${fondo ? " con-portada" : ""}` +
+        `${apoyado ? " est-apoyado" : ""}"` +
         ` type="button" data-est-ficha="${c.indice}" style="${estilo}"` +
         ` aria-label="${escapeEst(nombreParaLeerEst(c))}" title="${escapeEst(c.titulo)}">` +
         (c.estado === "en curso" ? '<span class="est-cinta" aria-hidden="true"></span>' : "") +

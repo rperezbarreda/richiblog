@@ -12,7 +12,14 @@
     /* La repisa, más baja: caben más libros por fila. */
     .est-repisa {
         --alto-balda: 150px;
-        padding: 0 8px 14px;
+        padding: 16px 16px 16px;
+        box-shadow:
+            inset 6px 0 0 var(--yellow),
+            inset -6px 0 0 var(--yellow),
+            inset 0 14px 18px -14px var(--oscuro),
+            var(--sombra);
+        background-size: calc(100% + 32px) calc(100% + var(--hueco-filas));
+        background-position: -16px 0;
     }
 
     .est-numeros-lista {

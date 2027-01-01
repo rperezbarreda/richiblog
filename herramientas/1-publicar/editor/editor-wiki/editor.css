@@ -2780,13 +2780,26 @@ button.enlace-boton:hover {
     align-items: flex-end;
     gap: 22px 6px;
     margin: 0;
-    padding: 0 12px 12px;
+    padding: 18px 20px 16px;
     list-style: none;
-    background-image: repeating-linear-gradient(to bottom,
-        transparent 0, transparent var(--alto),
-        var(--acento) var(--alto), var(--acento) calc(var(--alto) + 3px),
-        var(--caja) calc(var(--alto) + 3px), var(--caja) calc(var(--alto) + 12px),
-        transparent calc(var(--alto) + 12px), transparent calc(var(--alto) + 22px));
+    /* El mueble, como en la página: paredes a los lados, fondo con sombra
+       arriba y una tabla del color del editor bajo cada fila. */
+    border: 2px solid var(--acento);
+    border-radius: 6px;
+    background-color: var(--caja);
+    box-shadow: inset 8px 0 0 var(--acento), inset -8px 0 0 var(--acento),
+        inset 0 16px 20px -16px rgb(0 0 0 / 35%);
+    background-origin: content-box;
+    background-image:
+        repeating-linear-gradient(to bottom,
+            transparent 0, transparent calc(var(--alto) + 12px),
+            rgb(0 0 0 / 30%) calc(var(--alto) + 12px), transparent calc(var(--alto) + 22px)),
+        repeating-linear-gradient(to bottom,
+            transparent 0, transparent var(--alto),
+            var(--acento) var(--alto), var(--acento) calc(var(--alto) + 12px),
+            transparent calc(var(--alto) + 12px), transparent calc(var(--alto) + 22px));
+    background-size: calc(100% + 40px) calc(100% + 22px);
+    background-position: -20px 0;
 }
 
 .est-ed-repisa > li {
