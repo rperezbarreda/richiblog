@@ -1817,7 +1817,8 @@ def colecciones():
                      ]}]},
     ] + [
         {"id": "recomendaciones", "apartado": "rincon", "corto": "Libros, series, pelis y juegos.", "titulo": "Recomendaciones",
-         "ayuda": "Libros, series, pelis, juegos… las ventanitas de la página de recomendaciones.",
+         "ayuda": "Libros, series, pelis, juegos… Cada categoría es una balda de la página de recomendaciones;"
+                  " lo imprescindible sale de frente y lo demás de canto, con el lomo sacado de su portada.",
          "archivo": "datos/mi_rincon/recomendaciones.json", "despues": None,
          "partes": [{"id": "cosas", "camino": [], "agrupada": {"clave": "clave", "nombre": "nombre", "dentro": "cosas"},
                      "titulo": "Lo recomendado", "nombre_de": "titulo", "detalle": ["autor", "anyo"], "campos": [
