@@ -35,6 +35,7 @@ const EST = {
     temporadas: true,
     mezclarAdornos: false,
     recomendaciones: false,
+    retos: [],
 };
 const EST_MADERAS = ["negra", "nogal", "roble", "cerezo", "blanca", "rosa", "salvia"];
 const EST_TEMPORADAS = ["nieve", "corazones", "flores", "flores", "flores", "luciernagas",
@@ -67,6 +68,7 @@ async function initializeEstanteria() {
             .filter((a) => a && rutaDeImagenEst(a.imagen));
         EST.temporadas = !(datos && datos.sinTemporadas);
         EST.mezclarAdornos = Boolean(datos && datos.mezclarAdornos);
+        EST.retos = ((datos && datos.retos) || []).filter((r) => r && Number(r.meta) > 0 && r.anyo);
         const madera = ((datos && datos.madera) || "").toString().trim();
         if (EST_MADERAS.includes(madera)) {
             document.documentElement.dataset.estMadera = madera;
@@ -164,6 +166,8 @@ function montarEstanteria() {
         : '<div class="est-atajos" role="navigation" aria-label="Más de la estantería">' +
           '<a class="est-atajo" href="/web/en_lo_que_ando/en_lo_que_ando.html">' +
           '<span aria-hidden="true">⏳</span> en lo que ando</a>' +
+          '<button class="est-atajo" type="button" data-est-azar hidden>' +
+          '<span aria-hidden="true">🎲</span> ¿qué empiezo ahora?</button>' +
           '<span class="est-atajos-anyos"><span class="est-atajos-nombre" id="est-atajos-anyos">histórico:</span>' +
           '<span class="est-atajos-lista" role="group" aria-labelledby="est-atajos-anyos">' +
           anyosDeEst().map((a) =>
@@ -205,7 +209,23 @@ function montarEstanteria() {
     });
     pintarEst();
 }
+function queEmpiezoEst() {
+    const libros = [...EST.caja.querySelectorAll("#est-pendientes [data-est-ficha]")];
+    if (!libros.length) {
+        return;
+    }
+    const elegido = libros[Math.floor(Math.random() * libros.length)];
+    EST.caja.querySelectorAll(".est-elegido-azar").forEach((x) => x.classList.remove("est-elegido-azar"));
+    elegido.classList.add("est-elegido-azar");
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    elegido.scrollIntoView({ block: "center", behavior: quieto ? "auto" : "smooth" });
+    setTimeout(() => abrirFichaEst(EST.cosas[Number(elegido.dataset.estFicha)], elegido), quieto ? 0 : 700);
+}
 function alPulsarEst(evento) {
+    if (evento.target.closest("[data-est-azar]")) {
+        queEmpiezoEst();
+        return;
+    }
     const tipo = evento.target.closest("[data-est-tipo]");
     if (tipo) {
         EST.tipo = tipo.dataset.estTipo;
@@ -274,13 +294,24 @@ function pintarEst() {
         (!EST.tipo || c.tipo === EST.tipo) &&
         (!EST.busca || EST.busca.split(/\s+/).every((p) => c.busca.includes(p)))
     );
+    let pendientes = [];
     if (!EST.recomendaciones) {
         lista = ordenarEst(lista);
+        pendientes = lista.filter((c) => c.estado === "pendiente");
+        lista = lista.filter((c) => c.estado !== "pendiente");
+        if (EST.anyo !== String(new Date().getFullYear())) {
+            pendientes = [];
+        }
+    }
+    const azar = EST.caja.querySelector("[data-est-azar]");
+    if (azar) {
+        azar.hidden = pendientes.length < 2;
     }
     const cuenta = EST.caja.querySelector("[data-est-cuenta]");
-    cuenta.textContent = lista.length === 1 ? "1 cosa" : `${lista.length} cosas`;
+    const total = lista.length + pendientes.length;
+    cuenta.textContent = total === 1 ? "1 cosa" : `${total} cosas`;
     const baldas = EST.caja.querySelector("[data-est-baldas]");
-    if (lista.length === 0) {
+    if (total === 0) {
         baldas.innerHTML = '<p class="entries-empty">Nada por aquí con esos filtros.</p>';
         return;
     }
@@ -306,13 +337,17 @@ function pintarEst() {
             grupos.push({ nombre, mes: c.fecha ? c.fecha.getMonth() : -1, cosas: [c] });
         }
     }
+    if (pendientes.length) {
+        grupos.push({ nombre: "por empezar", mes: -1, cosas: pendientes, pendientes: true });
+    }
     baldas.innerHTML = grupos.map(baldaDeEst).join("");
     quietosSiHaceFaltaEst(baldas);
 }
 function baldaDeEst(g, numero) {
     const temporada = EST.temporadas && g.mes >= 0 ? EST_TEMPORADAS[g.mes] : "";
     return (
-        `<section class="est-balda${temporada ? " est-temporada-" + temporada : ""}">` +
+        `<section class="est-balda${temporada ? " est-temporada-" + temporada : ""}` +
+        `${g.pendientes ? ' est-balda-pendientes" id="est-pendientes' : ""}">` +
         (g.nombre ? `<h2 class="est-balda-titulo">${escapeEst({ musica: "música", comics: "cómics" }[g.nombre] || g.nombre)}` +
             ` <span class="est-balda-cuantas">${g.cosas.length}</span></h2>` : "") +
         `<ul class="est-repisa">${temporadaDeEst(temporada)}${repisaDeEst(g.cosas, numero || 0, g.mes)}</ul>` +
@@ -414,6 +449,32 @@ function huellaEst(texto) {
 function repisaDeEst(cosas, numero, mes) {
     const trozos = [];
     let adornos = 0;
+    let visto = 0;
+    gruposDeSagaEst(cosas).forEach((grupo) => {
+        if (grupo.saga) {
+            trozos.push(
+                `<li class="est-hueco est-hueco-saga" role="group" aria-label="Saga ${escapeEst(grupo.saga)}">` +
+                `<ul class="est-saga">${librosDeEst(grupo.cosas).join("")}</ul>` +
+                `<span class="est-saga-cartel" aria-hidden="true">${escapeEst(grupo.saga)}</span></li>`
+            );
+        } else {
+            trozos.push(...librosDeEst(grupo.cosas));
+        }
+        grupo.cosas.forEach(() => {
+            const i = visto++;
+            if (i % 5 === 3 || (i === cosas.length - 1 && cosas.length >= 7)) {
+                trozos.push(adornoDeEst(numero * 7 + i, mes, adornos === 0));
+                adornos++;
+            }
+        });
+    });
+    if (!adornos && cosas.length >= 2) {
+        trozos.push(adornoDeEst(numero * 7, mes, true));
+    }
+    return trozos.join("");
+}
+function librosDeEst(cosas) {
+    const trozos = [];
     let monton = [];
     const soltarMonton = () => {
         if (monton.length) {
@@ -422,7 +483,7 @@ function repisaDeEst(cosas, numero, mes) {
             monton = [];
         }
     };
-    cosas.forEach((c, i) => {
+    cosas.forEach((c) => {
         const como = comoEstaEst(c);
         if (como === "tumbado") {
             monton.push(c);
@@ -430,16 +491,47 @@ function repisaDeEst(cosas, numero, mes) {
         }
         soltarMonton();
         trozos.push(como === "portada" ? deFrenteDeEst(c) : lomoDeEst(c, como === "inclinado"));
-        if (i % 5 === 3 || (i === cosas.length - 1 && cosas.length >= 7)) {
-            trozos.push(adornoDeEst(numero * 7 + i, mes, adornos === 0));
-            adornos++;
-        }
     });
     soltarMonton();
-    if (!adornos && cosas.length >= 2) {
-        trozos.push(adornoDeEst(numero * 7, mes, true));
-    }
-    return trozos.join("");
+    return trozos;
+}
+function sagaDeEst(c) {
+    return (c.original.saga || "").toString().trim();
+}
+function gruposDeSagaEst(cosas) {
+    const cuantos = {};
+    cosas.forEach((c) => {
+        const s = sagaDeEst(c).toLowerCase();
+        if (s) {
+            cuantos[s] = (cuantos[s] || 0) + 1;
+        }
+    });
+    const grupos = [];
+    const vistas = {};
+    cosas.forEach((c) => {
+        const saga = sagaDeEst(c);
+        const clave = saga.toLowerCase();
+        if (!saga || cuantos[clave] < 2) {
+            const ultimo = grupos[grupos.length - 1];
+            if (ultimo && !ultimo.saga) {
+                ultimo.cosas.push(c);
+            } else {
+                grupos.push({ saga: "", cosas: [c] });
+            }
+            return;
+        }
+        if (!vistas[clave]) {
+            vistas[clave] = { saga, cosas: [] };
+            grupos.push(vistas[clave]);
+        }
+        vistas[clave].cosas.push(c);
+    });
+    grupos.forEach((g) => {
+        if (g.saga) {
+            g.cosas.sort((a, b) => (Number(a.original.tomo) || 999) - (Number(b.original.tomo) || 999));
+        }
+    });
+    return grupos;
 }
 function nombreParaLeerEst(c) {
     return [
@@ -709,6 +801,7 @@ function pintarNumerosEst(delAnyo) {
         );
     }).join("");
     caja.innerHTML =
+        retosDeEst(hechas) +
         '<ul class="est-numeros-lista">' +
         `<li class="est-numero est-numero-total"><span class="est-numero-cifra">${hechas.length}</span>` +
         `<span class="est-numero-nombre">${hechas.length === 1 ? "terminada" : "terminadas"}</span></li>` +
@@ -721,6 +814,34 @@ function pintarNumerosEst(delAnyo) {
         (hechas.length === 0
             ? `<p class="est-numeros-vacio">En ${escapeEst(EST.anyo)} todavía no he terminado nada.</p>`
             : "");
+}
+function retosDeEst(hechas) {
+    const retos = EST.retos.filter((r) => String(r.anyo).trim() === EST.anyo);
+    if (!retos.length) {
+        return "";
+    }
+    return (
+        '<ul class="est-retos">' +
+        retos.map((r) => {
+            const meta = Math.round(Number(r.meta));
+            const tipo = EST_TIPOS.find((t) => t[0] === r.tipo);
+            const llevo = hechas.filter((c) => !tipo || c.tipo === tipo[0]).length;
+            const que = tipo ? tipo[1] : "cosas";
+            const hecho = llevo >= meta;
+            const por = Math.min(100, Math.round((llevo / meta) * 100));
+            return (
+                `<li class="est-reto${hecho ? " est-reto-hecho" : ""}">` +
+                `<span class="est-reto-titulo"><span aria-hidden="true">${tipo ? tipo[2] : "🏁"}</span> ` +
+                `reto ${escapeEst(EST.anyo)}: ${meta} ${escapeEst(que)}</span>` +
+                '<span class="est-reto-barra" aria-hidden="true">' +
+                `<span class="est-reto-lleno" style="width:${por}%"></span></span>` +
+                `<span class="est-reto-cuenta">${llevo} de ${meta}` +
+                (hecho ? " · ¡conseguido! ✨" : ` · ${por}%`) + "</span>" +
+                "</li>"
+            );
+        }).join("") +
+        "</ul>"
+    );
 }
 function abrirFichaEst(c, boton) {
     if (!c || !window.ventanaModal) {
@@ -755,6 +876,10 @@ function fichaDeEst(c) {
         `<h2 class="est-ficha-titulo"${idiomaDeEst(c)}>${escapeEst(c.titulo)}</h2>` +
         (c.de || c.original.anyo
             ? `<p class="est-ficha-de">${escapeEst([c.de, c.original.anyo].filter(Boolean).join(" · "))}</p>`
+            : "") +
+        (sagaDeEst(c)
+            ? `<p class="est-ficha-saga"><span aria-hidden="true">📚</span> ${escapeEst(sagaDeEst(c))}` +
+              (Number(c.original.tomo) ? ` · tomo ${escapeEst(String(c.original.tomo))}` : "") + "</p>"
             : "") +
         notaDeFichaEst(c) +
         (fechas ? `<p class="est-ficha-fechas">${fechas}</p>` : "") +

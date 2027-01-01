@@ -1128,6 +1128,100 @@ def _campos_de_carpeta(sitio, campos):
     return salida
 
 
+# =========================================
+# BUSCAR LA PORTADA (estantería y recomendaciones)
+# =========================================
+# Con el título (y el autor) busca portadas en Open Library (libros y
+# cómics) y en Wikipedia, en español y en inglés (todo: pelis, series,
+# juegos, discos…). Ninguna de las dos pide clave. Se elige una y
+# traer_portada la baja y la guarda como cualquier imagen subida (WebP,
+# optimizada, en su carpeta).
+
+PORTADAS_AGENTE = {"User-Agent": "Mozilla/5.0 (editor de richi.blog; portadas)"}
+PORTADAS_DE_FUERA = ("covers.openlibrary.org", "upload.wikimedia.org", "thumb.wikimedia.org")
+PISTAS_WIKI = {
+    "peli": ("película", "film"), "serie": ("serie", "TV series"), "anime": ("anime", "anime"),
+    "juego": ("videojuego", "video game"), "música": ("álbum", "album"), "cómic": ("cómic", "comic"),
+    "libro": ("novela", "novel"),
+}
+
+
+def _pedir_json(url, tiempo=8):
+    pedir = urllib.request.Request(url, headers=PORTADAS_AGENTE)
+    with urllib.request.urlopen(pedir, timeout=tiempo) as respuesta:
+        return json.loads(respuesta.read(2 * 1024 * 1024).decode("utf-8"))
+
+
+def buscar_portadas(peticion):
+    titulo = str(peticion.get("titulo") or "").strip()
+    autor = str(peticion.get("de") or "").strip()
+    tipo = str(peticion.get("tipo") or "libro").strip()
+    if not titulo:
+        return {"error": "Escribe primero el título."}
+    halladas, fallos = [], []
+    if tipo in ("libro", "cómic"):
+        try:
+            q = {"title": titulo, "limit": "10", "fields": "title,author_name,cover_i,first_publish_year"}
+            if autor:
+                q["author"] = autor
+            datos = _pedir_json("https://openlibrary.org/search.json?" + urllib.parse.urlencode(q))
+            for d in datos.get("docs") or []:
+                if d.get("cover_i"):
+                    base = "https://covers.openlibrary.org/b/id/%s" % d["cover_i"]
+                    halladas.append({"mini": base + "-M.jpg", "grande": base + "-L.jpg", "fuente": "Open Library",
+                                     "titulo": "%s%s" % (d.get("title") or "",
+                                                         (" — " + ", ".join(d.get("author_name") or [])[:60])
+                                                         if d.get("author_name") else "")})
+        except (OSError, ValueError) as error:
+            fallos.append("Open Library: %s" % error)
+    for lengua, pista in (("es", 0), ("en", 1)):
+        try:
+            busca = titulo + (" " + PISTAS_WIKI.get(tipo, ("", ""))[pista] if tipo in PISTAS_WIKI else "")
+            q = {"action": "query", "format": "json", "generator": "search", "gsrsearch": busca.strip(),
+                 "gsrlimit": "6", "prop": "pageimages", "piprop": "thumbnail|original", "pithumbsize": "300"}
+            datos = _pedir_json("https://%s.wikipedia.org/w/api.php?%s" % (lengua, urllib.parse.urlencode(q)))
+            paginas = sorted(((datos.get("query") or {}).get("pages") or {}).values(), key=lambda p: p.get("index", 99))
+            for p in paginas:
+                mini = (p.get("thumbnail") or {}).get("source")
+                grande = (p.get("original") or {}).get("source") or mini
+                # Los logos en SVG no son portadas (y las direcciones llevan
+                # «?utm_…» detrás: se mira solo la ruta).
+                if mini and grande and not urllib.parse.urlparse(grande).path.lower().endswith(".svg"):
+                    halladas.append({"mini": mini, "grande": grande, "fuente": "Wikipedia (%s)" % lengua,
+                                     "titulo": p.get("title") or ""})
+        except (OSError, ValueError) as error:
+            fallos.append("Wikipedia (%s): %s" % (lengua, error))
+    vistas, unicas = set(), []
+    for h in halladas:
+        if h["grande"] not in vistas:
+            vistas.add(h["grande"])
+            unicas.append(h)
+    if not unicas and fallos:
+        return {"error": "No he podido buscar (¿hay internet?): " + "; ".join(fallos)}
+    return {"portadas": unicas[:16]}
+
+
+def traer_portada(peticion):
+    url = str(peticion.get("url") or "").strip()
+    partes = urllib.parse.urlparse(url)
+    if partes.scheme != "https" or partes.hostname not in PORTADAS_DE_FUERA:
+        return {"error": "Esa portada no viene de Open Library ni de Wikipedia."}
+    try:
+        pedir = urllib.request.Request(url, headers=PORTADAS_AGENTE)
+        with urllib.request.urlopen(pedir, timeout=20) as respuesta:
+            crudo = respuesta.read(15 * 1024 * 1024 + 1)
+    except OSError as error:
+        return {"error": "No he podido bajarla: %s" % error}
+    if len(crudo) > 15 * 1024 * 1024:
+        return {"error": "Es demasiado grande."}
+    extension = Path(partes.path).suffix.lower()
+    if extension not in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
+        extension = ".jpg"
+    return subir_imagen({"sitio": peticion.get("sitio"), "campos": peticion.get("campos") or {},
+                         "nombre": peticion.get("nombre") or "portada", "archivo": "portada" + extension,
+                         "datos": base64.b64encode(crudo).decode("ascii")})
+
+
 def subir_imagen(peticion):
     sitio = str(peticion.get("sitio") or "")
     if sitio not in img.SITIOS:
@@ -1821,17 +1915,34 @@ def colecciones():
                   " lo imprescindible sale de frente y lo demás de canto, con el lomo sacado de su portada.",
          "archivo": "datos/mi_rincon/recomendaciones.json", "despues": None,
          "partes": [{"id": "cosas", "camino": [], "agrupada": {"clave": "clave", "nombre": "nombre", "dentro": "cosas"},
-                     "titulo": "Lo recomendado", "nombre_de": "titulo", "detalle": ["autor", "anyo"], "campos": [
-                         C("_grupo", "Categoría", "elegir", obligatorio=True),
+                     "titulo": "Lo recomendado", "nombre_de": "titulo", "detalle": ["autor", "anyo"],
+                     # Se pinta en baldas, como la página (fichas.js,
+                     # pintarRecomendacionesWeb).
+                     "vista": "recomendaciones", "campos": [
+                         C("_grupo", "Categoría", "elegir", obligatorio=True,
+                           ayuda="La balda en la que sale."),
                          C("titulo", "Título", obligatorio=True),
                          C("autor", "De quién es"),
                          C("anyo", "Año"),
-                         C("texto", "Lo que cuentas", "largo"),
-                         C("imprescindible", "Imprescindible", "si-no"),
-                         C("imagen", "Portada", "imagen", sitio="recomendaciones"),
+                         C("sinopsis", "De qué va (sinopsis)", "largo", vacio="quitar"),
+                         C("texto", "Por qué lo recomiendo", "largo"),
+                         C("imprescindible", "Imprescindible", "si-no", ayuda="Sale de frente en su balda."),
+                         C("imagen", "Portada", "imagen", sitio="recomendaciones", buscar_portada=True),
                          C("alt", "Descripción de la portada"),
-                         C("enlace", "Enlace", "enlace"),
-                         C("enlaceTexto", "Texto del enlace", ayuda="«Enlace a Goodreads»…"),
+                         C("como", "Cómo está en la balda", "elegir", vacio="quitar",
+                           opciones=[["lomo", "de canto (se ve el lomo)"], ["portada", "de frente (se ve la portada)"],
+                                     ["tumbado", "tumbado, en pila (el lomo de lado)"],
+                                     ["inclinado", "inclinado, apoyado en el de al lado"]],
+                           ayuda="Vacío: de frente si es imprescindible y tiene portada; si no, de canto."),
+                         C("plataforma", "En qué consola", "elegir", vacio="quitar",
+                           opciones=[["switch", "Nintendo Switch"], ["playstation", "PlayStation"], ["xbox", "Xbox"],
+                                     ["pc", "PC"], ["retro", "Retro"]],
+                           ayuda="Solo para juegos: el color de la banda de su caja."),
+                         C("enlace", "Más info (IMDb, Steam, Goodreads…)", "enlace",
+                           ayuda="El botón se llama solo según la web."),
+                         C("enlaceTexto", "Nombre del botón de más info", ayuda="Solo si quieres cambiar el que sale solo."),
+                         C("entrada", "Mi entrada en el blog", "elegir", vacio="quitar"),
+                         C("idioma", "Idioma del título", vacio="quitar", ayuda="«en», «ja»… si no está en español."),
                      ]}]},
         {"id": "estanteria", "apartado": "rincon", "corto": "Lo que leo, veo y juego, con nota.", "titulo": "Estantería",
          "ayuda": "Todo lo que leo, veo y juego, con su nota de una a cinco estrellas (con medias). Lo que está «en"
@@ -1864,6 +1975,9 @@ def colecciones():
                            ayuda="Vacía: sin estrellas (lo que está a medias o pendiente)."),
                          C("recomendado", "Lo recomiendo", "si-no", vacio="quitar",
                            ayuda="Sale también en la página de recomendaciones, con lo que cuentas."),
+                         C("saga", "Saga", "elegir", libre=True, vacio="quitar",
+                           ayuda="Los de la misma saga salen juntos en su balda, por tomo, con un cartelito."),
+                         C("tomo", "Tomo", "numero", minimo=1, vacio="quitar"),
                          C("orden", "Sitio en su balda", "numero", minimo=1, vacio="quitar",
                            ayuda="1 = el primero por la izquierda. Se pone solo al arrastrar el libro en la balda"
                                  " (o con Alt+← y Alt+→). Vacío: por fecha."),
@@ -1880,7 +1994,7 @@ def colecciones():
                            ayuda="Corta, sin destripes. Sale en la ficha antes de lo que cuentas."),
                          C("resena", "Lo que pienso", "largo", grande=True, vacio="quitar",
                            ayuda="Una línea en blanco separa párrafos."),
-                         C("portada", "Portada", "imagen", sitio="estanteria", vacio="quitar"),
+                         C("portada", "Portada", "imagen", sitio="estanteria", vacio="quitar", buscar_portada=True),
                          C("alt", "Descripción de la portada", vacio="quitar", ayuda="Para quien no la ve."),
                          C("enlace", "Más info (IMDb, Steam, Goodreads…)", "enlace", vacio="quitar",
                            ayuda="La dirección entera. El botón se llama solo según la web (IMDb, Steam, Goodreads, FilmAffinity, MyAnimeList…)."),
@@ -1910,6 +2024,17 @@ def colecciones():
                                ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
                                 "septiembre", "octubre", "noviembre", "diciembre"], 1)],
                            ayuda="Vacío: todos los meses. Con un mes, sale solo en la balda de ese mes (la calabaza, en octubre)."),
+                     ]},
+                    {"id": "retos", "camino": ["retos"], "titulo": "Retos del año",
+                     "ayuda": "«30 libros en 2027», «50 cosas en 2027»… Sale en el resumen de ese año con una barra"
+                              " de lo que llevas (cuenta lo terminado).",
+                     "nombre_de": "anyo", "detalle": ["meta", "tipo"], "campos": [
+                         C("anyo", "Año", "numero", obligatorio=True, minimo=2000, maximo=2100),
+                         C("meta", "Cuántas", "numero", obligatorio=True, minimo=1),
+                         C("tipo", "De qué", "elegir", vacio="quitar",
+                           opciones=[["libro", "libros"], ["cómic", "cómics"], ["serie", "series"], ["peli", "pelis"],
+                                     ["anime", "anime"], ["juego", "juegos"], ["música", "música"]],
+                           ayuda="Vacío: todo lo terminado, sea lo que sea."),
                      ]},
                     {"id": "aspecto", "tipo": "objeto", "camino": [], "titulo": "Cómo se ve la librería", "campos": [
                          C("madera", "Color de la madera", "elegir", vacio="quitar",
@@ -2110,13 +2235,20 @@ def opciones_de(col, clave_campana, datos):
         salida["_grupo"] = [[_clave_oc(p), str(p.get("nombre") or _clave_oc(p))]
                             for p in (datos or {}).get("personajes") or [] if isinstance(p, dict) and _clave_oc(p)]
         salida["oc"] = salida["_grupo"]
-    if col["id"] == "estanteria":
+    if col["id"] in ("estanteria", "recomendaciones"):
         try:
             entradas = json.loads((RAIZ / "datos" / "blog" / "entradas-blog.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             entradas = []
         salida["entrada"] = [[x.get("url"), "%s (%s)" % (x.get("title") or x.get("url"), x.get("date") or "")]
                              for x in entradas if isinstance(x, dict) and x.get("url")]
+        try:
+            cosas = json.loads((RAIZ / "datos" / "mi_rincon" / "estanteria.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cosas = {}
+        sagas = sorted({str(c.get("saga")).strip() for c in (cosas.get("cosas") if isinstance(cosas, dict) else []) or []
+                        if isinstance(c, dict) and str(c.get("saga") or "").strip()}, key=str.lower)
+        salida["saga"] = [[s, s] for s in sagas]
     if col["id"] == "recomendaciones":
         salida["_grupo"] = [[g.get("clave"), g.get("nombre")] for g in datos or [] if isinstance(g, dict)]
     return salida
@@ -3207,6 +3339,10 @@ def atender_post(ruta, peticion):
         return subir_pdf_de_personaje(peticion)
     if ruta == "/api/web/imagen":
         return subir_imagen(peticion)
+    if ruta == "/api/web/portadas":
+        return buscar_portadas(peticion)
+    if ruta == "/api/web/portada":
+        return traer_portada(peticion)
     if ruta == "/api/web/coleccion/guardar":
         return guardar_coleccion(peticion)
     if ruta == "/api/web/gatos/subir":

@@ -127,3 +127,51 @@
     outline: 2px solid var(--yellow);
     outline-offset: 3px;
 }
+
+/* ==== HAY UNA VERSIÓN MÁS NUEVA ====
+   La tirita de abajo que pone scripts/componentes/version-nueva.js
+   cuando el navegador enseña una copia vieja de la página. */
+.version-nueva {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 10px 12px 10px 16px;
+    background: var(--purple-lighter);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-alta);
+    color: var(--white);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+    transform: translateX(-50%);
+}
+
+.version-nueva-boton,
+.version-nueva-cerrar {
+    flex: none;
+    padding: 4px 12px;
+    background: var(--yellow);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
+    color: var(--yellow-contrast);
+    font: inherit;
+    cursor: pointer;
+}
+
+.version-nueva-cerrar {
+    padding: 4px 9px;
+    background: transparent;
+    color: var(--yellow);
+}
+
+.version-nueva-boton:focus-visible,
+.version-nueva-cerrar:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}

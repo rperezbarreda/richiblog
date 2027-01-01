@@ -78,6 +78,7 @@ from pathlib import Path
 # esto dentro de una subcarpeta, "from comun import ..." no lo encuentra.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "0-comun"))
 
+import json
 import hashlib
 import re
 
@@ -575,6 +576,9 @@ def scripts_de(ruta):
         # Igual que el visor: va en la base para que cualquier página
         # pueda montar un aviso emergente sin tocar esta lista.
         "/scripts/componentes/aviso.js",
+        # Avisa si el navegador enseña una copia vieja de la página
+        # (ver poner_version, más abajo).
+        "/scripts/componentes/version-nueva.js",
         "/scripts/componentes/subir.js",
         # Sin esto la página no se mueve con el teclado: ver el
         # comentario de arriba del propio archivo.
@@ -973,6 +977,7 @@ PAQUETES = (
             "/scripts/componentes/enlaces-fuera.js",
             "/scripts/componentes/visor-imagenes.js",
             "/scripts/componentes/aviso.js",
+            "/scripts/componentes/version-nueva.js",
             "/scripts/componentes/subir.js",
             "/scripts/componentes/teclado-scroll.js",
         ],
@@ -1581,6 +1586,39 @@ def montar_pagina(texto, ruta, tema=None, con_menu=True):
     return poner_csp(salida)
 
 
+# =========================================
+# LA HUELLA DE CADA PÁGINA (hay una versión más nueva)
+# =========================================
+# Cada página lleva <meta name="richi-version" content="…"> con una huella
+# de sí misma (sin contar esa línea), y datos/sitio/versiones.json lista
+# las de todas. scripts/componentes/version-nueva.js compara las dos y,
+# si el navegador enseña una copia vieja, avisa para recargar.
+
+VERSIONES = RAIZ / "datos" / "sitio" / "versiones.json"
+RE_VERSION = re.compile(r'\n[ \t]*<meta name="richi-version" content="[^"]*">')
+RE_CHARSET_VERSION = re.compile(r'(\n([ \t]*)<meta charset="[^"]*">)', re.I)
+
+
+def poner_version(texto):
+    """El texto con su huella puesta, y la huella. Sin <meta charset>
+    (no es una página completa), tal cual y sin huella."""
+    sin = RE_VERSION.sub("", texto)
+    m = RE_CHARSET_VERSION.search(sin)
+    if not m:
+        return texto, None
+    huella = hashlib.sha1(sin.encode("utf-8")).hexdigest()[:12]
+    linea = '\n%s<meta name="richi-version" content="%s">' % (m.group(2), huella)
+    return sin[:m.end()] + linea + sin[m.end():], huella
+
+
+def escribir_versiones_de_paginas(huellas, probar):
+    nuevo = json.dumps(dict(sorted(huellas.items())), ensure_ascii=False, indent=1) + "\n"
+    antes = VERSIONES.read_text(encoding="utf-8") if VERSIONES.is_file() else ""
+    if nuevo != antes and not probar:
+        VERSIONES.write_text(nuevo, encoding="utf-8", newline="\n")
+    return nuevo != antes
+
+
 def main():
     probar = "--probar" in sys.argv
 
@@ -1613,6 +1651,7 @@ def main():
     tema = bloque_del_tema()
 
     cambiadas, iguales, saltadas = [], [], []
+    huellas = {}
     for archivo, ruta in paginas():
         texto, crlf = leer_texto(archivo)
         # Lo que había al abrir el archivo: es contra esto contra lo que
@@ -1626,6 +1665,10 @@ def main():
             # algo que no es una página completa: ni se toca.
             saltadas.append(archivo.relative_to(RAIZ).as_posix())
             continue
+        if archivo.relative_to(RAIZ).as_posix() not in PLANTILLAS:
+            salida, huella = poner_version(salida)
+            if huella:
+                huellas[ruta] = huella
 
         if salida == original:
             iguales.append(archivo.relative_to(RAIZ).as_posix())
@@ -1635,6 +1678,9 @@ def main():
             )
             if not probar:
                 escribir_texto(archivo, salida, crlf)
+
+    if huellas and escribir_versiones_de_paginas(huellas, probar):
+        print("Huellas de las páginas apuntadas en datos/sitio/versiones.json: %d" % len(huellas))
 
     escritas, quitadas = escribir_ligeras(probar)
     if escritas:

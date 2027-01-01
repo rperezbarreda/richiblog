@@ -552,6 +552,14 @@
 
   TRAER UNA IMAGEN
 
+  HAY UNA VERSIÓN MÁS NUEVA (desde el 01-01-2027): Neocities no le dice al
+  navegador cuánto puede guardar cada página, y a veces se ve días una
+  copia vieja. actualizar-cabeceras.py pone en cada página su huella
+  (<meta name="richi-version">) y la lista de todas en
+  datos/sitio/versiones.json; scripts/componentes/version-nueva.js las
+  compara y, si la página es vieja, sale abajo «Hay una versión más nueva
+  de esta página · recargar».
+
   LAS HERRAMIENTAS QUE PIDEN UNA IMAGEN la traen solas: la entrada del
   blog, el relato, la ficha de rol, la recomendación, el NPC, el botín
   y la línea de tiempo aceptan la ruta de tu ordenador tal cual (y
@@ -2531,6 +2539,28 @@
       Si ya está escrito a mano en recomendaciones.json con el mismo
       título, no se repite.
 
+  EL RETO DEL AÑO: en el editor, Estantería → «Retos del año» («30 libros
+  en 2027», o «50 cosas» sin tipo). En el JSON, "retos": [{"anyo": 2027,
+  "meta": 30, "tipo": "libro"}]. Sale arriba del resumen de ese año con
+  una barra (cuenta lo terminado) y «¡conseguido!» al llegar.
+
+  LAS SAGAS: casillas «Saga» y «Tomo». En cada balda, los de la misma saga
+  se juntan donde sale el primero, por tomo, con un cartelito con el
+  nombre en el canto de la balda. Una saga con un solo libro en esa balda
+  va suelta. La ficha dice «📚 Saga · tomo N».
+
+  LO PENDIENTE va en su balda aparte, «por empezar», al final (solo en el
+  año de ahora), y no en las de los meses. Arriba, el botón «🎲 ¿qué
+  empiezo ahora?» elige uno al azar de lo que se ve (con los filtros
+  puestos), lo marca y abre su ficha.
+
+  BUSCAR LA PORTADA: debajo de «Portada», en el editor (estantería y
+  recomendaciones), «🔍 Buscar portada» busca con el título (y el autor)
+  en Open Library (libros y cómics) y en Wikipedia en español e inglés
+  (todo: pelis, series, juegos, discos…). Pulsando una, la baja, la pasa
+  a WebP y la pone. Necesita internet y no pide ninguna clave. Si no sale
+  nada, prueba el título en inglés o súbela a mano.
+
   LAS RECOMENDACIONES TAMBIÉN SON BALDAS (desde el 01-01-2027): la
   página web/recomendaciones/ la pinta scripts/paginas/estanteria.js con
   data-estanteria-modo="recomendaciones": una balda por categoría de
@@ -2538,6 +2568,13 @@
   misma madera y los mismos adornos. Lo «imprescindible», de frente; lo
   demás, de canto con el lomo sacado de su portada. La ficha dice «Por
   qué lo recomiendo». recomendaciones.json se sigue rellenando igual.
+
+  EN EL EDITOR (mi rincón → Recomendaciones) también van en baldas, una
+  por categoría: arriba la elegida con sus casillas, y se arrastran dentro
+  de su balda (cambia el orden del JSON, que es el de la página). Clic
+  derecho: cómo está, «★ Imprescindible» y moverla. Casillas nuevas:
+  sinopsis, cómo está, consola (juegos), más info, mi entrada del blog e
+  idioma del título.
 
   LO MÁS CÓMODO ES EL EDITOR (mi rincón → Estantería). A mano:
 

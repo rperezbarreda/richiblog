@@ -17,6 +17,7 @@
    fuente: /scripts/componentes/enlaces-fuera.js
    fuente: /scripts/componentes/visor-imagenes.js
    fuente: /scripts/componentes/aviso.js
+   fuente: /scripts/componentes/version-nueva.js
    fuente: /scripts/componentes/subir.js
    fuente: /scripts/componentes/teclado-scroll.js
 */
@@ -1691,6 +1692,82 @@ function setUpNotice(notice) {
             closeNotice();
         }
     });
+}
+
+/* ======== /scripts/componentes/version-nueva.js ======== */
+verSiHayVersionNuevaRichi();
+async function verSiHayVersionNuevaRichi() {
+    const meta = document.querySelector('meta[name="richi-version"]');
+    if (!meta || !window.fetch) {
+        return;
+    }
+    let lista;
+    try {
+        const respuesta = await fetch("/datos/sitio/versiones.json", { cache: "no-store" });
+        if (!respuesta.ok) {
+            return;
+        }
+        lista = await respuesta.json();
+    } catch (error) {
+        return;
+    }
+    const ruta = rutaDeVersionRichi(window.location.pathname);
+    const buena = lista && lista[ruta];
+    if (!buena || buena === meta.content) {
+        return;
+    }
+    const clave = "richi-version-avisada:" + ruta;
+    try {
+        if (sessionStorage.getItem(clave) === buena) {
+            return;
+        }
+    } catch (error) {
+    }
+    avisarVersionNuevaRichi(clave, buena);
+}
+function rutaDeVersionRichi(camino) {
+    let ruta = decodeURIComponent(camino || "/");
+    if (ruta.endsWith("/")) {
+        ruta += "index.html";
+    } else if (!/\.[a-z0-9]+$/i.test(ruta)) {
+        ruta += ".html";
+    }
+    return ruta;
+}
+function avisarVersionNuevaRichi(clave, buena) {
+    const caja = document.createElement("div");
+    caja.className = "version-nueva";
+    caja.setAttribute("role", "status");
+    const texto = document.createElement("span");
+    texto.className = "version-nueva-texto";
+    texto.textContent = "Hay una versión más nueva de esta página.";
+    const recargar = document.createElement("button");
+    recargar.type = "button";
+    recargar.className = "version-nueva-boton";
+    recargar.textContent = "recargar";
+    recargar.addEventListener("click", () => {
+        try {
+            sessionStorage.setItem(clave, buena);
+        } catch (error) {
+        }
+        window.location.reload();
+    });
+    const cerrar = document.createElement("button");
+    cerrar.type = "button";
+    cerrar.className = "version-nueva-cerrar";
+    cerrar.setAttribute("aria-label", "Cerrar el aviso");
+    cerrar.textContent = "×";
+    cerrar.addEventListener("click", () => {
+        try {
+            sessionStorage.setItem(clave, buena);
+        } catch (error) {
+        }
+        caja.remove();
+    });
+    caja.appendChild(texto);
+    caja.appendChild(recargar);
+    caja.appendChild(cerrar);
+    document.body.appendChild(caja);
 }
 
 /* ======== /scripts/componentes/subir.js ======== */

@@ -2960,6 +2960,10 @@ button.enlace-boton:hover {
     color: var(--acento);
 }
 
+.est-ed-menu-opcion[role="menuitemcheckbox"][aria-checked="true"]::before {
+    content: "✓";
+}
+
 .est-ed-menu-opcion:hover:not(:disabled),
 .est-ed-menu-opcion:focus-visible {
     background: var(--acento);
@@ -3129,4 +3133,51 @@ button.enlace-boton:hover {
     .est-ed-libro {
         transition: none;
     }
+}
+
+
+/* BUSCAR LA PORTADA: el botón y las que salen, en rejilla. */
+.portada-buscar {
+    margin-top: 10px;
+}
+
+.portada-resultados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.portada-resultados:empty {
+    display: none;
+}
+
+.portada-opcion {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-height: 0;
+    padding: 6px;
+    background: var(--caja);
+    border: 2px solid var(--acento);
+    border-radius: 6px;
+}
+
+.portada-opcion img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+
+.portada-fuente {
+    color: var(--suave);
+    font-size: 0.7rem;
+    font-weight: 400;
+}
+
+.portada-opcion:hover,
+.portada-opcion:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
 }

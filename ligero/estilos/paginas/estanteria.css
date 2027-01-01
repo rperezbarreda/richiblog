@@ -224,6 +224,53 @@
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
 }
+.est-retos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+.est-reto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    background: var(--purple);
+    border: var(--grosor) dashed var(--yellow);
+    border-radius: var(--radio);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+}
+.est-reto-hecho {
+    border-style: solid;
+}
+.est-reto-titulo {
+    color: var(--yellow);
+}
+.est-reto-barra {
+    display: block;
+    height: 0.625rem;
+    overflow: hidden;
+    background: var(--purple-lighter);
+    border: var(--grosor) solid var(--yellow);
+    border-radius: 999px;
+}
+.est-reto-lleno {
+    display: block;
+    height: 100%;
+    background: var(--yellow);
+}
+.est-reto-cuenta {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+@media (forced-colors: active) {
+    .est-reto-lleno {
+        border-right: 3px solid CanvasText;
+    }
+}
 .est-categorias {
     display: flex;
     flex-direction: column;
@@ -323,6 +370,18 @@
     .est-atajo {
         transition: none;
     }
+}
+.est-atajos button.est-atajo {
+    background: transparent;
+    cursor: pointer;
+}
+.est-atajo[hidden] {
+    display: none;
+}
+.est-elegido-azar {
+    outline: 3px solid var(--oro-claro);
+    outline-offset: 4px;
+    box-shadow: 0 0 22px 6px var(--oro);
 }
 .est-mandos {
     display: flex;
@@ -885,6 +944,44 @@
 }
 .est-de-frente .est-cinta {
     top: 0;
+}
+.est-hueco-saga {
+    position: relative;
+}
+.est-saga {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.est-saga-cartel {
+    position: absolute;
+    left: 50%;
+    bottom: calc(-1 * var(--tabla) + 1px);
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 6px;
+    border: 1px solid var(--linea);
+    border-radius: 2px;
+    background: var(--oro-claro);
+    color: var(--laton-texto);
+    font-family: var(--fuente-titular);
+    font-size: 0.6875rem;
+    font-style: italic;
+    line-height: calc(var(--tabla) - 4px);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 4;
+}
+.est-ficha-saga {
+    color: var(--oro);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
 }
 .est-monton {
     display: flex;
