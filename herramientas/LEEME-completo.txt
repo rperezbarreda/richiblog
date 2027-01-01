@@ -2410,7 +2410,7 @@
 
   LA ESTANTERÍA
 
-  La página web/estanteria/estanteria.html (mi rincón → estantería) es
+  La página web/estanteria/estanteria.html (mi rincón → biblioteca) es
   el diario de todo lo que leo, veo y juego, con su nota de una a cinco
   estrellas (con medias, a lo Letterboxd). Sale entera de
   datos/mi_rincon/estanteria.json y la pinta scripts/paginas/estanteria.js:
@@ -2488,7 +2488,7 @@
   libro lo sube arriba. «+ Añadir» pone uno nuevo, en curso.
 
   EN EL MENÚ (desde el 01-01-2027) es un apartado propio dentro de mi
-  rincón: mi rincón → estantería, con «la estantería» (el año de ahora),
+  rincón: mi rincón → biblioteca, con «la estantería» (el año de ahora),
   «en lo que ando», «recomendaciones» y «histórico», un año por línea.
 
   EL HISTÓRICO lo hace herramientas/3-generadores/generar-estanteria.py:

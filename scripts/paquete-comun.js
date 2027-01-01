@@ -283,7 +283,21 @@ function initializeActivePage() {
     if (bestMatch) {
         marcarComoActual(bestMatch.link, links, tipo);
         openParentMenus(bestMatch.link);
+        verEnElMenu(bestMatch.link);
     }
+}
+function verEnElMenu(enlace) {
+    const menu = enlace.closest("nav");
+    if (!menu) {
+        return;
+    }
+    setTimeout(() => {
+        const caja = menu.getBoundingClientRect();
+        const suya = enlace.getBoundingClientRect();
+        if (suya.bottom > caja.bottom || suya.top < caja.top) {
+            menu.scrollTop += suya.top - caja.top - (caja.height - suya.height) / 2;
+        }
+    }, 200);
 }
 function getLinkPath(href) {
     try {

@@ -186,12 +186,20 @@ nav a {
     transition: color 0.1s linear, background-color 0.1s linear;
 }
 
+/* La flechita de la página en la que estás (y al pasar por encima):
+   dibujada con una máscara y no con el carácter «↪», que cada fuente
+   pinta a su manera (en la mono salía diminuta y torcida, pegada al
+   texto). Toma el color del texto del tema. */
 nav a::before {
-    content: "↪";
+    content: "";
     position: absolute;
-    left: 0.2rem;
+    left: 0.25rem;
     top: 50%;
-    color: var(--yellow);
+    width: 0.7rem;
+    height: 0.7rem;
+    background-color: var(--yellow);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 1.5V5.5Q2 7.5 4 7.5H9.5M7 5L9.5 7.5L7 10' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 1.5V5.5Q2 7.5 4 7.5H9.5M7 5L9.5 7.5L7 10' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
     opacity: 0;
     transform: translate(-4px, -50%);
     transition: opacity 0.1s linear, transform 0.1s linear;
@@ -324,7 +332,9 @@ nav a.active::before {
    está al mismo nivel que ellos: lo único que lo distingue es que, en vez
    de llevar a una página, abre otras dos. */
 .submenu .nav-toggle {
+    font-family: var(--fuente-mono);
     font-size: 0.75rem;
+    letter-spacing: 0.5px;
     padding: 4px 10px 4px 1.15rem;
 }
 
@@ -340,16 +350,21 @@ nav a.active::before {
     margin-left: 0.9rem;
 }
 
-/* Desde el segundo nivel (mi rincón → estantería → histórico) el sitio
-   se acaba: menos sangría por dentro para que «recomendaciones» quepa
-   entera en una línea. */
+/* Desde el segundo nivel (mi rincón → biblioteca → histórico) el sitio
+   se acaba: la sangría se quita de fuera (margin) y no de dentro, que es
+   donde va la flechita: con 0.6rem por dentro la flecha pisaba el texto. */
+.submenu .submenu {
+    margin-left: 0.55rem;
+}
+
 .submenu .submenu a,
 .submenu .submenu .nav-toggle {
-    padding-left: 0.6rem;
+    padding-left: 1.1rem;
+    padding-right: 6px;
 }
 
 .submenu .submenu .submenu {
-    margin-left: 0.6rem;
+    margin-left: 0.55rem;
 }
 
 

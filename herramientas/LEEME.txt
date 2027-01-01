@@ -68,7 +68,7 @@
       Editor → Mi rincón → Estantería. Lo «en curso» sale solo en «en
       lo que ando»; lo marcado «Lo recomiendo», también en
       recomendaciones. Nota de 1 a 5 estrellas, con medias. En la web
-      es su propio apartado (mi rincón → estantería), con un histórico
+      es su propio apartado (mi rincón → biblioteca), con un histórico
       de un año por página que se hace solo al guardar.
 
   LA WIKI DE CRALËA

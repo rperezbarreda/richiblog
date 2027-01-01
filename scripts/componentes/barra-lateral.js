@@ -290,7 +290,26 @@ function initializeActivePage() {
     if (bestMatch) {
         marcarComoActual(bestMatch.link, links, tipo);
         openParentMenus(bestMatch.link);
+        verEnElMenu(bestMatch.link);
     }
+}
+
+// Si el enlace de esta página queda por debajo de lo que se ve del menú
+// (los años del histórico, muy abajo con todo abierto), el menú se
+// desplaza solo hasta él. Solo el menú, no la página; y espera a que los
+// submenús terminen de abrirse.
+function verEnElMenu(enlace) {
+    const menu = enlace.closest("nav");
+    if (!menu) {
+        return;
+    }
+    setTimeout(() => {
+        const caja = menu.getBoundingClientRect();
+        const suya = enlace.getBoundingClientRect();
+        if (suya.bottom > caja.bottom || suya.top < caja.top) {
+            menu.scrollTop += suya.top - caja.top - (caja.height - suya.height) / 2;
+        }
+    }, 200);
 }
 
 // =========================================

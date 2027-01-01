@@ -7,7 +7,7 @@
 #
 #     web/estanteria/2026.html, web/estanteria/2027.html…
 #
-# y escribe esos años en el menú (mi rincón → estantería → histórico), en
+# y escribe esos años en el menú (mi rincón → biblioteca → histórico), en
 # fragmentos/barra-lateral.html.
 #
 # QUÉ AÑOS: los que tienen algo con fecha en datos/mi_rincon/estanteria.json
