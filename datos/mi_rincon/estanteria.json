@@ -1,22 +1,29 @@
 {
     "cosas": [
         {
-            "titulo": "El ojo de la novia frenopática",
-            "de": "Matt Dinniman",
+            "titulo": "El Gigante Enterrado",
+            "de": "Kazuo Ishiguro",
             "tipo": "libro",
             "estado": "en curso",
-            "progreso": 14,
-            "enlace": "https://www.goodreads.com/book/show/254125747-el-ojo-de-la-novia-frenop-tica",
-            "enlaceTexto": "en Goodreads"
+            "empezado": "01-01-2027",
+            "progreso": 55,
+            "portada": "/imagenes/estanteria/el-gigante-enterrado.webp",
+            "alt": "Portada de El Gigante Enterrado de Kazuo Ishiguro",
+            "enlace": "https://www.goodreads.com/book/show/32712308-el-gigante-enterrado?ref=bc_book",
+            "enlaceTexto": "Goodreads"
         },
         {
-            "titulo": "Draco and the Seven Scales",
-            "de": "Ice Goat Games",
-            "tipo": "juego",
-            "estado": "en curso",
-            "enlace": "https://store.steampowered.com/app/2559690/Draco_and_the_Seven_Scales/",
-            "enlaceTexto": "en Steam",
-            "idioma": "en"
+            "titulo": "Dragonheart (1996)",
+            "tipo": "peli",
+            "estado": "terminado",
+            "empezado": "01-01-2027",
+            "terminado": "01-01-2027",
+            "nota": "4.5",
+            "portada": "/imagenes/estanteria/dragonheart-1996.webp",
+            "alt": "Poster de la película Dragonheart",
+            "enlace": "https://www.imdb.com/es-es/title/tt0116136/",
+            "enlaceTexto": "IMDb",
+            "resena": "Un caballero debe ser valeroso.\n\nLa peli de mi infancia, me la veo sin falta todos los años. Súper disfrutona y de momento el cgi ha envejecido muy muy bien.\n\nFray Gilberto MVP"
         }
     ]
 }

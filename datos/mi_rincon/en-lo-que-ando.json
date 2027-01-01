@@ -1,20 +1,8 @@
 {
     "intro": "Lo que tengo entre manos ahora mismo. Esto no es un archivo ni un histórico: lo de aquí se va cambiando por lo siguiente, así que si vuelves dentro de un mes pondrá otra cosa.",
-    "actualizado": "09-10-2026",
-    "escribiendo": [
-        {
-            "titulo": "Writeober 2026",
-            "tipo": "reto de escritura",
-            "estado": "2 días de 31",
-            "nota": "Un relato corto por día, con la palabra que toque.",
-            "enlace": "/web/mis_movidas/relatos/writeober26/index_writeober26.html"
-        }
-    ],
+    "actualizado": "01-01-2027",
+    "escribiendo": [],
     "pendientes": [
-        {
-            "cosa": "Writeober2026 - Día 3",
-            "hecho": false
-        },
         {
             "cosa": "Añadir recomendaciones en la web",
             "hecho": false
