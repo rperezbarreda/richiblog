@@ -2422,12 +2422,42 @@
   No es lo mismo que las recomendaciones: aquí va TODO, lo bueno y lo
   malo; lo que de verdad recomiendo sigue en su página.
 
-  EL ASPECTO ES «DARK ACADEMIA»: una librería antigua de madera oscura,
-  lomos de piel con el título en oro, el mes en una placa de latón y
-  velas, un tintero, un reloj de arena y una bola del mundo de adorno.
-  Los colores de la madera, la piel y el oro son variables al principio
-  de estilos/paginas/estanteria.css (.estanteria) y no cambian con el
-  tema, salvo en los de alto contraste y terminal, que usan los suyos.
+  CADA COSA EN SU FORMATO: los libros y los cómics, de piel; las pelis,
+  las series y el anime, en caja de DVD con la banda de arriba de su
+  color; los juegos, en su caja con la banda del color de su consola
+  ("plataforma": switch, playstation, xbox, pc o retro); la música, en
+  vinilo (de frente, la funda con el disco asomando).
+
+  EL ASPECTO ES DE GABINETE DE CURIOSIDADES ILUSTRADO: un mueble con
+  arco arriba, lomos planos en ciruela, magenta, salvia, verde botella y
+  marrón rosado con sus dibujitos (margaritas, ramitas, calaveras,
+  setas, bandas con remaches, etiquetas), el mes en una etiqueta de
+  papel y, de adorno, una campana de cristal con su planta, una concha
+  con perla, cristales rosas, una poción en corazón, una vela en su
+  vaso, una calavera de pájaro, una rosa y un cuadrito con una mariposa.
+  Los colores son variables al principio de estilos/paginas/
+  estanteria.css (.estanteria) y no cambian con el tema, salvo en los
+  de alto contraste y terminal, que usan los suyos.
+
+  EL COLOR DE LA MADERA se elige con "madera" en el JSON (fuera de
+  "cosas"): negra (la de serie), nogal, roble, cerezo, blanca, rosa o
+  salvia. En el editor: Estantería → «Cómo se ve la librería».
+
+  CADA MES LLEVA LO SUYO: nieve en las baldas y copos cayendo en enero,
+  una guirnalda de corazones en febrero, enredaderas con flores en
+  primavera (marzo a mayo), luciérnagas en verano (junio a agosto),
+  hojas cayendo en septiembre y noviembre, telarañas y una araña en
+  octubre, y luces de Navidad con nieve en diciembre. Se quita todo con
+  "sinTemporadas": true (en el editor, la casilla «Quitar los adornos de
+  cada mes»). Con «menos movimiento», nada se mueve.
+
+  LA FICHA (al pulsar una cosa) es una tarjeta: arriba, en la madera, la
+  portada enmarcada, el título, «mi nota» en su placa y dos botones: más
+  info ("enlace": el botón se llama solo según la web, «Ver en IMDb»,
+  «Ver en Steam», «Ver en Goodreads», FilmAffinity, MyAnimeList…;
+  "enlaceTexto" lo cambia) y «Leer mi opinión en el blog» ("entrada",
+  la dirección de la entrada; en el editor se elige de la lista).
+  Debajo, «De qué va» ("sinopsis") y «Lo que pienso» ("resena").
 
   LAS BALDAS (desde el 01-01-2027), como una estantería de verdad: la
   mayoría de canto (el lomo, con el título en vertical; con portada, la
@@ -2436,9 +2466,8 @@
   manda si está puesto. Entre medias, adornos: los de "adornos" del JSON
   ({imagen, alt, alto}; en el editor, «Los adornos de las baldas», que
   guarda los gifs animados como WebP animado en
-  imagenes/estanteria/adornos/) o, si no hay, cuatro dibujos de serie en
-  SVG de librería antigua (velas, tintero, reloj de arena y bola del
-  mundo).
+  imagenes/estanteria/adornos/) o, si no hay, los ocho dibujos de serie
+  en SVG (los de arriba).
   Con «menos movimiento» pedido, los gifs se quedan quietos. El ancho y
   el alto de cada lomo salen de su título: no bailan al recargar.
 
@@ -2496,6 +2525,8 @@
                   "idioma": "en",           (solo si el título no está
                                              en español)
                   "recomendado": true,      (sale también en recomendaciones)
+                  "plataforma": "switch",   (solo juegos: switch, playstation,
+                                             xbox, pc o retro)
                   "como": "lomo"            (lomo, portada o tumbado; vacío:
                                              lo decide la página)
               }

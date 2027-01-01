@@ -1680,7 +1680,11 @@ function pintarEstanteriaWeb(sec, parte) {
 function libroEstWeb(f, i, elegido, parte) {
     const como = comoEstaEstWeb(f);
     const h = huellaEstWeb(String(f.titulo || "") + String(f.de || ""));
-    const b = crearEditor("button", "est-ed-libro est-ed-" + como + " est-ed-tono-" + ((h >> 10) % 3));
+    // El formato, como en la página: caja las pelis, series y anime; caja
+    // con banda los juegos; vinilo la música; libro lo demás.
+    const formato = { peli: "caja", serie: "caja", anime: "caja", juego: "caja", "música": "vinilo" }[f.tipo] || "libro";
+    const b = crearEditor("button", "est-ed-libro est-ed-" + como + " est-ed-f-" + formato
+        + " est-ed-tono-" + ((h >> 10) % 3));
     b.type = "button";
     b.setAttribute("data-est-ed", String(i));
     b.setAttribute("aria-pressed", elegido ? "true" : "false");
@@ -1698,8 +1702,9 @@ function libroEstWeb(f, i, elegido, parte) {
         b.appendChild(img);
     } else {
         if (como === "lomo") {
-            b.style.width = (26 + (h % 17)) + "px";
-            b.style.height = (74 + ((h >> 5) % 27)) + "%";
+            const medidas = { libro: [26 + (h % 17), 74 + ((h >> 5) % 27)], caja: [20, 86], vinilo: [12, 94] }[formato];
+            b.style.width = medidas[0] + "px";
+            b.style.height = medidas[1] + "%";
         } else if (como === "tumbado") {
             b.style.width = (96 + (h % 36)) + "px";
         }

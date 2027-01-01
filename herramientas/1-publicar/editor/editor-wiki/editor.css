@@ -2910,6 +2910,30 @@ button.enlace-boton:hover {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
 }
 
+/* Pelis, series, anime y juegos: una caja con su banda arriba; la
+   música, un vinilo (cuadrado de frente). */
+.est-ed-f-caja.est-ed-lomo {
+    border-top-width: 14px;
+    font-family: var(--mono);
+    font-style: normal;
+}
+
+.est-ed-f-vinilo.est-ed-lomo {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-style: normal;
+}
+
+.est-ed-f-vinilo.est-ed-portada {
+    height: 74%;
+    aspect-ratio: 1 / 1;
+}
+
+.est-ed-f-caja.est-ed-portada {
+    aspect-ratio: 27 / 38;
+    border-top: 10px solid var(--acento);
+}
+
 /* La paginación de todas las baldas. */
 .est-ed-paginas {
     display: flex;

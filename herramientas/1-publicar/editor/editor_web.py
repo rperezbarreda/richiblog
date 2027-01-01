@@ -1849,6 +1849,10 @@ def colecciones():
                            opciones=_opciones(["libro", "cómic", "serie", "peli", "anime", "juego", "música"])),
                          C("estado", "Cómo va", "elegir", obligatorio=True,
                            opciones=_opciones(["terminado", "en curso", "abandonado", "pendiente"])),
+                         C("plataforma", "En qué consola", "elegir", vacio="quitar", si={"tipo": ["juego"]},
+                           opciones=[["switch", "Nintendo Switch"], ["playstation", "PlayStation"], ["xbox", "Xbox"],
+                                     ["pc", "PC"], ["retro", "Retro"]],
+                           ayuda="El color de la banda de su caja en la balda."),
                          C("empezado", "Empezado", "fecha", vacio="quitar"),
                          C("terminado", "Terminado (o dejado)", "fecha", vacio="quitar",
                            ayuda="Es la que lo coloca en su mes y en su año."),
@@ -1865,12 +1869,18 @@ def colecciones():
                            ayuda="Vacío: de frente si tiene portada y es de 4,5 o más o lo recomiendas; si no, de canto."),
                          C("progreso", "Por dónde vas (%)", "numero", minimo=0, maximo=100, vacio="nulo",
                            ayuda="Para lo que está en curso. Vacío: sin barra."),
-                         C("resena", "Lo que cuento", "largo", grande=True, vacio="quitar",
+                         C("sinopsis", "De qué va (sinopsis)", "largo", vacio="quitar",
+                           ayuda="Corta, sin destripes. Sale en la ficha antes de lo que cuentas."),
+                         C("resena", "Lo que pienso", "largo", grande=True, vacio="quitar",
                            ayuda="Una línea en blanco separa párrafos."),
                          C("portada", "Portada", "imagen", sitio="estanteria", vacio="quitar"),
                          C("alt", "Descripción de la portada", vacio="quitar", ayuda="Para quien no la ve."),
-                         C("enlace", "Enlace", "enlace", vacio="quitar"),
-                         C("enlaceTexto", "Texto del enlace", vacio="quitar", ayuda="«en Goodreads», «en Steam»…"),
+                         C("enlace", "Más info (IMDb, Steam, Goodreads…)", "enlace", vacio="quitar",
+                           ayuda="La dirección entera. El botón se llama solo según la web (IMDb, Steam, Goodreads, FilmAffinity, MyAnimeList…)."),
+                         C("enlaceTexto", "Nombre del botón de más info", vacio="quitar",
+                           ayuda="Solo si quieres cambiar el que sale solo."),
+                         C("entrada", "Mi entrada en el blog", "elegir", vacio="quitar",
+                           ayuda="Si he escrito sobre esto en el blog: sale un botón para leerla."),
                          C("idioma", "Idioma del título", vacio="quitar",
                            ayuda="Solo si el título no está en español: «en», «ja»… (para el lector de pantalla)."),
                      ]},
@@ -1882,6 +1892,18 @@ def colecciones():
                            ayuda="Vacío: el lector de pantalla se lo salta (es adorno). Escríbelo solo si importa."),
                          C("alto", "Cuánto ocupa de la balda (%)", "numero", minimo=15, maximo=100, vacio="quitar",
                            ayuda="Vacío: 45%. Un libro de pie es de 76 a 100."),
+                     ]},
+                    {"id": "aspecto", "tipo": "objeto", "camino": [], "titulo": "Cómo se ve la librería", "campos": [
+                         C("madera", "Color de la madera", "elegir", vacio="quitar",
+                           opciones=[["negra", "Negra (la de serie)"], ["nogal", "Nogal (marrón oscuro)"],
+                                     ["roble", "Roble (marrón claro)"], ["cerezo", "Cerezo (rojiza)"],
+                                     ["blanca", "Blanca (pintada)"], ["rosa", "Rosa palo (pintada)"],
+                                     ["salvia", "Verde salvia (pintada)"]],
+                           ayuda="El mueble de la página de la estantería (en los temas de alto contraste y terminal no cambia)."),
+                         C("sinTemporadas", "Quitar los adornos de cada mes", "si-no", vacio="quitar",
+                           ayuda="De serie cada mes lleva lo suyo: nieve en enero, corazones en febrero, flores en"
+                                 " primavera, luciérnagas en verano, hojas en septiembre y noviembre, telarañas en"
+                                 " octubre y luces con nieve en diciembre."),
                      ]}]},
         {"id": "en-lo-que-ando", "apartado": "rincon", "corto": "Lo que escribo y los pendientes.", "titulo": "En lo que ando",
          "ayuda": "Lo que pone la página «en lo que ando». Lo que estoy leyendo, viendo y jugando sale solo de lo"
@@ -2068,6 +2090,13 @@ def opciones_de(col, clave_campana, datos):
         salida["_grupo"] = [[_clave_oc(p), str(p.get("nombre") or _clave_oc(p))]
                             for p in (datos or {}).get("personajes") or [] if isinstance(p, dict) and _clave_oc(p)]
         salida["oc"] = salida["_grupo"]
+    if col["id"] == "estanteria":
+        try:
+            entradas = json.loads((RAIZ / "datos" / "blog" / "entradas-blog.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            entradas = []
+        salida["entrada"] = [[x.get("url"), "%s (%s)" % (x.get("title") or x.get("url"), x.get("date") or "")]
+                             for x in entradas if isinstance(x, dict) and x.get("url")]
     if col["id"] == "recomendaciones":
         salida["_grupo"] = [[g.get("clave"), g.get("nombre")] for g in datos or [] if isinstance(g, dict)]
     return salida
