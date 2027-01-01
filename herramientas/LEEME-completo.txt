@@ -468,6 +468,14 @@
   tocado CSS o JS y ves lo de antes, recarga forzando:
   Ctrl+Shift+R (Cmd+Shift+R en Mac).
 
+  HAY UNA VERSIÓN MÁS NUEVA (desde el 01-01-2027): Neocities no le dice al
+  navegador cuánto puede guardar cada página, y a veces se ve días una
+  copia vieja. actualizar-cabeceras.py pone en cada página su huella
+  (<meta name="richi-version">) y la lista de todas en
+  datos/sitio/versiones.json; scripts/componentes/version-nueva.js las
+  compara y, si la página es vieja, sale abajo «Hay una versión más nueva
+  de esta página · recargar».
+
 
 ---------------------------------------------------------------
   LO QUE VAS A HACER EL 95% DE LAS VECES
@@ -551,14 +559,6 @@
 
 
   TRAER UNA IMAGEN
-
-  HAY UNA VERSIÓN MÁS NUEVA (desde el 01-01-2027): Neocities no le dice al
-  navegador cuánto puede guardar cada página, y a veces se ve días una
-  copia vieja. actualizar-cabeceras.py pone en cada página su huella
-  (<meta name="richi-version">) y la lista de todas en
-  datos/sitio/versiones.json; scripts/componentes/version-nueva.js las
-  compara y, si la página es vieja, sale abajo «Hay una versión más nueva
-  de esta página · recargar».
 
   LAS HERRAMIENTAS QUE PIDEN UNA IMAGEN la traen solas: la entrada del
   blog, el relato, la ficha de rol, la recomendación, el NPC, el botín
