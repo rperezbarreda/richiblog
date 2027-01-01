@@ -181,13 +181,6 @@
 
 /* ==== EL AÑO EN NÚMEROS ==== */
 
-.est-anyos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-}
-
 .est-numeros-lista {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
@@ -227,6 +220,22 @@
     color: var(--muted);
     font-family: var(--fuente-mono);
     font-size: 0.75rem;
+}
+
+/* Los enlaces a los años del histórico (generar-estanteria.py). */
+.est-historico {
+    margin: 14px 0 0;
+    color: var(--white);
+    font-family: var(--fuente-mono);
+    font-size: 0.8125rem;
+}
+
+.est-historico-nombre {
+    color: var(--muted);
+}
+
+.est-historico a {
+    color: var(--yellow);
 }
 
 .est-numeros-vacio {
@@ -292,10 +301,9 @@
     gap: 6px;
 }
 
-/* Los botones de año y de qué es: como los filtros del resto del sitio.
+/* Los botones de qué es: como los filtros del resto del sitio.
    Lo que dice cuál está puesto es aria-pressed, y de ahí se cuelga el
    dibujo, para que lo que se ve y lo que se oye no se separen nunca. */
-.est-anyo,
 .est-tipo {
     padding: 6px 14px;
     background: transparent;
@@ -309,15 +317,12 @@
     transition: color 0.15s linear, background-color 0.15s linear;
 }
 
-.est-anyo:hover,
 .est-tipo:hover,
-.est-anyo[aria-pressed="true"],
 .est-tipo[aria-pressed="true"] {
     background: var(--yellow);
     color: var(--yellow-contrast);
 }
 
-.est-anyo:focus-visible,
 .est-tipo:focus-visible {
     outline: 2px solid var(--yellow);
     outline-offset: 3px;

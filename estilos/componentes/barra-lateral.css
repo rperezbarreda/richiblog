@@ -340,6 +340,18 @@ nav a.active::before {
     margin-left: 0.9rem;
 }
 
+/* Desde el segundo nivel (mi rincón → estantería → histórico) el sitio
+   se acaba: menos sangría por dentro para que «recomendaciones» quepa
+   entera en una línea. */
+.submenu .submenu a,
+.submenu .submenu .nav-toggle {
+    padding-left: 0.6rem;
+}
+
+.submenu .submenu .submenu {
+    margin-left: 0.6rem;
+}
+
 
 /* SIDEBAR — GATÍN ALEATORIO */
 

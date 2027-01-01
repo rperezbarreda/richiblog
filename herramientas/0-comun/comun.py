@@ -360,6 +360,9 @@ GENERADORES = (
     "3-generadores/generar-personajes.py",
     # Las recetas: el índice y la página de cada una, de su JSON.
     "3-generadores/generar-recetas.py",
+    # El histórico de la estantería: una página por año y sus años en el
+    # menú. Antes del sitemap, del buscador y de las cabeceras.
+    "3-generadores/generar-estanteria.py",
     # Los mapas de las campañas (mapas-rol/): su página y el botón «el
     # mapamundi» de la campaña. Antes del sitemap y del buscador.
     "3-generadores/generar-mapas-rol.py",

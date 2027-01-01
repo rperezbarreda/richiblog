@@ -6,6 +6,14 @@
 // y lo pinta entero este archivo: arriba lo que tengo entre manos, luego
 // el año en números y debajo la estantería, por meses, con un buscador y
 // los botones de qué es.
+//
+// DOS CLASES DE PÁGINA
+// --------------------
+// · estanteria.html: el año de ahora, con lo que está en curso arriba y,
+//   debajo de los números, enlaces a los años anteriores.
+// · <año>.html (el histórico, uno por año): las escribe
+//   generar-estanteria.py, con data-estanteria-anyo="2026" en la caja. Solo
+//   enseñan ese año (y lo en curso, si es el de ahora).
 // Cada portada abre su ficha (la reseña) en la ventana modal de siempre,
 // scripts/componentes/ventana-modal.js.
 //
@@ -68,6 +76,10 @@ async function initializeEstanteria() {
     if (!EST.caja) {
         return;
     }
+    const fijo = (EST.caja.dataset.estanteriaAnyo || "").trim();
+    if (/^\d{4}$/.test(fijo)) {
+        EST.anyo = fijo;
+    }
     try {
         const respuesta = await window.pedirDatos(EST_URL);
         if (!respuesta.ok) {
@@ -124,21 +136,18 @@ function prepararCosaEst(cosa, indice) {
 // estantería y los números del año.
 
 function montarEstanteria() {
-    const enCurso = EST.cosas.filter((c) => c.estado === "en curso");
-    const anyos = anyosDeEst();
-    if (!anyos.includes(EST.anyo)) {
-        EST.anyo = anyos[0];
-    }
+    const ahora = String(new Date().getFullYear());
+    const enCurso = EST.anyo === ahora ? EST.cosas.filter((c) => c.estado === "en curso") : [];
+    const otros = anyosDeEst().filter((a) => a !== EST.anyo);
+    const historico = otros.length
+        ? '<p class="est-historico"><span class="est-historico-nombre">otros años:</span> ' +
+          otros.map((a) => `<a href="/web/estanteria/${a}.html">${a}</a>`).join(" · ") + "</p>"
+        : "";
 
     EST.caja.innerHTML =
         (enCurso.length ? ventanaEst("ahora_mismo.log", "est-ahora", ahoraDeEst(enCurso)) : "") +
-        ventanaEst("resumen.dat", "est-resumen",
-            '<div class="est-anyos" role="group" aria-label="Año">' +
-            anyos.map((a) =>
-                `<button class="est-anyo" type="button" data-est-anyo="${a}" aria-pressed="${a === EST.anyo}">` +
-                `${a === "todos" ? "todos" : a}</button>`).join("") +
-            "</div>" +
-            '<div class="est-numeros" data-est-numeros></div>') +
+        ventanaEst("resumen_" + EST.anyo + ".dat", "est-resumen",
+            '<div class="est-numeros" data-est-numeros></div>' + historico) +
         '<div class="est-mandos">' +
         '<label class="est-busca"><span class="visually-hidden">Buscar en la estantería</span>' +
         '<span class="est-busca-lupa" aria-hidden="true">⌕</span>' +
@@ -166,13 +175,6 @@ function montarEstanteria() {
 }
 
 function alPulsarEst(evento) {
-    const anyo = evento.target.closest("[data-est-anyo]");
-    if (anyo) {
-        EST.anyo = anyo.dataset.estAnyo;
-        marcarEst("[data-est-anyo]", anyo);
-        pintarEst();
-        return;
-    }
     const tipo = evento.target.closest("[data-est-tipo]");
     if (tipo) {
         EST.tipo = tipo.dataset.estTipo;
@@ -193,7 +195,8 @@ function marcarEst(selector, elegido) {
 }
 
 // Los años que tienen algo, del más nuevo al más viejo, y el de ahora
-// aunque todavía esté vacío (el 1 de enero también es un año).
+// aunque todavía esté vacío (el 1 de enero también es un año). Son los
+// mismos que escribe generar-estanteria.py en el histórico.
 function anyosDeEst() {
     const anyos = new Set([String(new Date().getFullYear())]);
     EST.cosas.forEach((c) => {
@@ -201,7 +204,7 @@ function anyosDeEst() {
             anyos.add(String(c.fecha.getFullYear()));
         }
     });
-    return [...anyos].sort().reverse().concat(["todos"]);
+    return [...anyos].sort().reverse();
 }
 
 // =========================================
@@ -241,9 +244,6 @@ function ahoraDeEst(lista) {
 // =========================================
 
 function delAnyoEst(c) {
-    if (EST.anyo === "todos") {
-        return true;
-    }
     if (!c.fecha) {
         // Lo que no tiene fecha (lo pendiente, lo recién empezado sin
         // apuntar el día) es del presente: sale en el año de ahora.
@@ -276,7 +276,7 @@ function pintarEst() {
     const grupos = [];
     for (const c of lista) {
         const nombre = c.fecha
-            ? EST_MESES[c.fecha.getMonth()] + (EST.anyo === "todos" ? " " + c.fecha.getFullYear() : "")
+            ? EST_MESES[c.fecha.getMonth()]
             : "sin fecha";
         const ultimo = grupos[grupos.length - 1];
         if (ultimo && ultimo.nombre === nombre) {
@@ -393,7 +393,7 @@ function pintarNumerosEst(delAnyo) {
             : "") +
         "</ul>" +
         (hechas.length === 0
-            ? `<p class="est-numeros-vacio">${EST.anyo === "todos" ? "Todavía" : "En " + escapeEst(EST.anyo) + " todavía"} no he terminado nada.</p>`
+            ? `<p class="est-numeros-vacio">En ${escapeEst(EST.anyo)} todavía no he terminado nada.</p>`
             : "");
 }
 

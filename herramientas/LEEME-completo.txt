@@ -2422,6 +2422,18 @@
   No es lo mismo que las recomendaciones: aquí va TODO, lo bueno y lo
   malo; lo que de verdad recomiendo sigue en su página.
 
+  EN EL MENÚ (desde el 01-01-2027) es un apartado propio dentro de mi
+  rincón: mi rincón → estantería, con «la estantería» (el año de ahora),
+  «en lo que ando», «recomendaciones» y «histórico», un año por línea.
+
+  EL HISTÓRICO lo hace herramientas/3-generadores/generar-estanteria.py:
+  una página por año (web/estanteria/2026.html…), copia de
+  estanteria.html con data-estanteria-anyo en la caja, y los años en el
+  menú (fragmentos/barra-lateral.html, data-estanteria-anyos). Los años
+  son los que tienen algo con fecha, más el de ahora. Va con los demás
+  generadores y el editor lo pasa solo al guardar la estantería; a mano,
+  después hay que pasar actualizar-cabeceras.py.
+
   DOS PÁGINAS SALEN DE AQUÍ (desde el 31-12-2026), para no apuntar
   nada dos veces:
 

@@ -61,9 +61,9 @@
     <link rel="stylesheet" href="/ligero/estilos/componentes/lectura.css?v=fd6fd2f9">
     <link rel="stylesheet" href="/ligero/estilos/paginas/blog.css?v=77990a00">
     <link rel="stylesheet" href="/ligero/estilos/paginas/blog.responsive.css?v=0f31e42a">
-    <link rel="stylesheet" href="/estilos/paquete-cierre.css?v=4218ac15">
+    <link rel="stylesheet" href="/estilos/paquete-cierre.css?v=f18936dc">
     <!-- ==== fin del CSS ==== -->
-    <script src="/ligero/scripts/cargador-scripts.js?v=27595e5a"></script>
+    <script src="/ligero/scripts/cargador-scripts.js?v=2adfaef4"></script>
     <!-- ==== JS ==== -->
     <script defer src="/scripts/paquete-comun.js?v=1c4b4e97"></script>
     <script defer src="/ligero/scripts/componentes/lectura.js?v=a3a30b01"></script>
@@ -284,10 +284,31 @@
 
                 <div class="submenu">
                     <a href="/web/sobre_mi/sobre_mi.html">quién soy</a>
-                    <a href="/web/en_lo_que_ando/en_lo_que_ando.html">en lo que ando</a>
                     <a href="/web/santuarios/index_santuarios.html">santuarios</a>
-                    <a href="/web/estanteria/estanteria.html">estantería</a>
-                    <a href="/web/recomendaciones/recomendaciones.html">recomendaciones</a>
+
+                    <div class="nav-group">
+                        <button class="nav-toggle" type="button" aria-expanded="false">
+                            <span>estantería</span>
+                            <span class="arrow" aria-hidden="true">+</span>
+                        </button>
+
+                        <div class="submenu">
+                            <a href="/web/estanteria/estanteria.html">la estantería</a>
+                            <a href="/web/en_lo_que_ando/en_lo_que_ando.html">en lo que ando</a>
+                            <a href="/web/recomendaciones/recomendaciones.html">recomendaciones</a>
+
+                            <div class="nav-group">
+                                <button class="nav-toggle" type="button" aria-expanded="false">
+                                    <span>histórico</span>
+                                    <span class="arrow" aria-hidden="true">+</span>
+                                </button>
+
+                                <div class="submenu" data-estanteria-anyos>
+                                    <a href="/web/estanteria/2027.html">2027</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 

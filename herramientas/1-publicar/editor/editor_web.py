@@ -158,6 +158,7 @@ NOMBRES_DE_PASOS = {
     "traer-y-guardar.py": "Trayendo la wiki y guardándola",
     "guardar-y-subir.py": "Guardando y subiendo",
     "a-la-vista.py": "Haciendo las capturas",
+    "generar-estanteria.py": "El histórico de la estantería",
 }
 
 
@@ -1834,7 +1835,7 @@ def colecciones():
          "ayuda": "Todo lo que leo, veo y juego, con su nota de una a cinco estrellas (con medias). Lo que está «en"
                   " curso» sale arriba del todo; lo terminado, en su mes según la fecha de «terminado». Lo último,"
                   " arriba.",
-         "archivo": "datos/mi_rincon/estanteria.json", "despues": "buscador",
+         "archivo": "datos/mi_rincon/estanteria.json", "despues": "estanteria",
          "partes": [{"id": "cosas", "camino": ["cosas"], "titulo": "La estantería", "nombre_de": "titulo",
                      "detalle": ["tipo", "estado", "terminado"], "nuevas_arriba": True, "campos": [
                          C("titulo", "Título", obligatorio=True),
@@ -2637,6 +2638,10 @@ def pasos_despues(que):
         return [paso(s) for s in ("3-generadores/generar-personajes.py", "3-generadores/quitar-comentarios.py",
                                   "3-generadores/generar-sitemap.py", "3-generadores/generar-buscador.py",
                                   "3-generadores/actualizar-cabeceras.py")]
+    if que == "estanteria":
+        # El histórico (una página por año y el menú) y lo que lo recoge.
+        return [paso(s) for s in ("3-generadores/generar-estanteria.py", "3-generadores/generar-sitemap.py",
+                                  "3-generadores/generar-buscador.py", "3-generadores/actualizar-cabeceras.py")]
     if que == "recetas":
         return [paso(s) for s in ("3-generadores/generar-recetas.py", "3-generadores/generar-posts.py",
                                   "3-generadores/generar-rss.py", "3-generadores/generar-sitemap.py",

@@ -272,6 +272,13 @@ nav a.active::before {
 .submenu .submenu {
     margin-left: 0.9rem;
 }
+.submenu .submenu a,
+.submenu .submenu .nav-toggle {
+    padding-left: 0.6rem;
+}
+.submenu .submenu .submenu {
+    margin-left: 0.6rem;
+}
 .gatin-random {
     position: relative;
     flex-shrink: 0;

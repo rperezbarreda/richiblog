@@ -29,6 +29,10 @@ async function initializeEstanteria() {
     if (!EST.caja) {
         return;
     }
+    const fijo = (EST.caja.dataset.estanteriaAnyo || "").trim();
+    if (/^\d{4}$/.test(fijo)) {
+        EST.anyo = fijo;
+    }
     try {
         const respuesta = await window.pedirDatos(EST_URL);
         if (!respuesta.ok) {
@@ -73,20 +77,17 @@ function prepararCosaEst(cosa, indice) {
     };
 }
 function montarEstanteria() {
-    const enCurso = EST.cosas.filter((c) => c.estado === "en curso");
-    const anyos = anyosDeEst();
-    if (!anyos.includes(EST.anyo)) {
-        EST.anyo = anyos[0];
-    }
+    const ahora = String(new Date().getFullYear());
+    const enCurso = EST.anyo === ahora ? EST.cosas.filter((c) => c.estado === "en curso") : [];
+    const otros = anyosDeEst().filter((a) => a !== EST.anyo);
+    const historico = otros.length
+        ? '<p class="est-historico"><span class="est-historico-nombre">otros años:</span> ' +
+          otros.map((a) => `<a href="/web/estanteria/${a}.html">${a}</a>`).join(" · ") + "</p>"
+        : "";
     EST.caja.innerHTML =
         (enCurso.length ? ventanaEst("ahora_mismo.log", "est-ahora", ahoraDeEst(enCurso)) : "") +
-        ventanaEst("resumen.dat", "est-resumen",
-            '<div class="est-anyos" role="group" aria-label="Año">' +
-            anyos.map((a) =>
-                `<button class="est-anyo" type="button" data-est-anyo="${a}" aria-pressed="${a === EST.anyo}">` +
-                `${a === "todos" ? "todos" : a}</button>`).join("") +
-            "</div>" +
-            '<div class="est-numeros" data-est-numeros></div>') +
+        ventanaEst("resumen_" + EST.anyo + ".dat", "est-resumen",
+            '<div class="est-numeros" data-est-numeros></div>' + historico) +
         '<div class="est-mandos">' +
         '<label class="est-busca"><span class="visually-hidden">Buscar en la estantería</span>' +
         '<span class="est-busca-lupa" aria-hidden="true">⌕</span>' +
@@ -109,13 +110,6 @@ function montarEstanteria() {
     pintarEst();
 }
 function alPulsarEst(evento) {
-    const anyo = evento.target.closest("[data-est-anyo]");
-    if (anyo) {
-        EST.anyo = anyo.dataset.estAnyo;
-        marcarEst("[data-est-anyo]", anyo);
-        pintarEst();
-        return;
-    }
     const tipo = evento.target.closest("[data-est-tipo]");
     if (tipo) {
         EST.tipo = tipo.dataset.estTipo;
@@ -140,7 +134,7 @@ function anyosDeEst() {
             anyos.add(String(c.fecha.getFullYear()));
         }
     });
-    return [...anyos].sort().reverse().concat(["todos"]);
+    return [...anyos].sort().reverse();
 }
 function ahoraDeEst(lista) {
     return (
@@ -170,9 +164,6 @@ function ahoraDeEst(lista) {
     );
 }
 function delAnyoEst(c) {
-    if (EST.anyo === "todos") {
-        return true;
-    }
     if (!c.fecha) {
         return EST.anyo === String(new Date().getFullYear());
     }
@@ -196,7 +187,7 @@ function pintarEst() {
     const grupos = [];
     for (const c of lista) {
         const nombre = c.fecha
-            ? EST_MESES[c.fecha.getMonth()] + (EST.anyo === "todos" ? " " + c.fecha.getFullYear() : "")
+            ? EST_MESES[c.fecha.getMonth()]
             : "sin fecha";
         const ultimo = grupos[grupos.length - 1];
         if (ultimo && ultimo.nombre === nombre) {
@@ -291,7 +282,7 @@ function pintarNumerosEst(delAnyo) {
             : "") +
         "</ul>" +
         (hechas.length === 0
-            ? `<p class="est-numeros-vacio">${EST.anyo === "todos" ? "Todavía" : "En " + escapeEst(EST.anyo) + " todavía"} no he terminado nada.</p>`
+            ? `<p class="est-numeros-vacio">En ${escapeEst(EST.anyo)} todavía no he terminado nada.</p>`
             : "");
 }
 function abrirFichaEst(c, boton) {
