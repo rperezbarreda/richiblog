@@ -2486,6 +2486,10 @@
   lado, y lo que escribes cambia la vista al momento; debajo, las baldas
   por meses, tres por página, con la paginación de todas. Pulsar un
   libro lo sube arriba. «+ Añadir» pone uno nuevo, en curso.
+  Con muchas cosas: filtros de Año (al abrir, el de ahora; «todos» lo
+  enseña todo), Qué es y Cómo va, «Ir al mes» (salta a la página de esa
+  balda) y las páginas arriba y abajo de las baldas, con «…» si hay
+  muchas.
 
   EN EL MENÚ (desde el 01-01-2027): mi rincón → biblioteca, con «la
   estantería» (el año de ahora) y «recomendaciones». «En lo que ando» y

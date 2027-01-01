@@ -2801,6 +2801,31 @@ button.enlace-boton:hover {
     margin: 0;
 }
 
+/* Los filtros (año, qué es, cómo va, ir al mes), en una fila. */
+.est-ed-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+}
+
+.est-ed-filtro {
+    flex: 0 1 180px;
+    margin: 0;
+}
+
+.est-ed-filtros-cuenta {
+    flex: 1 1 100%;
+    margin: 0;
+}
+
+.est-ed-pagina-hueco {
+    align-self: center;
+    padding: 0 4px;
+    color: var(--suave);
+}
+
 /* Las baldas: filas de huecos del mismo alto con la tabla debajo. */
 .est-ed-balda-titulo {
     margin: 22px 0 10px;

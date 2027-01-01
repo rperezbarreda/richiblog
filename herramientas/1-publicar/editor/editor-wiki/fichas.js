@@ -18,7 +18,10 @@
 // sitio y volver a generarlo.
 
 const estadoFichas = { colecciones: [], campanas: [], sitios: [], col: null, id: "", campana: "", elegidas: {},
-    cambiado: false, guardando: false, filtros: {}, grupos: {}, pestanas: {}, paginas: {} };
+    cambiado: false, guardando: false, filtros: {}, grupos: {}, pestanas: {}, paginas: {},
+    // Los filtros de la estantería (año, tipo, estado): con muchas cosas,
+    // para no tener que pasar páginas y páginas.
+    estFiltros: null };
 
 // El emoji de cada colección en su botón grande (solo de adorno: el lector
 // lee el título). Una nueva sin emoji aquí sale con 📋.
@@ -1597,9 +1600,13 @@ function comoEstaEstWeb(f) {
 
 // Las baldas: por meses (de «terminado», o de «empezado»), lo último
 // arriba, y lo que no tiene fecha al final, como en la página.
-function baldasEstWeb(fichas, filtro) {
+function baldasEstWeb(fichas, filtro, filtros) {
+    const fil = filtros || {};
     const lista = fichas.map((f, i) => ({ f, i, fecha: fechaEstWeb(f.terminado) || fechaEstWeb(f.empezado) }))
-        .filter(({ f }) => !filtro || sinTildesWeb(String(f.titulo || "") + " " + String(f.de || "")).includes(filtro));
+        .filter(({ f }) => !filtro || sinTildesWeb(String(f.titulo || "") + " " + String(f.de || "")).includes(filtro))
+        .filter(({ f, fecha }) => !fil.anyo || (fil.anyo === "sin fecha" ? !fecha : fecha && String(fecha.getFullYear()) === fil.anyo))
+        .filter(({ f }) => !fil.tipo || (f.tipo || "libro") === fil.tipo)
+        .filter(({ f }) => !fil.estado || (f.estado || "terminado") === fil.estado);
     lista.sort((a, b) => {
         if (!a.fecha !== !b.fecha) {
             return a.fecha ? -1 : 1;
@@ -1694,8 +1701,82 @@ function pintarEstanteriaWeb(sec, parte) {
     mandos.appendChild(anadir);
     sec.appendChild(mandos);
 
+    // LOS FILTROS: año, qué es y cómo va. Al abrir, el año de ahora (si
+    // tiene algo); «todos» lo enseña todo.
+    const anyos = [...new Set(fichas.map((f) => {
+        const d = fechaEstWeb(f.terminado) || fechaEstWeb(f.empezado);
+        return d ? String(d.getFullYear()) : "sin fecha";
+    }))].sort().reverse();
+    if (!estadoFichas.estFiltros) {
+        const ahora = String(new Date().getFullYear());
+        estadoFichas.estFiltros = { anyo: anyos.includes(ahora) ? ahora : "", tipo: "", estado: "" };
+    }
+    const fil = estadoFichas.estFiltros;
+    const filtrosCaja = crearEditor("div", "est-ed-filtros");
+    const desplegable = (clave, texto, opciones) => {
+        const campo = crearEditor("div", "campo est-ed-filtro");
+        const l = crearEditor("label", "", texto);
+        l.htmlFor = "est-ed-filtro-" + clave;
+        const s = document.createElement("select");
+        s.id = "est-ed-filtro-" + clave;
+        opciones.forEach(([valor, nombre]) => {
+            const o = document.createElement("option");
+            o.value = valor;
+            o.textContent = nombre;
+            o.selected = (fil[clave] || "") === valor;
+            s.appendChild(o);
+        });
+        s.addEventListener("change", () => {
+            fil[clave] = s.value;
+            estadoFichas.paginas[parte.id] = 0;
+            pintarPartesWeb("est-ed-filtro-" + clave);
+        });
+        campo.appendChild(l);
+        campo.appendChild(s);
+        filtrosCaja.appendChild(campo);
+    };
+    desplegable("anyo", "Año", [["", "todos"]].concat(anyos.map((a) => [a, a])));
+    desplegable("tipo", "Qué es", [["", "todo"], ["libro", "libros"], ["cómic", "cómics"], ["serie", "series"],
+        ["peli", "pelis"], ["anime", "anime"], ["juego", "juegos"], ["música", "música"]]);
+    desplegable("estado", "Cómo va", [["", "todo"], ["en curso", "en curso"], ["terminado", "terminado"],
+        ["pendiente", "pendiente"], ["abandonado", "abandonado"]]);
+
     // LAS BALDAS, por páginas.
-    const baldas = baldasEstWeb(fichas, sinTildesWeb(estadoFichas.filtros[parte.id] || ""));
+    const baldas = baldasEstWeb(fichas, sinTildesWeb(estadoFichas.filtros[parte.id] || ""), fil);
+    // Ir a un mes: lleva a la página de esa balda.
+    if (baldas.length > BALDAS_POR_PAGINA_WEB) {
+        const campo = crearEditor("div", "campo est-ed-filtro");
+        const l = crearEditor("label", "", "Ir al mes");
+        l.htmlFor = "est-ed-ir-mes";
+        const s = document.createElement("select");
+        s.id = "est-ed-ir-mes";
+        const vacia = document.createElement("option");
+        vacia.value = "";
+        vacia.textContent = "elige…";
+        s.appendChild(vacia);
+        baldas.forEach((b, n) => {
+            const o = document.createElement("option");
+            o.value = String(n);
+            o.textContent = b.nombre + " (" + b.cosas.length + ")";
+            s.appendChild(o);
+        });
+        s.addEventListener("change", () => {
+            if (s.value === "") {
+                return;
+            }
+            estadoFichas.paginas[parte.id] = Math.floor(Number(s.value) / BALDAS_POR_PAGINA_WEB);
+            pintarPartesWeb("est-ed-ir-mes");
+        });
+        campo.appendChild(l);
+        campo.appendChild(s);
+        filtrosCaja.appendChild(campo);
+    }
+    const cuantas = baldas.reduce((n, b) => n + b.cosas.length, 0);
+    const resumen = crearEditor("p", "ayuda est-ed-filtros-cuenta",
+        (cuantas === 1 ? "1 cosa" : cuantas + " cosas") + " con estos filtros.");
+    resumen.setAttribute("role", "status");
+    filtrosCaja.appendChild(resumen);
+    sec.appendChild(filtrosCaja);
     const total = Math.max(1, Math.ceil(baldas.length / BALDAS_POR_PAGINA_WEB));
     let pagina = estadoFichas.paginas[parte.id];
     if (pagina === undefined) {
@@ -1707,7 +1788,7 @@ function pintarEstanteriaWeb(sec, parte) {
     estadoFichas.paginas[parte.id] = pagina;
     const zona = crearEditor("div", "est-ed-baldas");
     if (!baldas.length) {
-        zona.appendChild(crearEditor("p", "ayuda", "Nada por aquí con esa búsqueda."));
+        zona.appendChild(crearEditor("p", "ayuda", "Nada por aquí con esa búsqueda o esos filtros."));
     }
     baldas.slice(pagina * BALDAS_POR_PAGINA_WEB, (pagina + 1) * BALDAS_POR_PAGINA_WEB).forEach((b) => {
         const caja = crearEditor("section", "est-ed-balda");
@@ -1723,6 +1804,12 @@ function pintarEstanteriaWeb(sec, parte) {
         caja.appendChild(repisa);
         zona.appendChild(caja);
     });
+    // Las páginas, arriba y abajo de las baldas.
+    if (total > 1) {
+        const arriba = paginacionEstWeb(parte, pagina, total, baldas.length);
+        arriba.querySelectorAll("[id]").forEach((x) => { x.id += "-arriba"; });
+        sec.appendChild(arriba);
+    }
     sec.appendChild(zona);
     if (total > 1) {
         sec.appendChild(paginacionEstWeb(parte, pagina, total, baldas.length));
@@ -1865,8 +1952,20 @@ function paginacionEstWeb(parte, pagina, total, cuantas) {
     const atras = boton("‹", Math.max(0, pagina - 1), "Página anterior");
     atras.disabled = pagina === 0;
     atras.id = "est-ed-pagina-atras";
+    // Con muchas páginas, solo la primera, la última y las de alrededor
+    // de la actual; lo demás, «…».
+    let antes = -1;
     for (let n = 0; n < total; n += 1) {
+        if (total > 9 && n !== 0 && n !== total - 1 && Math.abs(n - pagina) > 2) {
+            continue;
+        }
+        if (antes >= 0 && n - antes > 1) {
+            const puntos = crearEditor("span", "est-ed-pagina-hueco", "…");
+            puntos.setAttribute("aria-hidden", "true");
+            nav.appendChild(puntos);
+        }
         boton(String(n + 1), n, "Página " + (n + 1), n === pagina);
+        antes = n;
     }
     const alante = boton("›", Math.min(total - 1, pagina + 1), "Página siguiente");
     alante.disabled = pagina === total - 1;
