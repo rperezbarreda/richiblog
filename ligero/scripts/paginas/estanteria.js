@@ -2,6 +2,15 @@
    fuente: /scripts/paginas/estanteria.js
 */
 const EST_URL = "/datos/mi_rincon/estanteria.json";
+const EST_REC_URL = "/datos/mi_rincon/recomendaciones.json";
+const EST_TIPO_DE_CATEGORIA = {
+    libros: "libro", comics: "cómic", "cómics": "cómic", series: "serie", pelis: "peli",
+    anime: "anime", juegos: "juego", musica: "música", "música": "música",
+};
+const EST_CATEGORIA_DE_TIPO = {
+    libro: "libros", "cómic": "libros", serie: "series", peli: "pelis",
+    anime: "anime", juego: "juegos", "música": "musica",
+};
 const EST_TIPOS = [
     ["libro", "libros", "📖", "leyendo"],
     ["cómic", "cómics", "💬", "leyendo"],
@@ -25,6 +34,7 @@ const EST = {
     adornos: [],
     temporadas: true,
     mezclarAdornos: false,
+    recomendaciones: false,
 };
 const EST_MADERAS = ["negra", "nogal", "roble", "cerezo", "blanca", "rosa", "salvia"];
 const EST_TEMPORADAS = ["nieve", "corazones", "flores", "flores", "flores", "luciernagas",
@@ -39,13 +49,17 @@ async function initializeEstanteria() {
     if (/^\d{4}$/.test(fijo)) {
         EST.anyo = fijo;
     }
+    EST.recomendaciones = EST.caja.dataset.estanteriaModo === "recomendaciones";
     try {
         const respuesta = await window.pedirDatos(EST_URL);
         if (!respuesta.ok) {
             throw new Error("La respuesta no fue correcta");
         }
         const datos = await respuesta.json();
-        const lista = Array.isArray(datos) ? datos : (datos && datos.cosas) || [];
+        let lista = Array.isArray(datos) ? datos : (datos && datos.cosas) || [];
+        if (EST.recomendaciones) {
+            lista = await recomendadasEst(lista);
+        }
         EST.cosas = lista
             .filter((cosa) => cosa && (cosa.titulo || "").toString().trim())
             .map(prepararCosaEst);
@@ -58,15 +72,67 @@ async function initializeEstanteria() {
             document.documentElement.dataset.estMadera = madera;
         }
     } catch (error) {
-        EST.caja.innerHTML =
-            '<p class="entries-error">No se ha podido cargar la estantería ahora mismo.</p>';
+        EST.caja.innerHTML = EST.recomendaciones
+            ? '<p class="entries-error">No se han podido cargar las recomendaciones ahora mismo.</p>'
+            : '<p class="entries-error">No se ha podido cargar la estantería ahora mismo.</p>';
         return;
     }
     if (EST.cosas.length === 0) {
-        EST.caja.innerHTML = '<p class="entries-empty">La estantería todavía está vacía.</p>';
+        EST.caja.innerHTML = EST.recomendaciones
+            ? '<p class="entries-empty">Todavía no hay nada aquí.</p>'
+            : '<p class="entries-empty">La estantería todavía está vacía.</p>';
         return;
     }
     montarEstanteria();
+}
+async function recomendadasEst(deLaEstanteria) {
+    const respuesta = await window.pedirDatos(EST_REC_URL);
+    if (!respuesta.ok) {
+        throw new Error("La respuesta no fue correcta");
+    }
+    const bloques = await respuesta.json();
+    const cosas = [];
+    (Array.isArray(bloques) ? bloques : []).forEach((bloque) => {
+        if (!bloque) {
+            return;
+        }
+        const categoria = ((bloque.clave || "").toString().trim() ||
+            (bloque.nombre || "").toString().trim().replace(/\.[^.]*$/, "")).toLowerCase();
+        (bloque.cosas || []).forEach((r) => {
+            if (!r || !(r.titulo || "").toString().trim()) {
+                return;
+            }
+            cosas.push({
+                titulo: r.titulo,
+                de: r.autor || "",
+                anyo: r.anyo || "",
+                tipo: EST_TIPO_DE_CATEGORIA[categoria] || "libro",
+                categoria,
+                resena: r.texto || "",
+                sinopsis: r.sinopsis || "",
+                portada: r.imagen || "",
+                alt: r.alt || "",
+                enlace: r.enlace || "",
+                enlaceTexto: /^enlace a /i.test(r.enlaceTexto || "") ? "" : r.enlaceTexto || "",
+                entrada: r.entrada || "",
+                idioma: r.idioma || "",
+                imprescindible: Boolean(r.imprescindible),
+                como: r.como || "",
+                plataforma: r.plataforma || "",
+            });
+        });
+    });
+    const yaEsta = (titulo) => cosas.some((c) => c.titulo.toString().trim().toLowerCase() === titulo);
+    deLaEstanteria.filter((c) => c && c.recomendado && (c.titulo || "").toString().trim()).forEach((c) => {
+        const titulo = c.titulo.toString().trim().toLowerCase();
+        if (!yaEsta(titulo)) {
+            cosas.push(Object.assign({}, c, {
+                categoria: EST_CATEGORIA_DE_TIPO[c.tipo] || "libros",
+                imprescindible: Number(String(c.nota || "").replace(",", ".")) >= 5,
+            }));
+        }
+    });
+    return cosas;
 }
 function prepararCosaEst(cosa, indice) {
     const empezado = leerFechaEst(cosa.empezado);
@@ -93,15 +159,29 @@ function prepararCosaEst(cosa, indice) {
 function montarEstanteria() {
     const ahora = String(new Date().getFullYear());
     const enCurso = EST.anyo === ahora ? EST.cosas.filter((c) => c.estado === "en curso") : [];
-    const otros = anyosDeEst().filter((a) => a !== EST.anyo);
-    const historico = otros.length
-        ? '<p class="est-historico"><span class="est-historico-nombre">otros años:</span> ' +
-          otros.map((a) => `<a href="/web/estanteria/${a}.html">${a}</a>`).join(" · ") + "</p>"
-        : "";
+    const atajos = EST.recomendaciones
+        ? ""
+        : '<div class="est-atajos" role="navigation" aria-label="Más de la estantería">' +
+          '<a class="est-atajo" href="/web/en_lo_que_ando/en_lo_que_ando.html">' +
+          '<span aria-hidden="true">⏳</span> en lo que ando</a>' +
+          '<span class="est-atajos-anyos"><span class="est-atajos-nombre" id="est-atajos-anyos">histórico:</span>' +
+          '<span class="est-atajos-lista" role="group" aria-labelledby="est-atajos-anyos">' +
+          anyosDeEst().map((a) =>
+              `<a class="est-atajo" href="/web/estanteria/${a === ahora ? "estanteria" : a}.html"` +
+              `${a === EST.anyo ? ' aria-current="page"' : ""}>${a}</a>`).join("") +
+          "</span></span></div>";
+    const lateral = EST.recomendaciones
+        ? ""
+        : '<aside class="est-lateral" aria-label="El año">' +
+          (enCurso.length ? ventanaEst("ahora_mismo.log", "est-ahora", ahoraDeEst(enCurso)) : "") +
+          ventanaEst("resumen_" + EST.anyo + ".dat", "est-resumen",
+              '<div class="est-numeros" data-est-numeros></div>') +
+          "</aside>";
     EST.caja.innerHTML =
-        (enCurso.length ? ventanaEst("ahora_mismo.log", "est-ahora", ahoraDeEst(enCurso)) : "") +
-        ventanaEst("resumen_" + EST.anyo + ".dat", "est-resumen",
-            '<div class="est-numeros" data-est-numeros></div>' + historico) +
+        atajos +
+        `<div class="est-columnas${lateral ? " con-lateral" : ""}">` +
+        lateral +
+        '<div class="est-principal">' +
         '<div class="est-mandos">' +
         '<label class="est-busca"><span class="visually-hidden">Buscar en la estantería</span>' +
         '<span class="est-busca-lupa" aria-hidden="true">⌕</span>' +
@@ -114,7 +194,9 @@ function montarEstanteria() {
         "</div>" +
         "</div>" +
         '<p class="est-cuenta visually-hidden" data-est-cuenta role="status"></p>' +
-        '<div class="est-baldas" data-est-baldas></div>';
+        '<div class="est-baldas" data-est-baldas></div>' +
+        "</div>" +
+        "</div>";
     document.dispatchEvent(new CustomEvent("ventanas:actualizar"));
     EST.caja.addEventListener("click", alPulsarEst);
     EST.caja.querySelector("[data-est-busca]").addEventListener("input", (evento) => {
@@ -184,13 +266,17 @@ function delAnyoEst(c) {
     return String(c.fecha.getFullYear()) === EST.anyo;
 }
 function pintarEst() {
-    const delAnyo = EST.cosas.filter(delAnyoEst);
-    pintarNumerosEst(delAnyo);
+    const delAnyo = EST.recomendaciones ? EST.cosas : EST.cosas.filter(delAnyoEst);
+    if (!EST.recomendaciones) {
+        pintarNumerosEst(delAnyo);
+    }
     let lista = delAnyo.filter((c) =>
         (!EST.tipo || c.tipo === EST.tipo) &&
         (!EST.busca || EST.busca.split(/\s+/).every((p) => c.busca.includes(p)))
     );
-    lista = ordenarEst(lista);
+    if (!EST.recomendaciones) {
+        lista = ordenarEst(lista);
+    }
     const cuenta = EST.caja.querySelector("[data-est-cuenta]");
     cuenta.textContent = lista.length === 1 ? "1 cosa" : `${lista.length} cosas`;
     const baldas = EST.caja.querySelector("[data-est-baldas]");
@@ -199,7 +285,17 @@ function pintarEst() {
         return;
     }
     const grupos = [];
-    for (const c of lista) {
+    if (EST.recomendaciones) {
+        lista.forEach((c) => {
+            const grupo = grupos.find((g) => g.nombre === c.original.categoria);
+            if (grupo) {
+                grupo.cosas.push(c);
+            } else {
+                grupos.push({ nombre: c.original.categoria, mes: -1, cosas: [c] });
+            }
+        });
+    }
+    for (const c of EST.recomendaciones ? [] : lista) {
         const nombre = c.fecha
             ? EST_MESES[c.fecha.getMonth()]
             : "sin fecha";
@@ -217,7 +313,7 @@ function baldaDeEst(g, numero) {
     const temporada = EST.temporadas && g.mes >= 0 ? EST_TEMPORADAS[g.mes] : "";
     return (
         `<section class="est-balda${temporada ? " est-temporada-" + temporada : ""}">` +
-        (g.nombre ? `<h2 class="est-balda-titulo">${escapeEst(g.nombre)}` +
+        (g.nombre ? `<h2 class="est-balda-titulo">${escapeEst({ musica: "música", comics: "cómics" }[g.nombre] || g.nombre)}` +
             ` <span class="est-balda-cuantas">${g.cosas.length}</span></h2>` : "") +
         `<ul class="est-repisa">${temporadaDeEst(temporada)}${repisaDeEst(g.cosas, numero || 0, g.mes)}</ul>` +
         "</section>"
@@ -303,6 +399,9 @@ function comoEstaEst(c) {
         return pedido;
     }
     const tienePortada = Boolean(rutaDeImagenEst(c.original.portada));
+    if (EST.recomendaciones) {
+        return tienePortada && c.original.imprescindible ? "portada" : "lomo";
+    }
     return tienePortada && (c.nota >= 4.5 || c.original.recomendado) ? "portada" : "lomo";
 }
 function huellaEst(texto) {
@@ -574,25 +673,39 @@ function estrellasDeEst(nota, grande) {
 function pintarNumerosEst(delAnyo) {
     const caja = EST.caja.querySelector("[data-est-numeros]");
     const hechas = delAnyo.filter((c) => c.estado === "terminado");
-    const conNota = hechas.filter((c) => c.nota);
-    const media = conNota.length
-        ? (conNota.reduce((suma, c) => suma + c.nota, 0) / conNota.length)
-        : 0;
-    const porTipo = EST_TIPOS
-        .map((t) => [t, hechas.filter((c) => c.tipo === t[0]).length])
-        .filter((par) => par[1] > 0);
-    const cuadro = (numero, nombre, extra) =>
-        `<li class="est-numero${extra || ""}"><span class="est-numero-cifra">${numero}</span>` +
-        `<span class="est-numero-nombre">${nombre}</span></li>`;
+    const media = (lista) => {
+        const conNota = lista.filter((c) => c.nota);
+        return conNota.length ? conNota.reduce((suma, c) => suma + c.nota, 0) / conNota.length : 0;
+    };
+    const coma = (n) => n.toFixed(1).replace(".", ",");
+    const total = media(hechas);
+    const filas = EST_TIPOS.map((t) => {
+        const suyas = hechas.filter((c) => c.tipo === t[0]);
+        const enCurso = delAnyo.filter((c) => c.tipo === t[0] && c.estado === "en curso").length;
+        if (!suyas.length && !enCurso) {
+            return "";
+        }
+        const suMedia = media(suyas);
+        return (
+            '<li class="est-categoria">' +
+            `<span class="est-categoria-nombre"><span aria-hidden="true">${t[2]}</span> ${escapeEst(t[1])}</span>` +
+            `<span class="est-categoria-cuenta">${suyas.length}</span>` +
+            '<span class="est-categoria-extra">' +
+            (suMedia ? `<span class="visually-hidden">nota media </span><span aria-hidden="true">★</span> ${coma(suMedia)}` : "") +
+            (enCurso ? `<span class="est-categoria-curso">${enCurso} ${escapeEst(t[3])}</span>` : "") +
+            "</span></li>"
+        );
+    }).join("");
     caja.innerHTML =
         '<ul class="est-numeros-lista">' +
-        cuadro(hechas.length, hechas.length === 1 ? "terminada" : "terminadas", " est-numero-total") +
-        porTipo.map((par) => cuadro(par[1], `<span aria-hidden="true">${par[0][2]}</span> ${escapeEst(par[0][1])}`)).join("") +
-        (media
-            ? `<li class="est-numero"><span class="est-numero-cifra">${media.toFixed(1).replace(".", ",")}</span>` +
-              `<span class="est-numero-nombre">nota media ${estrellasDeEst(Math.round(media * 2) / 2)}</span></li>`
+        `<li class="est-numero est-numero-total"><span class="est-numero-cifra">${hechas.length}</span>` +
+        `<span class="est-numero-nombre">${hechas.length === 1 ? "terminada" : "terminadas"}</span></li>` +
+        (total
+            ? `<li class="est-numero"><span class="est-numero-cifra">${coma(total)}</span>` +
+              `<span class="est-numero-nombre">nota media ${estrellasDeEst(Math.round(total * 2) / 2)}</span></li>`
             : "") +
         "</ul>" +
+        (filas ? `<ul class="est-categorias" aria-label="Por categorías">${filas}</ul>` : "") +
         (hechas.length === 0
             ? `<p class="est-numeros-vacio">En ${escapeEst(EST.anyo)} todavía no he terminado nada.</p>`
             : "");
@@ -624,13 +737,17 @@ function fichaDeEst(c) {
         '<div class="est-ficha-datos">' +
         `<p class="est-ficha-tipo"><span aria-hidden="true">${tipo[2]}</span> ${escapeEst(c.tipo)}` +
         (plataforma ? ` · ${escapeEst(EST_PLATAFORMAS[plataforma])}` : "") +
-        ` · ${escapeEst(c.estado)}</p>` +
+        (EST.recomendaciones
+            ? (c.original.imprescindible ? " · ★ imprescindible" : " · recomendado")
+            : ` · ${escapeEst(c.estado)}`) + "</p>" +
         `<h2 class="est-ficha-titulo"${idiomaDeEst(c)}>${escapeEst(c.titulo)}</h2>` +
-        (c.de ? `<p class="est-ficha-de">${escapeEst(c.de)}</p>` : "") +
+        (c.de || c.original.anyo
+            ? `<p class="est-ficha-de">${escapeEst([c.de, c.original.anyo].filter(Boolean).join(" · "))}</p>`
+            : "") +
         notaDeFichaEst(c) +
         (fechas ? `<p class="est-ficha-fechas">${fechas}</p>` : "") +
         progresoDeFichaEst(c, tipo) +
-        (c.original.recomendado
+        (c.original.recomendado && !EST.recomendaciones
             ? '<p class="est-ficha-reco"><span aria-hidden="true">♥</span> Lo recomiendo: está también en ' +
               '<a href="/web/recomendaciones/recomendaciones.html">recomendaciones</a>.</p>'
             : "") +
@@ -638,7 +755,7 @@ function fichaDeEst(c) {
         "</div>" +
         "</div>" +
         (sinopsis ? apartadoDeFichaEst("est-ficha-sinopsis", "De qué va", sinopsis) : "") +
-        apartadoDeFichaEst("est-ficha-resena", "Lo que pienso",
+        apartadoDeFichaEst("est-ficha-resena", EST.recomendaciones ? "Por qué lo recomiendo" : "Lo que pienso",
             resena || '<p class="est-ficha-sin">Sin reseña (todavía).</p>') +
         "</article>"
     );

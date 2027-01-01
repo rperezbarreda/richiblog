@@ -36,6 +36,18 @@
         font-size: 1.625rem;
     }
 
+    /* Las categorías del resumen, de dos en dos: en una columna empujaban
+       las baldas muy abajo. */
+    .est-categorias {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 14px;
+    }
+
+    .est-categoria:nth-child(2) {
+        border-top: 0;
+    }
+
     .est-busca {
         flex: 1 1 100%;
     }

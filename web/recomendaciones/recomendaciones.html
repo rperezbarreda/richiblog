@@ -57,16 +57,17 @@
     <link rel="alternate" type="application/rss+xml" title="El Blog de Richi — blog, relatos y rol" href="/blog/rss.xml">
     <!-- ==== CSS ==== -->
     <link rel="stylesheet" href="/estilos/paquete-comun.css?v=797248db">
-    <link rel="stylesheet" href="/ligero/estilos/paginas/recomendaciones.css?v=c6ae969f">
-    <link rel="stylesheet" href="/ligero/estilos/componentes/filtros.css?v=062af67e">
-    <link rel="stylesheet" href="/ligero/estilos/componentes/filtros.responsive.css?v=dd482eba">
+    <link rel="stylesheet" href="/ligero/estilos/paginas/estanteria.css?v=33250390">
+    <link rel="stylesheet" href="/ligero/estilos/componentes/ventana-modal.css?v=1d84bb87">
+    <link rel="stylesheet" href="/ligero/estilos/paginas/estanteria.responsive.css?v=0ba9ac65">
+    <link rel="stylesheet" href="/ligero/estilos/componentes/ventana-modal.responsive.css?v=e927767d">
     <link rel="stylesheet" href="/estilos/paquete-cierre.css?v=49ba067b">
     <!-- ==== fin del CSS ==== -->
-    <script src="/ligero/scripts/cargador-scripts.js?v=1a505f79"></script>
+    <script src="/ligero/scripts/cargador-scripts.js?v=c9362506"></script>
     <!-- ==== JS ==== -->
     <script defer src="/scripts/paquete-comun.js?v=b580f489"></script>
-    <script defer src="/ligero/scripts/componentes/filtros.js?v=f742f6df"></script>
-    <script defer src="/ligero/scripts/paginas/recomendaciones.js?v=2ebf2be3"></script>
+    <script defer src="/ligero/scripts/componentes/ventana-modal.js?v=696073b4"></script>
+    <script defer src="/ligero/scripts/paginas/estanteria.js?v=041d68eb"></script>
     <!-- ==== fin del JS ==== -->
   </head>
 <body>
@@ -292,19 +293,7 @@
 
                         <div class="submenu">
                             <a href="/web/estanteria/estanteria.html">la estantería</a>
-                            <a href="/web/en_lo_que_ando/en_lo_que_ando.html">en lo que ando</a>
                             <a class="active" href="/web/recomendaciones/recomendaciones.html" aria-current="page">recomendaciones</a>
-
-                            <div class="nav-group">
-                                <button class="nav-toggle" type="button" aria-expanded="false">
-                                    <span>histórico</span>
-                                    <span class="arrow" aria-hidden="true">+</span>
-                                </button>
-
-                                <div class="submenu" data-estanteria-anyos>
-                                    <a href="/web/estanteria/2027.html">2027</a>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -368,36 +357,20 @@
     </div>
 
     <main id="main-content">
-        <section id="home" class="home recomendaciones-page">
+        <section id="home" class="home estanteria-page recomendaciones-page">
             <h1 class="home-title">
                 <em>recomendaciones</em>
             </h1>
 
-            <p class="recomendaciones-intro">
+            <p class="estanteria-intro">
                 Cosas que me han gustado lo bastante como para querer
                 contárselas a alguien. No hay notas ni rankings: si está
-                aquí es porque lo recomiendo. Toca o pasa por encima de
+                aquí es porque lo recomiendo. Una balda para cada cosa (libros,
+                series, pelis, juegos…); lo imprescindible, de frente. Pulsa
                 cualquiera para leer por qué.
             </p>
 
-            <div class="filtros" data-filtros
-                 data-filtros-items=".rec-bloque"
-                 data-filtros-orden="aparicion">
-                <span class="filtros-label" id="filtros-label">filtrar:</span>
-
-                <button class="filtros-toggle" type="button" data-filtros-toggle
-                        aria-expanded="false" aria-controls="filtros-lista">
-                    <span class="visually-hidden">Filtrando por: </span>
-                    <span class="filtros-toggle-label" data-filtros-label>todas</span>
-                    <span class="filtros-toggle-arrow" aria-hidden="true">▾</span>
-                </button>
-
-                <div class="filtros-list" id="filtros-lista" role="group" aria-labelledby="filtros-label"></div>
-            </div>
-
-            <p class="filtros-vacio" data-filtros-vacio role="status" hidden></p>
-
-            <div class="recomendaciones-caja" data-recomendaciones>
+            <div class="estanteria" data-estanteria data-estanteria-modo="recomendaciones">
                 <p class="entries-loading">Cargando las recomendaciones…</p>
             </div>
         </section>

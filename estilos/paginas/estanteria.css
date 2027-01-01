@@ -41,6 +41,68 @@
     max-width: 1200px;
 }
 
+/* ==== LAS COLUMNAS ====
+   En el móvil y en pantallas medianas, todo en una columna: lo de entre
+   manos y el resumen arriba, las baldas debajo. En pantalla grande, esas
+   dos ventanitas van a la derecha, en una columna estrecha, y las baldas
+   tienen todo el ancho de la izquierda. */
+.est-columnas {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.est-lateral,
+.est-principal {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+@media (min-width: 1180px) {
+    .est-columnas.con-lateral {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 270px;
+        align-items: start;
+        gap: 28px;
+    }
+
+    .con-lateral .est-lateral {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 20px;
+    }
+
+    .con-lateral .est-principal {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* En la columna estrecha, lo de entre manos uno debajo de otro. */
+    .est-lateral .est-ahora-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .est-lateral .est-ahora-portada {
+        width: 48px;
+    }
+
+    /* El total y la nota media, uno al lado del otro. */
+    .est-lateral .est-numeros-lista {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .est-lateral .est-numero {
+        padding: 10px;
+    }
+
+    .est-lateral .est-numero-cifra {
+        font-size: 1.625rem;
+    }
+}
+
 /* ==== LAS DOS VENTANITAS DE ARRIBA ==== */
 
 .est-ventana {
@@ -222,20 +284,57 @@
     font-size: 0.75rem;
 }
 
-/* Los enlaces a los años del histórico (generar-estanteria.py). */
-.est-historico {
+/* Por categorías: una fila para cada una (libros, pelis, juegos...), con
+   cuántas he terminado, su nota media y lo que tengo en curso. */
+.est-categorias {
+    display: flex;
+    flex-direction: column;
     margin: 14px 0 0;
-    color: var(--white);
+    padding: 0;
+    list-style: none;
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
 }
 
-.est-historico-nombre {
-    color: var(--muted);
+.est-categoria {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "nombre cuenta" "extra extra";
+    align-items: baseline;
+    gap: 2px 10px;
+    padding: 9px 2px;
+    border-top: 1px dashed var(--border);
 }
 
-.est-historico a {
+.est-categoria:first-child {
+    border-top: 0;
+}
+
+.est-categoria-nombre {
+    grid-area: nombre;
+    color: var(--white);
+}
+
+.est-categoria-cuenta {
+    grid-area: cuenta;
     color: var(--yellow);
+    font-family: var(--fuente-titular);
+    font-size: 1.375rem;
+    font-style: italic;
+    line-height: 1;
+}
+
+.est-categoria-extra {
+    grid-area: extra;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.est-categoria-extra:empty {
+    display: none;
 }
 
 .est-numeros-vacio {
@@ -243,6 +342,66 @@
     color: var(--muted);
     font-family: var(--fuente-mono);
     font-size: 0.8125rem;
+}
+
+/* ==== LOS ATAJOS ====
+   En lo que ando y los años del histórico, en botones encima de las
+   baldas (antes estaban en el menú). El año que se está viendo, relleno. */
+.est-atajos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.est-atajos-anyos,
+.est-atajos-lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.est-atajos-nombre {
+    margin-right: 4px;
+    color: var(--muted);
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+}
+
+.est-atajo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 6px 14px;
+    border: var(--grosor) solid var(--yellow);
+    border-radius: var(--radio);
+    color: var(--yellow);
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: color 0.15s linear, background-color 0.15s linear;
+}
+
+.est-atajo:hover,
+.est-atajo[aria-current="page"] {
+    background: var(--yellow);
+    color: var(--yellow-contrast);
+}
+
+.est-atajo:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .est-atajo {
+        transition: none;
+    }
 }
 
 /* ==== LOS MANDOS ====

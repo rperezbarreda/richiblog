@@ -7,8 +7,9 @@
 #
 #     web/estanteria/2026.html, web/estanteria/2027.html…
 #
-# y escribe esos años en el menú (mi rincón → biblioteca → histórico), en
-# fragmentos/barra-lateral.html.
+# Los años ya no van en el menú: están dentro de la propia estantería, en
+# los botones de arriba (los pinta scripts/paginas/estanteria.js con los
+# mismos años que salen de aquí).
 #
 # QUÉ AÑOS: los que tienen algo con fecha en datos/mi_rincon/estanteria.json
 # («terminado» o, si no hay, «empezado») y, siempre, el de ahora: así el
@@ -21,9 +22,8 @@
 # las del histórico salen iguales.
 #
 # No borra nunca nada: si un año se queda sin cosas, su página se queda
-# (y sigue en el menú mientras sea el de ahora). Después hay que pasar
-# actualizar-cabeceras.py (el menú nuevo en todas las páginas, y las
-# cabeceras de las páginas nuevas); el editor y generadores ya lo hacen.
+# Después hay que pasar actualizar-cabeceras.py (las cabeceras de las
+# páginas nuevas); el editor y generadores ya lo hacen.
 #
 #     python herramientas/3-generadores/generar-estanteria.py
 #     python herramientas/3-generadores/generar-estanteria.py --probar
@@ -37,8 +37,6 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 DATOS = RAIZ / "datos" / "mi_rincon" / "estanteria.json"
 PAGINA = RAIZ / "web" / "estanteria" / "estanteria.html"
-MENU = RAIZ / "fragmentos" / "barra-lateral.html"
-MARCA_MENU = "data-estanteria-anyos"
 
 
 def anyos_con_cosas():
@@ -79,27 +77,6 @@ def pagina_del_anyo(base, anyo):
     return texto
 
 
-def poner_en_el_menu(anyos, probar):
-    texto = MENU.read_text(encoding="utf-8")
-    marca = texto.find(MARCA_MENU)
-    if marca == -1:
-        print("  No encuentro el histórico de la estantería en el menú; lo dejo como está.")
-        return False
-    abre = texto.rfind("<div", 0, marca)
-    cierra = texto.find("</div>", marca)
-    sangria = re.search(r"\n([ \t]*)[^\n]*$", texto[:abre]).group(1)
-    dentro = sangria + "    "
-    nuevo = (f'<div class="submenu" {MARCA_MENU}>\n'
-             + "".join(f'{dentro}<a href="/web/estanteria/{a}.html">{a}</a>\n' for a in anyos)
-             + sangria)
-    completo = texto[:abre] + nuevo + texto[cierra:]
-    if completo == texto:
-        return False
-    if not probar:
-        MENU.write_text(completo, encoding="utf-8", newline="\n")
-    return True
-
-
 def main():
     probar = "--probar" in sys.argv[1:]
     if not PAGINA.is_file():
@@ -118,9 +95,6 @@ def main():
         if not probar:
             destino.write_text(nueva, encoding="utf-8", newline="\n")
         print(f"  {'✓' if antes is None else '~'} {anyo}: {'nueva' if antes is None else 'rehecha'}")
-    if poner_en_el_menu(anyos, probar):
-        print("  ✓ El menú (histórico) con: " + ", ".join(map(str, anyos)))
-        print("    Pasa actualizar-cabeceras.py para que salga en todas las páginas.")
     return 0
 
 

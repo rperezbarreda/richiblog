@@ -62,7 +62,7 @@
     <link rel="stylesheet" href="/ligero/estilos/paginas/en-lo-que-ando.responsive.css?v=4f4bf0ff">
     <link rel="stylesheet" href="/estilos/paquete-cierre.css?v=49ba067b">
     <!-- ==== fin del CSS ==== -->
-    <script src="/ligero/scripts/cargador-scripts.js?v=1a505f79"></script>
+    <script src="/ligero/scripts/cargador-scripts.js?v=c9362506"></script>
     <!-- ==== JS ==== -->
     <script defer src="/scripts/paquete-comun.js?v=b580f489"></script>
     <script defer src="/ligero/scripts/componentes/tareas.js?v=38f87599"></script>
@@ -274,37 +274,25 @@
                 </div>
             </div>
 
-            <div class="nav-group open">
-                <button class="nav-toggle" type="button" aria-expanded="true">
+            <div class="nav-group">
+                <button class="nav-toggle" type="button" aria-expanded="false">
                     <span>mi rincón</span>
-                    <span class="arrow" aria-hidden="true">−</span>
+                    <span class="arrow" aria-hidden="true">+</span>
                 </button>
 
                 <div class="submenu">
                     <a href="/web/sobre_mi/sobre_mi.html">quién soy</a>
                     <a href="/web/santuarios/index_santuarios.html">santuarios</a>
 
-                    <div class="nav-group open">
-                        <button class="nav-toggle" type="button" aria-expanded="true">
+                    <div class="nav-group">
+                        <button class="nav-toggle" type="button" aria-expanded="false">
                             <span>biblioteca</span>
-                            <span class="arrow" aria-hidden="true">−</span>
+                            <span class="arrow" aria-hidden="true">+</span>
                         </button>
 
                         <div class="submenu">
                             <a href="/web/estanteria/estanteria.html">la estantería</a>
-                            <a class="active" href="/web/en_lo_que_ando/en_lo_que_ando.html" aria-current="page">en lo que ando</a>
                             <a href="/web/recomendaciones/recomendaciones.html">recomendaciones</a>
-
-                            <div class="nav-group">
-                                <button class="nav-toggle" type="button" aria-expanded="false">
-                                    <span>histórico</span>
-                                    <span class="arrow" aria-hidden="true">+</span>
-                                </button>
-
-                                <div class="submenu" data-estanteria-anyos>
-                                    <a href="/web/estanteria/2027.html">2027</a>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -373,6 +361,7 @@
                 <em>en lo que ando</em>
             </h1>
 
+            <p class="ando-intro"><a href="/web/estanteria/estanteria.html">← volver a la estantería</a></p>
             <p class="ando-intro" data-ando-intro>Lo que tengo entre manos ahora mismo.</p>
             <p class="ando-fecha" data-ando-fecha hidden></p>
 

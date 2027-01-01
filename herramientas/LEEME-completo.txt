@@ -2487,15 +2487,23 @@
   por meses, tres por página, con la paginación de todas. Pulsar un
   libro lo sube arriba. «+ Añadir» pone uno nuevo, en curso.
 
-  EN EL MENÚ (desde el 01-01-2027) es un apartado propio dentro de mi
-  rincón: mi rincón → biblioteca, con «la estantería» (el año de ahora),
-  «en lo que ando», «recomendaciones» y «histórico», un año por línea.
+  EN EL MENÚ (desde el 01-01-2027): mi rincón → biblioteca, con «la
+  estantería» (el año de ahora) y «recomendaciones». «En lo que ando» y
+  el histórico (un botón por año) están dentro de la propia estantería,
+  en los botones de encima de las baldas; «en lo que ando» tiene un
+  «← volver a la estantería».
+
+  EN PANTALLA GRANDE (desde 1180 px de ancho), «ahora_mismo.log» y
+  «resumen_AAAA.dat» van en una columna a la derecha y las baldas a la
+  izquierda; en el móvil, arriba. El resumen da el total y la nota media
+  y, debajo, una fila por categoría (libros, pelis, juegos…) con cuántas,
+  su media y lo que está en curso.
 
   EL HISTÓRICO lo hace herramientas/3-generadores/generar-estanteria.py:
   una página por año (web/estanteria/2026.html…), copia de
-  estanteria.html con data-estanteria-anyo en la caja, y los años en el
-  menú (fragmentos/barra-lateral.html, data-estanteria-anyos). Los años
-  son los que tienen algo con fecha, más el de ahora. Va con los demás
+  estanteria.html con data-estanteria-anyo en la caja. Los botones de
+  los años los pinta el propio JS con los mismos años: los que tienen
+  algo con fecha, más el de ahora. Va con los demás
   generadores y el editor lo pasa solo al guardar la estantería; a mano,
   después hay que pasar actualizar-cabeceras.py.
 
@@ -2507,9 +2515,17 @@
       se escribe en en-lo-que-ando.json ni con en-lo-que-ando.py.
     · Las recomendaciones: lo que lleva «recomendado»: true (en el
       editor, «Lo recomiendo») sale también allí, en la ventanita de su
-      tipo y con la reseña como texto (scripts/paginas/recomendaciones.js).
+      tipo y con la reseña como texto.
       Si ya está escrito a mano en recomendaciones.json con el mismo
       título, no se repite.
+
+  LAS RECOMENDACIONES TAMBIÉN SON BALDAS (desde el 01-01-2027): la
+  página web/recomendaciones/ la pinta scripts/paginas/estanteria.js con
+  data-estanteria-modo="recomendaciones": una balda por categoría de
+  recomendaciones.json (libros, series, pelis…), con el mismo mueble, la
+  misma madera y los mismos adornos. Lo «imprescindible», de frente; lo
+  demás, de canto con el lomo sacado de su portada. La ficha dice «Por
+  qué lo recomiendo». recomendaciones.json se sigue rellenando igual.
 
   LO MÁS CÓMODO ES EL EDITOR (mi rincón → Estantería). A mano:
 

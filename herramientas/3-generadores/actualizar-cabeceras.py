@@ -379,16 +379,9 @@ def hojas_de(ruta):
     elif es_changelog:
         # Igual que accesibilidad: marcos propios, nada de portada.css.
         hojas.append("/estilos/paginas/changelog.css")
-    elif es_recomendaciones:
-        # Igual que accesibilidad o el changelog: marcos propios, nada
-        # de portada.css. Y el filtro de categorías, el mismo que el
-        # portfolio de rol y el listado de relatos.
-        hojas += [
-            "/estilos/paginas/recomendaciones.css",
-            "/estilos/componentes/filtros.css",
-            "/estilos/componentes/filtros.responsive.css",
-        ]
-    elif es_estanteria:
+    elif es_estanteria or es_recomendaciones:
+        # Las recomendaciones también son baldas: las pinta
+        # scripts/paginas/estanteria.js (data-estanteria-modo).
         hojas += [
             "/estilos/paginas/estanteria.css",
             "/estilos/componentes/ventana-modal.css",
@@ -715,15 +708,7 @@ def scripts_de(ruta):
         js.append("/scripts/componentes/filtros.js")
     elif es_changelog:
         js.append("/scripts/paginas/changelog.js")
-    elif es_recomendaciones:
-        # Antes que recomendaciones.js: así el filtro ya está escuchando
-        # cuando la página termina de pintar las ventanitas y avisa de
-        # que hay categorías que contar.
-        js += [
-            "/scripts/componentes/filtros.js",
-            "/scripts/paginas/recomendaciones.js",
-        ]
-    elif es_estanteria:
+    elif es_estanteria or es_recomendaciones:
         # ventana-modal.js antes: es quien abre la ficha de cada cosa.
         js += [
             "/scripts/componentes/ventana-modal.js",
