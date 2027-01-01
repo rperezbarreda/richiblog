@@ -2422,6 +2422,18 @@
   No es lo mismo que las recomendaciones: aquí va TODO, lo bueno y lo
   malo; lo que de verdad recomiendo sigue en su página.
 
+  LAS BALDAS (desde el 01-01-2027), como una estantería de verdad: la
+  mayoría de canto (el lomo, con el título en vertical; con portada, la
+  portada de fondo), algunos de frente (los que tienen portada y son de
+  4,5 o más o los recomiendo) y los «tumbados» en montones. «como»
+  manda si está puesto. Entre medias, adornos: los de "adornos" del JSON
+  ({imagen, alt, alto}; en el editor, «Los adornos de las baldas», que
+  guarda los gifs animados como WebP animado en
+  imagenes/estanteria/adornos/) o, si no hay, cuatro dibujos de serie en
+  SVG con los colores del tema (una planta, un d20, una vela y un gato).
+  Con «menos movimiento» pedido, los gifs se quedan quietos. El ancho y
+  el alto de cada lomo salen de su título: no bailan al recargar.
+
   EN EL MENÚ (desde el 01-01-2027) es un apartado propio dentro de mi
   rincón: mi rincón → estantería, con «la estantería» (el año de ahora),
   «en lo que ando», «recomendaciones» y «histórico», un año por línea.
@@ -2469,7 +2481,9 @@
                   "enlaceTexto": "en Goodreads",
                   "idioma": "en",           (solo si el título no está
                                              en español)
-                  "recomendado": true       (sale también en recomendaciones)
+                  "recomendado": true,      (sale también en recomendaciones)
+                  "como": "lomo"            (lomo, portada o tumbado; vacío:
+                                             lo decide la página)
               }
           ]
       }

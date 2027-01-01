@@ -9,11 +9,10 @@
         gap: 22px;
     }
 
-    /* Tres portadas por fila en un móvil normal: más pequeñas que eso ya
-       no se distingue nada. */
-    .est-rejilla {
-        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-        gap: 18px 12px;
+    /* La repisa, más baja: caben más libros por fila. */
+    .est-repisa {
+        --alto-balda: 150px;
+        padding: 0 8px 14px;
     }
 
     .est-numeros-lista {

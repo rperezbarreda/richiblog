@@ -117,6 +117,16 @@ SITIOS = {
         "lado": 800,
         "cuadrada": False,
     },
+    # Los adornos que van entre los libros (plantas, figuritas, gifs):
+    # con fondo transparente si lo traen, y si es un GIF animado, se mueve.
+    "estanteria-adornos": {
+        "que": "un adorno para la estantería (una imagen o un gif)",
+        "carpeta": "imagenes/estanteria/adornos",
+        "sufijo": "",
+        "lado": 400,
+        "cuadrada": False,
+        "animada": True,
+    },
     "santuarios": {
         "que": "una foto de un santuario",
         "carpeta": "imagenes/santuarios/{santuario}",
@@ -337,7 +347,7 @@ def sin_pisar(carpeta, nombre):
 # TRAERLA
 # =========================================
 
-def traer(origen, carpeta_rel, nombre, lado=1600, cuadrada=False, probar=False):
+def traer(origen, carpeta_rel, nombre, lado=1600, cuadrada=False, probar=False, animada=False):
     """Copia la imagen de 'origen' dentro del sitio, convertida y al
     tamaño que toque.
 
@@ -349,6 +359,9 @@ def traer(origen, carpeta_rel, nombre, lado=1600, cuadrada=False, probar=False):
         lado        lo que puede medir el lado más largo. Solo se encoge:
                     nunca se agranda una imagen pequeña.
         cuadrada    True para recortar a cuadrado (tokens)
+        animada     True para que un GIF animado siga moviéndose: sale un
+                    WebP animado (los adornos de la estantería). Si no,
+                    se queda el primer fotograma.
 
     Devuelve (ruta_para_el_json, aviso) o (None, por_qué_no)."""
     fuente = resolver(origen)
@@ -374,6 +387,10 @@ def traer(origen, carpeta_rel, nombre, lado=1600, cuadrada=False, probar=False):
 
     aviso = ""
     with Image.open(fuente) as img:
+        if animada and getattr(img, "n_frames", 1) > 1:
+            guardar_animada(img, destino, lado)
+            antes, despues = fuente.stat().st_size, destino.stat().st_size
+            return ruta_json, f"animada, {img.n_frames} fotogramas; {antes // 1024} KB → {despues // 1024} KB"
         if getattr(img, "n_frames", 1) > 1 and img.format == "GIF":
             # Un GIF animado aquí sería un token que se mueve. No es lo
             # que se espera de un retrato, pero tampoco hay que decidirlo
@@ -409,6 +426,22 @@ def traer(origen, carpeta_rel, nombre, lado=1600, cuadrada=False, probar=False):
         cuanto += " (ha engordado: ya venía bien comprimida)"
     aviso = (aviso + "; " if aviso else "") + cuanto
     return ruta_json, aviso
+
+
+def guardar_animada(img, destino, lado):
+    """Un GIF (o WebP) animado a WebP animado, fotograma a fotograma, cada
+    uno encogido a 'lado' si hace falta y con su duración."""
+    from PIL import ImageSequence
+    Image, _ = pillow()
+    fotogramas, duraciones = [], []
+    for f in ImageSequence.Iterator(img):
+        cuadro = f.convert("RGBA")
+        if max(cuadro.size) > lado:
+            cuadro.thumbnail((lado, lado), Image.LANCZOS)
+        fotogramas.append(cuadro)
+        duraciones.append(f.info.get("duration", img.info.get("duration", 100)) or 100)
+    fotogramas[0].save(destino, "WEBP", save_all=True, append_images=fotogramas[1:], duration=duraciones,
+                       loop=0, quality=CALIDAD, method=6)
 
 
 def copiar_tal_cual(origen, carpeta_rel, nombre, probar=False):

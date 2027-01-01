@@ -1159,7 +1159,8 @@ def subir_imagen(peticion):
                 return {"error": "Es demasiado grande (más de 40 MB)."}
             temporal = _temporal(crudo, Path(str(peticion.get("archivo") or "imagen.png")).suffix.lower() or ".png")
             ruta = str(temporal)
-        hecha, aviso = img.traer(ruta, carpeta, nombre, lado=ajustes["lado"], cuadrada=ajustes["cuadrada"])
+        hecha, aviso = img.traer(ruta, carpeta, nombre, lado=ajustes["lado"], cuadrada=ajustes["cuadrada"],
+                                 animada=ajustes.get("animada", False))
     finally:
         if temporal:
             try:
@@ -1854,6 +1855,10 @@ def colecciones():
                            ayuda="Vacía: sin estrellas (lo que está a medias o pendiente)."),
                          C("recomendado", "Lo recomiendo", "si-no", vacio="quitar",
                            ayuda="Sale también en la página de recomendaciones, con lo que cuentas."),
+                         C("como", "Cómo está en la balda", "elegir", vacio="quitar",
+                           opciones=[["lomo", "de canto (se ve el lomo)"], ["portada", "de frente (se ve la portada)"],
+                                     ["tumbado", "tumbado, en un montón"]],
+                           ayuda="Vacío: de frente si tiene portada y es de 4,5 o más o lo recomiendas; si no, de canto."),
                          C("progreso", "Por dónde vas (%)", "numero", minimo=0, maximo=100, vacio="nulo",
                            ayuda="Para lo que está en curso. Vacío: sin barra."),
                          C("resena", "Lo que cuento", "largo", grande=True, vacio="quitar",
@@ -1864,6 +1869,15 @@ def colecciones():
                          C("enlaceTexto", "Texto del enlace", vacio="quitar", ayuda="«en Goodreads», «en Steam»…"),
                          C("idioma", "Idioma del título", vacio="quitar",
                            ayuda="Solo si el título no está en español: «en», «ja»… (para el lector de pantalla)."),
+                     ]},
+                    {"id": "adornos", "camino": ["adornos"], "titulo": "Los adornos de las baldas",
+                     "nombre_de": "alt", "detalle": ["alto"], "campos": [
+                         C("imagen", "Imagen o gif", "imagen", sitio="estanteria-adornos", obligatorio=True,
+                           ayuda="Mejor con fondo transparente (PNG o GIF). Los gifs animados siguen moviéndose."),
+                         C("alt", "Qué es", vacio="quitar",
+                           ayuda="Vacío: el lector de pantalla se lo salta (es adorno). Escríbelo solo si importa."),
+                         C("alto", "Cuánto ocupa de la balda (%)", "numero", minimo=15, maximo=100, vacio="quitar",
+                           ayuda="Vacío: 45%. Un libro de pie es de 76 a 100."),
                      ]}]},
         {"id": "en-lo-que-ando", "apartado": "rincon", "corto": "Lo que escribo y los pendientes.", "titulo": "En lo que ando",
          "ayuda": "Lo que pone la página «en lo que ando». Lo que estoy leyendo, viendo y jugando sale solo de lo"

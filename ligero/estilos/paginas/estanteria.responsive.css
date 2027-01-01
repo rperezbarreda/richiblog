@@ -8,9 +8,9 @@
     .estanteria {
         gap: 22px;
     }
-    .est-rejilla {
-        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-        gap: 18px 12px;
+    .est-repisa {
+        --alto-balda: 150px;
+        padding: 0 8px 14px;
     }
     .est-numeros-lista {
         grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));

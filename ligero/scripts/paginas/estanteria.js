@@ -22,6 +22,7 @@ const EST = {
     tipo: "",
     busca: "",
     caja: null,
+    adornos: [],
 };
 initializeEstanteria();
 async function initializeEstanteria() {
@@ -43,6 +44,8 @@ async function initializeEstanteria() {
         EST.cosas = lista
             .filter((cosa) => cosa && (cosa.titulo || "").toString().trim())
             .map(prepararCosaEst);
+        EST.adornos = ((datos && datos.adornos) || [])
+            .filter((a) => a && rutaDeImagenEst(a.imagen));
     } catch (error) {
         EST.caja.innerHTML =
             '<p class="entries-error">No se ha podido cargar la estantería ahora mismo.</p>';
@@ -197,16 +200,148 @@ function pintarEst() {
         }
     }
     baldas.innerHTML = grupos.map(baldaDeEst).join("");
+    quietosSiHaceFaltaEst(baldas);
 }
-function baldaDeEst(g) {
+function baldaDeEst(g, numero) {
     return (
         '<section class="est-balda">' +
         (g.nombre ? `<h2 class="est-balda-titulo">${escapeEst(g.nombre)}` +
             ` <span class="est-balda-cuantas">${g.cosas.length}</span></h2>` : "") +
-        `<ul class="est-rejilla">${g.cosas.map(tarjetaDeEst).join("")}</ul>` +
+        `<ul class="est-repisa">${repisaDeEst(g.cosas, numero || 0)}</ul>` +
         "</section>"
     );
 }
+function comoEstaEst(c) {
+    const pedido = (c.original.como || "").toString().trim();
+    if (["lomo", "portada", "tumbado"].includes(pedido)) {
+        return pedido;
+    }
+    const tienePortada = Boolean(rutaDeImagenEst(c.original.portada));
+    return tienePortada && (c.nota >= 4.5 || c.original.recomendado) ? "portada" : "lomo";
+}
+function huellaEst(texto) {
+    let h = 2166136261;
+    for (const letra of String(texto)) {
+        h = Math.imul(h ^ letra.charCodeAt(0), 16777619);
+    }
+    return Math.abs(h);
+}
+function repisaDeEst(cosas, numero) {
+    const trozos = [];
+    let monton = [];
+    const soltarMonton = () => {
+        if (monton.length) {
+            trozos.push('<li class="est-hueco est-hueco-monton"><ul class="est-monton">' +
+                monton.map(tumbadoDeEst).join("") + "</ul></li>");
+            monton = [];
+        }
+    };
+    cosas.forEach((c, i) => {
+        const como = comoEstaEst(c);
+        if (como === "tumbado") {
+            monton.push(c);
+            return;
+        }
+        soltarMonton();
+        trozos.push(como === "portada" ? deFrenteDeEst(c) : lomoDeEst(c));
+        if (i % 5 === 3 || (i === cosas.length - 1 && cosas.length >= 7)) {
+            trozos.push(adornoDeEst(numero * 7 + i));
+        }
+    });
+    soltarMonton();
+    return trozos.join("");
+}
+function nombreParaLeerEst(c) {
+    return [
+        c.titulo + (c.de ? ", de " + c.de : ""),
+        c.nota ? String(c.nota).replace(".", ",") + " de 5 estrellas" : "",
+        c.estado === "terminado" ? "" : c.estado,
+        c.original.recomendado ? "lo recomiendo" : "",
+    ].filter(Boolean).join(". ");
+}
+function fondoSeguroEst(ruta) {
+    return /^\/[\w./-]+$/.test(ruta) ? ruta : "";
+}
+function lomoDeEst(c) {
+    const h = huellaEst(c.titulo + c.de);
+    const ancho = 28 + (h % 19);
+    const alto = 76 + ((h >> 5) % 25);
+    const tono = (h >> 10) % 4;
+    const adorno = (h >> 13) % 3;
+    const fondo = fondoSeguroEst(rutaDeImagenEst(c.original.portada));
+    const estilo = `width:${ancho}px;height:${alto}%` +
+        (fondo ? `;background-image:url('${escapeEst(fondo)}')` : "");
+    return (
+        '<li class="est-hueco">' +
+        `<button class="est-libro est-lomo-libro est-tono-${tono} est-dibujo-${adorno}${fondo ? " con-portada" : ""}"` +
+        ` type="button" data-est-ficha="${c.indice}" style="${estilo}"` +
+        ` aria-label="${escapeEst(nombreParaLeerEst(c))}" title="${escapeEst(c.titulo)}">` +
+        (c.estado === "en curso" ? '<span class="est-cinta" aria-hidden="true"></span>' : "") +
+        `<span class="est-lomo-texto" aria-hidden="true"${idiomaDeEst(c)}>${escapeEst(c.titulo)}</span>` +
+        (c.original.recomendado ? '<span class="est-lomo-reco" aria-hidden="true">♥</span>' : "") +
+        "</button></li>"
+    );
+}
+function deFrenteDeEst(c) {
+    const h = huellaEst(c.titulo);
+    const alto = 84 + (h % 17);
+    return (
+        '<li class="est-hueco">' +
+        `<button class="est-libro est-de-frente" type="button" data-est-ficha="${c.indice}"` +
+        ` style="height:${alto}%" aria-label="${escapeEst(nombreParaLeerEst(c))}" title="${escapeEst(c.titulo)}">` +
+        portadaDeEst(c, "est-de-frente-portada") +
+        (c.estado === "en curso" ? '<span class="est-cinta" aria-hidden="true"></span>' : "") +
+        "</button></li>"
+    );
+}
+function tumbadoDeEst(c) {
+    const h = huellaEst(c.titulo + "tumbado");
+    return (
+        "<li>" +
+        `<button class="est-libro est-tumbado est-tono-${h % 4}" type="button" data-est-ficha="${c.indice}"` +
+        ` style="width:${92 + (h % 38)}px;height:${20 + ((h >> 6) % 9)}px"` +
+        ` aria-label="${escapeEst(nombreParaLeerEst(c))}" title="${escapeEst(c.titulo)}">` +
+        `<span class="est-tumbado-texto" aria-hidden="true">${escapeEst(c.titulo)}</span>` +
+        "</button></li>"
+    );
+}
+function adornoDeEst(n) {
+    if (EST.adornos.length) {
+        const a = EST.adornos[n % EST.adornos.length];
+        const alto = Math.max(15, Math.min(100, parseInt(a.alto, 10) || 45));
+        const alt = (a.alt || "").toString().trim();
+        return (
+            `<li class="est-hueco est-hueco-adorno"${alt ? "" : ' aria-hidden="true"'}>` +
+            `<img class="est-adorno" src="${escapeEst(rutaDeImagenEst(a.imagen))}" alt="${escapeEst(alt)}"` +
+            ` style="height:${alto}%" loading="lazy" decoding="async" data-est-adorno>` +
+            "</li>"
+        );
+    }
+    const dibujo = EST_ADORNOS_DE_SERIE[n % EST_ADORNOS_DE_SERIE.length];
+    return `<li class="est-hueco est-hueco-adorno" aria-hidden="true">${dibujo}</li>`;
+}
+const EST_ADORNOS_DE_SERIE = [
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 60 90" style="height:46%">' +
+    '<path d="M30 52 C30 38 18 30 8 30 C10 42 20 50 30 52Z" fill="currentColor" opacity=".55"/>' +
+    '<path d="M30 52 C30 34 40 22 54 20 C52 36 42 48 30 52Z" fill="currentColor" opacity=".75"/>' +
+    '<path d="M30 54 C27 36 30 18 33 6 C38 22 36 40 30 54Z" fill="currentColor"/>' +
+    '<path d="M14 56 H46 L41 88 H19 Z" fill="var(--purple)" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M12 54 H48 V60 H12 Z" fill="currentColor"/></svg>',
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 60 60" style="height:26%">' +
+    '<path d="M30 3 L55 17 L55 43 L30 57 L5 43 L5 17 Z" fill="var(--purple)" stroke="currentColor" stroke-width="2.5"/>' +
+    '<path d="M30 3 L44 38 L16 38 Z M5 17 L16 38 M55 17 L44 38 M16 38 L30 57 L44 38 M5 43 L16 38 M55 43 L44 38"' +
+    ' fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<text x="30" y="32" text-anchor="middle" font-size="11" font-family="serif" fill="currentColor">20</text></svg>',
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 40 90" style="height:40%">' +
+    '<path d="M20 4 C26 14 27 20 20 26 C13 20 14 14 20 4Z" fill="currentColor"/>' +
+    '<path d="M20 26 V32" stroke="currentColor" stroke-width="2"/>' +
+    '<rect x="11" y="32" width="18" height="50" rx="3" fill="var(--purple)" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M6 82 H34 V88 H6 Z" fill="currentColor"/></svg>',
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 60 80" style="height:36%">' +
+    '<path d="M14 80 C8 60 12 40 20 30 L16 10 L26 22 C28 21 32 21 34 22 L44 10 L40 30' +
+    ' C48 40 52 60 46 80 Z" fill="currentColor"/>' +
+    '<path d="M46 76 C58 72 58 56 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+];
 function ordenarEst(lista) {
     return lista.slice().sort((a, b) => {
         if (!a.fecha !== !b.fecha) {
@@ -215,25 +350,6 @@ function ordenarEst(lista) {
         const dif = (b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0);
         return dif || a.indice - b.indice;
     });
-}
-function tarjetaDeEst(c) {
-    const etiqueta = c.estado === "terminado"
-        ? ""
-        : `<span class="est-estado${c.estado === "en curso" ? " est-estado-en-curso" : ""}">${escapeEst(c.estado)}</span>`;
-    return (
-        '<li class="est-tarjeta">' +
-        `<button class="est-tarjeta-boton" type="button" data-est-ficha="${c.indice}">` +
-        portadaDeEst(c, "est-portada") +
-        `<span class="est-titulo"${idiomaDeEst(c)}>${escapeEst(c.titulo)}</span>` +
-        (c.de ? `<span class="est-de">${escapeEst(c.de)}</span>` : "") +
-        '<span class="est-pie">' +
-        (c.nota ? estrellasDeEst(c.nota) : "") +
-        etiqueta +
-        (c.original.recomendado ? '<span class="est-reco"><span aria-hidden="true">♥</span> lo recomiendo</span>' : "") +
-        "</span>" +
-        "</button>" +
-        "</li>"
-    );
 }
 function portadaDeEst(c, clase) {
     const ruta = rutaDeImagenEst(c.original.portada);
@@ -353,6 +469,36 @@ function enlaceDeEst(cosa) {
         (fuera ? '<span class="visually-hidden"> (se abre en otra pestaña)</span>' : "") +
         ' <span aria-hidden="true">→</span></a></p>'
     );
+}
+function quietosSiHaceFaltaEst(caja) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+    caja.querySelectorAll("img[data-est-adorno]").forEach((img) => {
+        const congelar = () => {
+            try {
+                const lienzo = document.createElement("canvas");
+                lienzo.width = img.naturalWidth;
+                lienzo.height = img.naturalHeight;
+                lienzo.getContext("2d").drawImage(img, 0, 0);
+                lienzo.className = img.className;
+                lienzo.style.height = img.style.height;
+                if (img.alt) {
+                    lienzo.setAttribute("role", "img");
+                    lienzo.setAttribute("aria-label", img.alt);
+                }
+                img.replaceWith(lienzo);
+            } catch (error) {
+                img.hidden = true;
+            }
+        };
+        if (img.complete && img.naturalWidth) {
+            congelar();
+        } else {
+            img.loading = "eager";
+            img.addEventListener("load", congelar, { once: true });
+        }
+    });
 }
 function tipoDeEst(clave) {
     return EST_TIPOS.find((t) => t[0] === clave) || EST_TIPOS[0];

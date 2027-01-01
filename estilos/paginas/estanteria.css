@@ -364,55 +364,265 @@
     font-style: normal;
 }
 
-.est-rejilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 24px 18px;
+/* ==== LA REPISA ====
+   Los libros de pie sobre la tabla, como en una estantería de verdad
+   (scripts/paginas/estanteria.js, repisaDeEst). Cada hueco mide lo mismo
+   de alto (--alto-balda), así que todas las filas miden igual y la tabla
+   de cada fila se puede pintar con un solo fondo que se repite: el
+   hueco de la balda, una raya del color del tema y la madera. */
+.est-repisa {
+    --alto-balda: 210px;
+    --hueco-filas: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--hueco-filas) 6px;
+    margin: 0;
+    padding: 0 14px 14px;
+    list-style: none;
+    background-image: repeating-linear-gradient(to bottom,
+        transparent 0,
+        transparent var(--alto-balda),
+        var(--yellow) var(--alto-balda),
+        var(--yellow) calc(var(--alto-balda) + 3px),
+        var(--purple-lighter) calc(var(--alto-balda) + 3px),
+        var(--purple-lighter) calc(var(--alto-balda) + 14px),
+        transparent calc(var(--alto-balda) + 14px),
+        transparent calc(var(--alto-balda) + var(--hueco-filas)));
+}
+
+.est-hueco {
+    height: var(--alto-balda);
+    display: flex;
+    align-items: flex-end;
+}
+
+/* Lo que tienen todos los libros: son botones (abren la ficha). */
+.est-libro {
+    position: relative;
+    padding: 0;
+    border: var(--grosor) solid var(--yellow);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.est-libro:hover {
+    transform: translateY(-6px);
+}
+
+.est-libro:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    transform: translateY(-6px);
+}
+
+/* DE CANTO: el lomo, con el título de arriba abajo. */
+.est-lomo-libro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 3px 3px 1px 1px;
+    box-shadow: var(--sombra);
+}
+
+.est-lomo-texto {
+    max-height: calc(100% - 34px);
+    overflow: hidden;
+    writing-mode: vertical-rl;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--fuente-titular);
+    font-size: 0.8125rem;
+    font-style: italic;
+    line-height: 1;
+}
+
+/* Cuatro vestidos de lomo, todos con los colores del tema. */
+.est-tono-0 {
+    background-color: var(--yellow);
+    color: var(--yellow-contrast);
+}
+
+.est-tono-1 {
+    background-color: var(--purple);
+    color: var(--yellow);
+}
+
+.est-tono-2 {
+    background-color: var(--purple-lighter);
+    color: var(--white);
+}
+
+.est-tono-3 {
+    background-color: var(--purple);
+    color: var(--white);
+    border-style: double;
+    border-width: 3px;
+}
+
+/* Y tres dibujos: dos rayas arriba y abajo, una banda o nada. */
+.est-dibujo-0::before,
+.est-dibujo-0::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 0;
+    border-top: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    padding-top: 3px;
+    opacity: 0.7;
+}
+
+.est-dibujo-0::before {
+    top: 8px;
+}
+
+.est-dibujo-0::after {
+    bottom: 8px;
+}
+
+.est-dibujo-1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14%;
+    height: 10px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+/* Con portada: la portada de fondo y el título en una etiqueta. */
+.est-lomo-libro.con-portada {
+    background-position: center;
+    background-size: cover;
+}
+
+.est-lomo-libro.con-portada::before,
+.est-lomo-libro.con-portada::after {
+    display: none;
+}
+
+.con-portada .est-lomo-texto {
+    padding: 6px 3px;
+    background: var(--purple);
+    color: var(--yellow);
+    border-radius: 2px;
+}
+
+/* La cinta de lo que estoy leyendo, asomando por arriba. */
+.est-cinta {
+    position: absolute;
+    top: -1px;
+    right: 18%;
+    width: 8px;
+    height: 26px;
+    background: var(--yellow);
+    border: var(--grosor) solid var(--purple);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.est-lomo-reco {
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+/* DE FRENTE: la portada entera. */
+.est-de-frente {
+    aspect-ratio: 2 / 3;
+    overflow: visible;
+    border: 0;
+    background: none;
+}
+
+.est-de-frente-portada {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px 5px 5px 2px;
+    box-shadow: var(--sombra);
+}
+
+.est-de-frente .est-cinta {
+    top: 0;
+}
+
+/* TUMBADOS: en un montón, uno encima de otro. */
+.est-monton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.est-tarjeta-boton {
-    width: 100%;
+.est-monton > li {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 0;
-    background: none;
-    border: 0;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
 }
 
-.est-portada {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    border: var(--grosor) solid var(--border);
-    border-radius: var(--radio);
+.est-tumbado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 1px;
     box-shadow: var(--sombra);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.est-tarjeta-boton:hover .est-portada {
-    transform: translateY(-3px);
-    box-shadow: var(--sombra-alta);
+.est-monton > li:nth-child(even) .est-tumbado {
+    margin-left: 10px;
 }
 
-.est-tarjeta-boton:focus-visible {
-    outline: none;
+.est-tumbado-texto {
+    padding: 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--fuente-titular);
+    font-size: 0.6875rem;
+    font-style: italic;
 }
 
-.est-tarjeta-boton:focus-visible .est-portada {
-    outline: 3px solid var(--yellow);
-    outline-offset: 3px;
+.est-tumbado:hover,
+.est-tumbado:focus-visible {
+    transform: translateX(6px);
 }
 
-.est-tarjeta-boton:focus-visible .est-titulo {
-    text-decoration: underline;
+/* LOS ADORNOS: entre los libros, de adorno y nada más. */
+.est-hueco-adorno {
+    padding: 0 6px;
+    color: var(--yellow);
+}
+
+.est-adorno {
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+}
+
+.est-adorno-serie {
+    overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .est-libro {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .est-libro {
+        border: 2px solid CanvasText;
+    }
 }
 
 /* Sin portada: un lomo con el dibujo de lo que es y el título. */
@@ -462,50 +672,6 @@
     font-size: 3rem;
 }
 
-.est-titulo {
-    color: var(--white);
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.35;
-}
-
-.est-de {
-    color: var(--muted);
-    font-family: var(--fuente-mono);
-    font-size: 0.6875rem;
-    line-height: 1.4;
-}
-
-.est-pie {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-}
-
-.est-pie:empty {
-    display: none;
-}
-
-.est-estado {
-    padding: 1px 8px;
-    border: var(--grosor) solid var(--muted);
-    border-radius: 999px;
-    color: var(--muted);
-    font-family: var(--fuente-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-
-/* La marca de lo que recomiendo (sale también en recomendaciones). */
-.est-reco {
-    color: var(--yellow);
-    font-family: var(--fuente-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.5px;
-}
-
 .est-ficha-reco {
     color: var(--white);
     font-size: 0.875rem;
@@ -515,10 +681,6 @@
     color: var(--yellow);
 }
 
-.est-estado-en-curso {
-    border-color: var(--yellow);
-    color: var(--yellow);
-}
 
 /* ==== LAS ESTRELLAS ====
    Cinco vacías y encima cinco llenas, recortadas al ancho que toque
