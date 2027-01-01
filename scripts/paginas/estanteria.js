@@ -45,7 +45,7 @@
 // Y APARTE DE LAS COSAS, "adornos": [{imagen, alt, alto}], lo que va
 // entre los libros (una planta, una figurita, un gif). alto es cuánto
 // ocupa de la balda, en %. Sin ninguno, salen los adornos de serie
-// (dibujos sencillos en SVG, con los colores del tema).
+// (dibujos sencillos en SVG: velas, un tintero, un reloj de arena…).
 //
 // OJO CON LOS NOMBRES: todos los scripts comparten el mismo ámbito
 // global, de ahí que todo lo de aquí empiece por «est».
@@ -388,7 +388,7 @@ function lomoDeEst(c) {
     const h = huellaEst(c.titulo + c.de);
     const ancho = 28 + (h % 19);          // 28-46 px
     const alto = 76 + ((h >> 5) % 25);    // 76-100 % de la balda
-    const tono = (h >> 10) % 4;           // cuatro vestidos
+    const tono = (h >> 10) % 6;           // seis pieles
     const adorno = (h >> 13) % 3;         // y tres dibujos de lomo
     const apoyado = (h >> 17) % 9 === 0;  // uno de cada nueve, inclinado
     const fondo = fondoSeguroEst(rutaDeImagenEst(c.original.portada));
@@ -424,7 +424,7 @@ function tumbadoDeEst(c) {
     const h = huellaEst(c.titulo + "tumbado");
     return (
         "<li>" +
-        `<button class="est-libro est-tumbado est-tono-${h % 4}" type="button" data-est-ficha="${c.indice}"` +
+        `<button class="est-libro est-tumbado est-tono-${h % 6}" type="button" data-est-ficha="${c.indice}"` +
         ` style="width:${92 + (h % 38)}px;height:${20 + ((h >> 6) % 9)}px"` +
         ` aria-label="${escapeEst(nombreParaLeerEst(c))}" title="${escapeEst(c.titulo)}">` +
         `<span class="est-tumbado-texto" aria-hidden="true">${escapeEst(c.titulo)}</span>` +
@@ -450,33 +450,40 @@ function adornoDeEst(n) {
     return `<li class="est-hueco est-hueco-adorno" aria-hidden="true">${dibujo}</li>`;
 }
 
-// Dibujos sencillos, hechos aquí, con los colores del tema
-// (currentColor es el amarillo del tema; el fondo, el morado).
+// Dibujos sencillos, hechos aquí, de librería antigua: con los colores
+// del mueble (el oro, la cera, la llama), que son variables de la hoja.
 const EST_ADORNOS_DE_SERIE = [
-    // Una planta en su maceta.
-    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 60 90" style="height:46%">' +
-    '<path d="M30 52 C30 38 18 30 8 30 C10 42 20 50 30 52Z" fill="currentColor" opacity=".55"/>' +
-    '<path d="M30 52 C30 34 40 22 54 20 C52 36 42 48 30 52Z" fill="currentColor" opacity=".75"/>' +
-    '<path d="M30 54 C27 36 30 18 33 6 C38 22 36 40 30 54Z" fill="currentColor"/>' +
-    '<path d="M14 56 H46 L41 88 H19 Z" fill="var(--purple)" stroke="currentColor" stroke-width="2"/>' +
-    '<path d="M12 54 H48 V60 H12 Z" fill="currentColor"/></svg>',
-    // Un d20.
-    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 60 60" style="height:26%">' +
-    '<path d="M30 3 L55 17 L55 43 L30 57 L5 43 L5 17 Z" fill="var(--purple)" stroke="currentColor" stroke-width="2.5"/>' +
-    '<path d="M30 3 L44 38 L16 38 Z M5 17 L16 38 M55 17 L44 38 M16 38 L30 57 L44 38 M5 43 L16 38 M55 43 L44 38"' +
-    ' fill="none" stroke="currentColor" stroke-width="2"/>' +
-    '<text x="30" y="32" text-anchor="middle" font-size="11" font-family="serif" fill="currentColor">20</text></svg>',
-    // Una vela.
-    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 40 90" style="height:40%">' +
-    '<path d="M20 4 C26 14 27 20 20 26 C13 20 14 14 20 4Z" fill="currentColor"/>' +
-    '<path d="M20 26 V32" stroke="currentColor" stroke-width="2"/>' +
-    '<rect x="11" y="32" width="18" height="50" rx="3" fill="var(--purple)" stroke="currentColor" stroke-width="2"/>' +
-    '<path d="M6 82 H34 V88 H6 Z" fill="currentColor"/></svg>',
-    // Un gato sentado, de espaldas.
-    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 60 80" style="height:36%">' +
-    '<path d="M14 80 C8 60 12 40 20 30 L16 10 L26 22 C28 21 32 21 34 22 L44 10 L40 30' +
-    ' C48 40 52 60 46 80 Z" fill="currentColor"/>' +
-    '<path d="M46 76 C58 72 58 56 50 52" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+    // Dos velas en su palmatoria.
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 70 100" style="height:48%">' +
+    '<ellipse cx="35" cy="26" rx="20" ry="22" fill="var(--llama)" opacity=".12"/>' +
+    '<g class="est-llama"><path d="M24 8 C29 16 29 22 24 26 C19 22 19 16 24 8Z" fill="var(--llama)"/></g>' +
+    '<g class="est-llama"><path d="M46 20 C50 26 50 31 46 34 C42 31 42 26 46 20Z" fill="var(--llama)"/></g>' +
+    '<rect x="18" y="27" width="12" height="58" rx="2" fill="var(--cera)"/>' +
+    '<rect x="40" y="35" width="12" height="50" rx="2" fill="var(--cera)"/>' +
+    '<path d="M8 86 H62 L56 94 H14 Z" fill="var(--oro)"/>' +
+    '<path d="M28 94 H42 V98 H28 Z" fill="var(--oro-oscuro)"/></svg>',
+    // Un tintero con su pluma.
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 70 90" style="height:40%">' +
+    '<path d="M38 70 C44 40 52 18 66 4 C64 24 56 46 42 70 Z" fill="var(--cera)" opacity=".9"/>' +
+    '<path d="M40 70 L62 10" stroke="var(--oro-oscuro)" stroke-width="1.5"/>' +
+    '<path d="M14 58 H46 L50 86 H10 Z" fill="var(--piel-4)" stroke="var(--oro)" stroke-width="2"/>' +
+    '<rect x="20" y="50" width="20" height="9" rx="2" fill="var(--oro)"/></svg>',
+    // Un reloj de arena.
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 50 90" style="height:38%">' +
+    '<rect x="4" y="2" width="42" height="7" rx="2" fill="var(--oro)"/>' +
+    '<rect x="4" y="81" width="42" height="7" rx="2" fill="var(--oro)"/>' +
+    '<path d="M11 9 C11 30 22 38 25 45 C28 38 39 30 39 9 Z M11 81 C11 60 22 52 25 45 C28 52 39 60 39 81 Z"' +
+    ' fill="none" stroke="var(--oro-claro)" stroke-width="2"/>' +
+    '<path d="M15 81 C17 70 22 66 25 64 C28 66 33 70 35 81 Z M19 22 H31 C30 30 27 34 25 38 C23 34 20 30 19 22Z"' +
+    ' fill="var(--oro)"/>' +
+    '<path d="M8 9 V81 M42 9 V81" stroke="var(--oro-oscuro)" stroke-width="3"/></svg>',
+    // Una bola del mundo antigua.
+    '<svg class="est-adorno est-adorno-serie" viewBox="0 0 70 100" style="height:46%">' +
+    '<circle cx="35" cy="40" r="26" fill="var(--piel-1)" stroke="var(--oro)" stroke-width="2"/>' +
+    '<path d="M22 28 C30 24 34 34 42 30 C48 28 50 38 44 44 C38 48 30 44 26 50 C20 46 18 34 22 28Z"' +
+    ' fill="var(--oro-oscuro)" opacity=".8"/>' +
+    '<path d="M9 40 A26 26 0 0 0 61 40" fill="none" stroke="var(--oro)" stroke-width="3"/>' +
+    '<path d="M35 66 V86 M20 90 H50" stroke="var(--oro)" stroke-width="4" stroke-linecap="round"/></svg>',
 ];
 
 // Lo más reciente arriba; lo que no tiene fecha, al final, y entre

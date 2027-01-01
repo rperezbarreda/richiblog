@@ -10,14 +10,17 @@
     }
     .est-repisa {
         --alto-balda: 150px;
-        padding: 16px 16px 16px;
-        box-shadow:
-            inset 6px 0 0 var(--yellow),
-            inset -6px 0 0 var(--yellow),
-            inset 0 14px 18px -14px var(--oscuro),
-            var(--sombra);
-        background-size: calc(100% + 32px) calc(100% + var(--hueco-filas));
-        background-position: -16px 0;
+        --hueco-filas: 28px;
+        --tabla: 12px;
+        padding: 26px 14px 18px;
+        border-width: 10px;
+        border-top-width: 14px;
+        background-size:
+            calc(100% + 28px) calc(100% + var(--hueco-filas)),
+            calc(100% + 28px) calc(100% + var(--hueco-filas)),
+            calc(100% + 28px) calc(100% + 44px),
+            calc(100% + 28px) calc(100% + 44px);
+        background-position: -14px 0, -14px 0, -14px -26px, -14px -26px;
     }
     .est-numeros-lista {
         grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
