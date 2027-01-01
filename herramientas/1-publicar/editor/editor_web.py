@@ -1838,7 +1838,11 @@ def colecciones():
                   " arriba.",
          "archivo": "datos/mi_rincon/estanteria.json", "despues": "estanteria",
          "partes": [{"id": "cosas", "camino": ["cosas"], "titulo": "La estantería", "nombre_de": "titulo",
-                     "detalle": ["tipo", "estado", "terminado"], "nuevas_arriba": True, "campos": [
+                     "detalle": ["tipo", "estado", "terminado"], "nuevas_arriba": True,
+                     # Se pinta como la página: arriba la cosa elegida, con
+                     # su vista y sus casillas; debajo las baldas, por
+                     # páginas (fichas.js, pintarEstanteriaWeb).
+                     "vista": "estanteria", "campos": [
                          C("titulo", "Título", obligatorio=True),
                          C("de", "De quién es", ayuda="El autor, el estudio, quien la dirige…"),
                          C("tipo", "Qué es", "elegir", obligatorio=True,

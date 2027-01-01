@@ -18,7 +18,7 @@
 // sitio y volver a generarlo.
 
 const estadoFichas = { colecciones: [], campanas: [], sitios: [], col: null, id: "", campana: "", elegidas: {},
-    cambiado: false, guardando: false, filtros: {}, grupos: {}, pestanas: {} };
+    cambiado: false, guardando: false, filtros: {}, grupos: {}, pestanas: {}, paginas: {} };
 
 // El emoji de cada colección en su botón grande (solo de adorno: el lector
 // lee el título). Una nueva sin emoji aquí sale con 📋.
@@ -147,6 +147,8 @@ function pintarPartesWeb(enfocar) {
         if (parte.tipo === "objeto") {
             const objeto = col.partes[parte.id];
             parte.campos.forEach((c) => casillaDeFichaWeb(sec, objeto, c, "o-" + parte.id, parte, null));
+        } else if (parte.vista === "estanteria") {
+            pintarEstanteriaWeb(sec, parte);
         } else {
             pintarListaDeFichasWeb(sec, parte);
         }
@@ -1487,4 +1489,323 @@ function mezclarDescripcionesOc(viejo, nuevo) {
     const tiene = new Set(bloques(viejo).map(nombreDe));
     const nuevos = bloques(nuevo).filter((b) => !tiene.has(nombreDe(b)));
     return [String(viejo || "").trim(), ...nuevos].filter(Boolean).join("\n\n");
+}
+
+
+// =========================================
+// LA ESTANTERÍA, COMO SE VE
+// =========================================
+// La colección «estanteria» no sale como una lista: arriba, la cosa
+// elegida en grande (cómo quedará su ficha) con sus casillas al lado; al
+// cambiar algo, la vista cambia al momento. Debajo, las baldas como en la
+// página (por meses, lo último arriba; de canto, de frente o tumbados),
+// unas pocas por página y con la paginación de todas abajo. Pulsar un
+// libro lo pone arriba. Por defecto, el primero.
+
+const BALDAS_POR_PAGINA_WEB = 3;
+const MESES_EST_WEB = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+    "octubre", "noviembre", "diciembre"];
+const TIPOS_EST_WEB = { libro: "📖", "cómic": "💬", serie: "📺", peli: "🎬", anime: "🌸", juego: "🎮", "música": "🎧" };
+
+function fechaEstWeb(texto) {
+    const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(texto || "").trim());
+    return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
+}
+
+function huellaEstWeb(texto) {
+    let h = 2166136261;
+    for (const letra of String(texto)) {
+        h = Math.imul(h ^ letra.charCodeAt(0), 16777619);
+    }
+    return Math.abs(h);
+}
+
+function notaEstWeb(f) {
+    const n = parseFloat(String(f.nota === undefined || f.nota === null ? "" : f.nota).replace(",", "."));
+    return Number.isFinite(n) && n > 0 ? Math.min(5, Math.round(n * 2) / 2) : 0;
+}
+
+function estrellasEstWeb(nota) {
+    return nota ? "★".repeat(Math.floor(nota)) + (nota % 1 ? "½" : "") : "";
+}
+
+function rutaImagenEstWeb(ruta) {
+    const r = String(ruta || "").trim();
+    return /^\/[\w./-]+$/.test(r) ? r : "";
+}
+
+function comoEstaEstWeb(f) {
+    if (["lomo", "portada", "tumbado"].includes(f.como)) {
+        return f.como;
+    }
+    return rutaImagenEstWeb(f.portada) && (notaEstWeb(f) >= 4.5 || f.recomendado) ? "portada" : "lomo";
+}
+
+// Las baldas: por meses (de «terminado», o de «empezado»), lo último
+// arriba, y lo que no tiene fecha al final, como en la página.
+function baldasEstWeb(fichas, filtro) {
+    const lista = fichas.map((f, i) => ({ f, i, fecha: fechaEstWeb(f.terminado) || fechaEstWeb(f.empezado) }))
+        .filter(({ f }) => !filtro || sinTildesWeb(String(f.titulo || "") + " " + String(f.de || "")).includes(filtro));
+    lista.sort((a, b) => {
+        if (!a.fecha !== !b.fecha) {
+            return a.fecha ? -1 : 1;
+        }
+        return ((b.fecha ? b.fecha.getTime() : 0) - (a.fecha ? a.fecha.getTime() : 0)) || a.i - b.i;
+    });
+    const baldas = [];
+    lista.forEach((x) => {
+        const nombre = x.fecha ? MESES_EST_WEB[x.fecha.getMonth()] + " " + x.fecha.getFullYear() : "sin fecha";
+        const ultima = baldas[baldas.length - 1];
+        if (ultima && ultima.nombre === nombre) {
+            ultima.cosas.push(x);
+        } else {
+            baldas.push({ nombre, cosas: [x] });
+        }
+    });
+    return baldas;
+}
+
+function pintarEstanteriaWeb(sec, parte) {
+    const fichas = estadoFichas.col.partes[parte.id];
+    if (estadoFichas.elegidas[parte.id] === undefined && fichas.length) {
+        estadoFichas.elegidas[parte.id] = 0;
+    }
+    const elegida = estadoFichas.elegidas[parte.id];
+    sec.appendChild(crearEditor("p", "ayuda", fichas.length === 1 ? "1 cosa en la estantería."
+        : fichas.length + " cosas en la estantería."));
+
+    // ARRIBA: la elegida, en grande, y sus casillas.
+    const detalle = crearEditor("div", "est-ed-detalle");
+    const vista = crearEditor("div", "est-ed-vista");
+    vista.setAttribute("aria-live", "polite");
+    const casillas = crearEditor("div", "est-ed-casillas");
+    detalle.appendChild(vista);
+    detalle.appendChild(casillas);
+    sec.appendChild(detalle);
+    if (elegida !== undefined && fichas[elegida]) {
+        pintarVistaEstWeb(vista, fichas[elegida]);
+        pintarFichaWeb(casillas, parte, fichas, elegida);
+        // Lo que se escribe se ve al momento, arriba y en su balda.
+        const repintar = () => {
+            pintarVistaEstWeb(vista, fichas[elegida]);
+            const libro = sec.querySelector('[data-est-ed="' + elegida + '"]');
+            if (libro) {
+                libro.replaceWith(libroEstWeb(fichas[elegida], elegida, true, parte));
+            }
+        };
+        casillas.addEventListener("input", repintar);
+        casillas.addEventListener("change", repintar);
+    } else {
+        vista.appendChild(crearEditor("p", "ayuda", "La estantería está vacía: añade la primera cosa."));
+    }
+
+    // LOS MANDOS: buscar y añadir.
+    const mandos = crearEditor("div", "est-ed-mandos");
+    const buscar = crearEditor("div", "campo est-ed-buscar");
+    const etiqueta = crearEditor("label", "", "Buscar en la estantería");
+    etiqueta.htmlFor = "est-ed-buscar";
+    const entrada = document.createElement("input");
+    entrada.id = "est-ed-buscar";
+    entrada.autocomplete = "off";
+    entrada.value = estadoFichas.filtros[parte.id] || "";
+    entrada.addEventListener("input", () => {
+        estadoFichas.filtros[parte.id] = entrada.value;
+        estadoFichas.paginas[parte.id] = 0;
+        pintarPartesWeb("est-ed-buscar");
+        const nuevo = document.getElementById("est-ed-buscar");
+        nuevo.setSelectionRange(nuevo.value.length, nuevo.value.length);
+    });
+    buscar.appendChild(etiqueta);
+    buscar.appendChild(entrada);
+    mandos.appendChild(buscar);
+    const anadir = crearEditor("button", "principal", "+ Añadir a la estantería");
+    anadir.type = "button";
+    anadir.addEventListener("click", () => {
+        const nueva = {};
+        parte.campos.forEach((c) => {
+            nueva[c.clave] = c.tipo === "si-no" ? false : "";
+            if (c.tipo === "elegir" && c.obligatorio) {
+                const op = (estadoFichas.col.opciones[c.clave] || c.opciones || [])[0];
+                nueva[c.clave] = op ? op[0] : "";
+            }
+        });
+        nueva.estado = "en curso";
+        fichas.unshift(nueva);
+        estadoFichas.elegidas[parte.id] = 0;
+        estadoFichas.filtros[parte.id] = "";
+        estadoFichas.paginas[parte.id] = undefined;
+        estadoFichas.cambiado = true;
+        pintarPartesWeb("f-" + parte.id + "-0-titulo");
+    });
+    mandos.appendChild(anadir);
+    sec.appendChild(mandos);
+
+    // LAS BALDAS, por páginas.
+    const baldas = baldasEstWeb(fichas, sinTildesWeb(estadoFichas.filtros[parte.id] || ""));
+    const total = Math.max(1, Math.ceil(baldas.length / BALDAS_POR_PAGINA_WEB));
+    let pagina = estadoFichas.paginas[parte.id];
+    if (pagina === undefined) {
+        // La de la elegida (al abrir, o al añadir una).
+        const suya = baldas.findIndex((b) => b.cosas.some((x) => x.i === elegida));
+        pagina = suya < 0 ? 0 : Math.floor(suya / BALDAS_POR_PAGINA_WEB);
+    }
+    pagina = Math.max(0, Math.min(total - 1, pagina));
+    estadoFichas.paginas[parte.id] = pagina;
+    const zona = crearEditor("div", "est-ed-baldas");
+    if (!baldas.length) {
+        zona.appendChild(crearEditor("p", "ayuda", "Nada por aquí con esa búsqueda."));
+    }
+    baldas.slice(pagina * BALDAS_POR_PAGINA_WEB, (pagina + 1) * BALDAS_POR_PAGINA_WEB).forEach((b) => {
+        const caja = crearEditor("section", "est-ed-balda");
+        const h = crearEditor("h3", "est-ed-balda-titulo", b.nombre);
+        h.appendChild(crearEditor("span", "est-ed-balda-cuantas", " " + b.cosas.length));
+        caja.appendChild(h);
+        const repisa = crearEditor("ul", "est-ed-repisa");
+        b.cosas.forEach((x) => {
+            const li = document.createElement("li");
+            li.appendChild(libroEstWeb(x.f, x.i, x.i === elegida, parte));
+            repisa.appendChild(li);
+        });
+        caja.appendChild(repisa);
+        zona.appendChild(caja);
+    });
+    sec.appendChild(zona);
+    if (total > 1) {
+        sec.appendChild(paginacionEstWeb(parte, pagina, total, baldas.length));
+    }
+}
+
+// Un libro en la balda: un botón que lo pone arriba. De canto, de frente
+// o tumbado, como en la página; el elegido, marcado.
+function libroEstWeb(f, i, elegido, parte) {
+    const como = comoEstaEstWeb(f);
+    const h = huellaEstWeb(String(f.titulo || "") + String(f.de || ""));
+    const b = crearEditor("button", "est-ed-libro est-ed-" + como + " est-ed-tono-" + ((h >> 10) % 3));
+    b.type = "button";
+    b.setAttribute("data-est-ed", String(i));
+    b.setAttribute("aria-pressed", elegido ? "true" : "false");
+    const titulo = String(f.titulo || "").trim() || "(sin título)";
+    const nota = notaEstWeb(f);
+    b.setAttribute("aria-label", titulo + (f.de ? ", de " + f.de : "") + (nota ? ". " + String(nota).replace(".", ",")
+        + " de 5 estrellas" : "") + (f.estado && f.estado !== "terminado" ? ". " + f.estado : ""));
+    b.title = titulo;
+    const portada = rutaImagenEstWeb(f.portada);
+    if (como === "portada" && portada) {
+        const img = document.createElement("img");
+        img.src = portada;
+        img.alt = "";
+        img.loading = "lazy";
+        b.appendChild(img);
+    } else {
+        if (como === "lomo") {
+            b.style.width = (26 + (h % 17)) + "px";
+            b.style.height = (74 + ((h >> 5) % 27)) + "%";
+        } else if (como === "tumbado") {
+            b.style.width = (96 + (h % 36)) + "px";
+        }
+        if (portada && como === "lomo") {
+            b.style.backgroundImage = "url('" + portada + "')";
+            b.classList.add("con-portada");
+        }
+        const texto = crearEditor("span", "est-ed-libro-texto", titulo);
+        texto.setAttribute("aria-hidden", "true");
+        b.appendChild(texto);
+    }
+    if (f.estado === "en curso") {
+        const cinta = crearEditor("span", "est-ed-cinta");
+        cinta.setAttribute("aria-hidden", "true");
+        b.appendChild(cinta);
+    }
+    b.addEventListener("click", () => {
+        estadoFichas.elegidas[parte.id] = i;
+        pintarPartesWeb("est-ed-vista-titulo");
+        const vista = document.querySelector(".est-ed-detalle");
+        if (vista) {
+            vista.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+    });
+    return b;
+}
+
+// La cosa elegida, en grande: como su ficha de la página.
+function pintarVistaEstWeb(vista, f) {
+    vista.textContent = "";
+    const portada = rutaImagenEstWeb(f.portada);
+    const tapa = crearEditor("div", "est-ed-tapa");
+    if (portada) {
+        const img = document.createElement("img");
+        img.src = portada;
+        img.alt = "";
+        tapa.appendChild(img);
+    } else {
+        const dibujo = crearEditor("span", "est-ed-tapa-dibujo", TIPOS_EST_WEB[f.tipo] || "📖");
+        dibujo.setAttribute("aria-hidden", "true");
+        tapa.appendChild(dibujo);
+        tapa.appendChild(crearEditor("span", "est-ed-tapa-titulo", String(f.titulo || "")));
+    }
+    vista.appendChild(tapa);
+    const datos = crearEditor("div", "est-ed-datos");
+    datos.appendChild(crearEditor("p", "est-ed-tipo", [f.tipo, f.estado].filter(Boolean).join(" · ")));
+    const h = crearEditor("h3", "est-ed-titulo", String(f.titulo || "").trim() || "(sin título)");
+    h.id = "est-ed-vista-titulo";
+    h.tabIndex = -1;
+    datos.appendChild(h);
+    if (f.de) {
+        datos.appendChild(crearEditor("p", "est-ed-de", String(f.de)));
+    }
+    const nota = notaEstWeb(f);
+    if (nota) {
+        const estrellas = crearEditor("p", "est-ed-estrellas", estrellasEstWeb(nota));
+        estrellas.setAttribute("aria-label", String(nota).replace(".", ",") + " de 5 estrellas");
+        datos.appendChild(estrellas);
+    }
+    const fechas = [f.empezado ? "empezado el " + f.empezado : "", f.terminado ? "terminado el " + f.terminado : ""]
+        .filter(Boolean).join(" · ");
+    if (fechas) {
+        datos.appendChild(crearEditor("p", "est-ed-fechas", fechas));
+    }
+    const marcas = [
+        { lomo: "de canto", portada: "de frente", tumbado: "tumbado" }[comoEstaEstWeb(f)] + " en la balda",
+        f.recomendado ? "♥ lo recomiendo" : "",
+        f.progreso !== undefined && f.progreso !== null && f.progreso !== "" ? "va por el " + f.progreso + "%" : "",
+    ].filter(Boolean).join(" · ");
+    datos.appendChild(crearEditor("p", "est-ed-marcas", marcas));
+    const resena = String(f.resena || "").trim();
+    datos.appendChild(crearEditor("p", "est-ed-resena" + (resena ? "" : " es-vacia"),
+        resena ? resena.split(/\n\s*\n/)[0] : "Sin reseña todavía."));
+    vista.appendChild(datos);
+}
+
+// La paginación de todas las baldas: anterior, los números y siguiente.
+function paginacionEstWeb(parte, pagina, total, cuantas) {
+    const nav = crearEditor("nav", "est-ed-paginas");
+    nav.setAttribute("aria-label", "Páginas de la estantería (" + cuantas + " baldas)");
+    const ir = (n) => {
+        estadoFichas.paginas[parte.id] = n;
+        pintarPartesWeb("est-ed-pagina-" + n);
+    };
+    const boton = (texto, n, etiqueta, actual) => {
+        const b = crearEditor("button", actual ? "est-ed-pagina es-actual" : "est-ed-pagina", texto);
+        b.type = "button";
+        b.id = "est-ed-pagina-" + n;
+        if (etiqueta) {
+            b.setAttribute("aria-label", etiqueta);
+        }
+        if (actual) {
+            b.setAttribute("aria-current", "page");
+        }
+        b.addEventListener("click", () => ir(n));
+        nav.appendChild(b);
+        return b;
+    };
+    const atras = boton("‹", Math.max(0, pagina - 1), "Página anterior");
+    atras.disabled = pagina === 0;
+    atras.id = "est-ed-pagina-atras";
+    for (let n = 0; n < total; n += 1) {
+        boton(String(n + 1), n, "Página " + (n + 1), n === pagina);
+    }
+    const alante = boton("›", Math.min(total - 1, pagina + 1), "Página siguiente");
+    alante.disabled = pagina === total - 1;
+    alante.id = "est-ed-pagina-alante";
+    return nav;
 }

@@ -2434,6 +2434,12 @@
   Con «menos movimiento» pedido, los gifs se quedan quietos. El ancho y
   el alto de cada lomo salen de su título: no bailan al recargar.
 
+  EN EL EDITOR (Mi rincón → Estantería) se ve como en la página: arriba
+  la cosa elegida en grande (por defecto la primera), con sus casillas al
+  lado, y lo que escribes cambia la vista al momento; debajo, las baldas
+  por meses, tres por página, con la paginación de todas. Pulsar un
+  libro lo sube arriba. «+ Añadir» pone uno nuevo, en curso.
+
   EN EL MENÚ (desde el 01-01-2027) es un apartado propio dentro de mi
   rincón: mi rincón → estantería, con «la estantería» (el año de ahora),
   «en lo que ando», «recomendaciones» y «histórico», un año por línea.
