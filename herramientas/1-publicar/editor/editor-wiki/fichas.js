@@ -167,15 +167,20 @@ function nombreDeFichaWeb(parte, f) {
         if (v === undefined || v === null || v === "") {
             return "";
         }
-        // Lo que se elige de una lista (el mes, la sesión), con su nombre.
-        const op = (opciones[k] || []).find((x) => String(x[0]) === String(v));
+        // Lo que se elige de una lista (el mes, la sesión), con su nombre
+        // (las opciones de la colección o las de la propia casilla).
+        const casilla = (parte.campos || []).find((c) => c.clave === k);
+        const op = (opciones[k] || (casilla && casilla.opciones) || []).find((x) => String(x[0]) === String(v));
         return op ? op[1] : String(v);
     }).filter(Boolean);
     if (f._grupo !== undefined && parte.agrupada) {
         const op = (opciones._grupo || []).find((x) => x[0] === f._grupo);
         detalle.unshift(op ? op[1] : f._grupo);
     }
-    return { nombre: nombre || "(sin nombre)", detalle: detalle.join(" · ") };
+    // Sin nombre pero con foto (un adorno sin describir): el nombre del archivo.
+    const archivo = parte.foto_de && f[parte.foto_de]
+        ? String(f[parte.foto_de]).split("/").pop().replace(/\.[^.]+$/, "") : "";
+    return { nombre: nombre || archivo || "(sin nombre)", detalle: detalle.join(" · ") };
 }
 
 // «soloDe»: solo las de ese grupo (la gente de un personaje, en la
@@ -188,6 +193,9 @@ function pintarListaDeFichasWeb(sec, parte, soloDe) {
     const cuantas = fichas.filter(deAqui).length;
     const cuenta = crearEditor("p", "ayuda", cuantas === 1 ? "1 ficha." : cuantas + " fichas.");
     sec.appendChild(cuenta);
+    if (parte.subir_varias) {
+        subirVariasWeb(sec, parte, fichas);
+    }
     let filtro = estadoFichas.filtros[parte.id] || "";
     if (fichas.length > 10) {
         const caja = crearEditor("div", "campo");
@@ -253,7 +261,7 @@ function pintarListaDeFichasWeb(sec, parte, soloDe) {
         });
     }
     const vistos = new Set();
-    const ul = crearEditor("ul", "fichas-lista");
+    const ul = crearEditor("ul", "fichas-lista" + (parte.foto_de ? " fichas-galeria" : ""));
     const pintarUna = (f, i, lista) => {
         if (!deAqui(f)) {
             return;
@@ -271,9 +279,10 @@ function pintarListaDeFichasWeb(sec, parte, soloDe) {
             vistos.add(i);
         }
         b.setAttribute("aria-pressed", elegida === i ? "true" : "false");
-        if (f._foto) {
+        const foto = f._foto || (parte.foto_de && f[parte.foto_de]);
+        if (foto) {
             const img = document.createElement("img");
-            img.src = f._foto;
+            img.src = foto;
             img.alt = "";
             img.loading = "lazy";
             b.appendChild(img);
@@ -372,6 +381,50 @@ function pintarListaDeFichasWeb(sec, parte, soloDe) {
     }
 }
 
+// Subir varias imágenes de una vez (parte.subir_varias: {campo, sitio}):
+// cada una, una ficha nueva con su imagen; lo demás se rellena después.
+function subirVariasWeb(sec, parte, fichas) {
+    const caja = crearEditor("div", "subir subir-varias");
+    const archivo = document.createElement("input");
+    archivo.type = "file";
+    archivo.accept = "image/*";
+    archivo.multiple = true;
+    archivo.id = "subir-varias-" + parte.id;
+    const l = crearEditor("label", "boton", "＋ Subir imágenes (puedes elegir varias)");
+    l.htmlFor = archivo.id;
+    caja.appendChild(archivo);
+    caja.appendChild(l);
+    sec.appendChild(caja);
+    archivo.addEventListener("change", async () => {
+        const elegidos = Array.from(archivo.files || []);
+        archivo.value = "";
+        let bien = 0;
+        for (const [n, elegido] of elegidos.entries()) {
+            avisarEditor("Trayendo la imagen " + (n + 1) + " de " + elegidos.length + "…");
+            const hecha = await subirImagenWeb({ files: [elegido] }, parte.subir_varias.sitio, {},
+                elegido.name.replace(/\.[^.]+$/, ""));
+            if (!hecha || hecha.error) {
+                avisarEditor((hecha && hecha.error) || "No se pudo traer " + elegido.name, true);
+                continue;
+            }
+            const nueva = {};
+            parte.campos.forEach((c) => {
+                nueva[c.clave] = c.tipo === "si-no" ? false : "";
+            });
+            nueva[parte.subir_varias.campo] = hecha.ruta;
+            fichas.push(nueva);
+            bien++;
+        }
+        if (!bien) {
+            return;
+        }
+        estadoFichas.cambiado = true;
+        estadoFichas.elegidas[parte.id] = fichas.length - 1;
+        pintarPartesWeb("ficha-editor-" + parte.id);
+        avisarEditor(bien === 1 ? "Imagen lista. Se apunta al guardar." : bien + " imágenes listas. Se apuntan al guardar.");
+    });
+}
+
 function pintarFichaWeb(sec, parte, fichas, i) {
     const f = fichas[i];
     const caja = crearEditor("fieldset", "ficha-editor");
@@ -379,9 +432,10 @@ function pintarFichaWeb(sec, parte, fichas, i) {
     leyenda.id = "ficha-editor-" + parte.id;
     leyenda.tabIndex = -1;
     caja.appendChild(leyenda);
-    if (f._foto) {
+    const foto = f._foto || (parte.foto_de && f[parte.foto_de]);
+    if (foto) {
         const img = document.createElement("img");
-        img.src = f._foto;
+        img.src = foto;
         img.alt = "";
         img.className = "ficha-foto";
         caja.appendChild(img);
@@ -1535,7 +1589,7 @@ function rutaImagenEstWeb(ruta) {
 }
 
 function comoEstaEstWeb(f) {
-    if (["lomo", "portada", "tumbado"].includes(f.como)) {
+    if (["lomo", "portada", "tumbado", "inclinado"].includes(f.como)) {
         return f.como;
     }
     return rutaImagenEstWeb(f.portada) && (notaEstWeb(f) >= 4.5 || f.recomendado) ? "portada" : "lomo";
@@ -1678,7 +1732,9 @@ function pintarEstanteriaWeb(sec, parte) {
 // Un libro en la balda: un botón que lo pone arriba. De canto, de frente
 // o tumbado, como en la página; el elegido, marcado.
 function libroEstWeb(f, i, elegido, parte) {
-    const como = comoEstaEstWeb(f);
+    // Inclinado se pinta como de canto, pero apoyado (como en la página).
+    const pedido = comoEstaEstWeb(f);
+    const como = pedido === "inclinado" ? "lomo" : pedido;
     const h = huellaEstWeb(String(f.titulo || "") + String(f.de || ""));
     // El formato, como en la página: caja las pelis, series y anime; caja
     // con banda los juegos; vinilo la música; libro lo demás.
@@ -1686,6 +1742,9 @@ function libroEstWeb(f, i, elegido, parte) {
     const b = crearEditor("button", "est-ed-libro est-ed-" + como + " est-ed-f-" + formato
         + " est-ed-tono-" + ((h >> 10) % 3));
     b.type = "button";
+    if (pedido === "inclinado") {
+        b.classList.add("est-ed-inclinado");
+    }
     b.setAttribute("data-est-ed", String(i));
     b.setAttribute("aria-pressed", elegido ? "true" : "false");
     const titulo = String(f.titulo || "").trim() || "(sin título)";
@@ -1708,7 +1767,7 @@ function libroEstWeb(f, i, elegido, parte) {
         } else if (como === "tumbado") {
             b.style.width = (96 + (h % 36)) + "px";
         }
-        if (portada && como === "lomo") {
+        if (portada && como !== "portada") {
             b.style.backgroundImage = "url('" + portada + "')";
             b.classList.add("con-portada");
         }

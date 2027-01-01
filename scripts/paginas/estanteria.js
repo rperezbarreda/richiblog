@@ -42,10 +42,13 @@
 //     madera            (fuera de «cosas») el color del mueble: negra, nogal,
 //                       roble, cerezo, blanca, rosa o salvia
 //     sinTemporadas     (fuera de «cosas») true: sin los adornos de cada mes
+//     adornos           (fuera de «cosas») mis imágenes: {imagen, alt, alto, mes}
+//     mezclarAdornos    (fuera de «cosas») true: los míos y los de serie, uno y uno
 //     plataforma        de los juegos: switch, playstation, xbox, pc o retro
 //                       (el color de la banda de su caja)
 //     como              cómo está en la balda: «lomo» (de canto), «portada»
-//                       (de frente) o «tumbado» (en un montón). Vacío: de
+//                       (de frente), «tumbado» (en pila, con el lomo de lado)
+//                       o «inclinado» (apoyado en el de al lado). Vacío: de
 //                       frente lo que tiene portada y es de 4,5 o más o lo
 //                       recomiendo; lo demás, de canto.
 //
@@ -85,6 +88,7 @@ const EST = {
     caja: null,
     adornos: [],
     temporadas: true,
+    mezclarAdornos: false,
 };
 
 // Los colores de madera que se pueden elegir («madera» en el JSON); los
@@ -122,6 +126,7 @@ async function initializeEstanteria() {
         EST.adornos = ((datos && datos.adornos) || [])
             .filter((a) => a && rutaDeImagenEst(a.imagen));
         EST.temporadas = !(datos && datos.sinTemporadas);
+        EST.mezclarAdornos = Boolean(datos && datos.mezclarAdornos);
         const madera = ((datos && datos.madera) || "").toString().trim();
         if (EST_MADERAS.includes(madera)) {
             document.documentElement.dataset.estMadera = madera;
@@ -333,7 +338,7 @@ function baldaDeEst(g, numero) {
         `<section class="est-balda${temporada ? " est-temporada-" + temporada : ""}">` +
         (g.nombre ? `<h2 class="est-balda-titulo">${escapeEst(g.nombre)}` +
             ` <span class="est-balda-cuantas">${g.cosas.length}</span></h2>` : "") +
-        `<ul class="est-repisa">${temporadaDeEst(temporada)}${repisaDeEst(g.cosas, numero || 0)}</ul>` +
+        `<ul class="est-repisa">${temporadaDeEst(temporada)}${repisaDeEst(g.cosas, numero || 0, g.mes)}</ul>` +
         "</section>"
     );
 }
@@ -442,7 +447,7 @@ const EST_DIBUJOS_TEMPORADA = {
 
 function comoEstaEst(c) {
     const pedido = (c.original.como || "").toString().trim();
-    if (["lomo", "portada", "tumbado"].includes(pedido)) {
+    if (["lomo", "portada", "tumbado", "inclinado"].includes(pedido)) {
         return pedido;
     }
     const tienePortada = Boolean(rutaDeImagenEst(c.original.portada));
@@ -458,8 +463,9 @@ function huellaEst(texto) {
     return Math.abs(h);
 }
 
-function repisaDeEst(cosas, numero) {
+function repisaDeEst(cosas, numero, mes) {
     const trozos = [];
+    let adornos = 0;
     let monton = [];
     const soltarMonton = () => {
         if (monton.length) {
@@ -475,13 +481,18 @@ function repisaDeEst(cosas, numero) {
             return;
         }
         soltarMonton();
-        trozos.push(como === "portada" ? deFrenteDeEst(c) : lomoDeEst(c));
+        trozos.push(como === "portada" ? deFrenteDeEst(c) : lomoDeEst(c, como === "inclinado"));
         // Un adorno cada cinco, y otro al final si la balda es larga.
         if (i % 5 === 3 || (i === cosas.length - 1 && cosas.length >= 7)) {
-            trozos.push(adornoDeEst(numero * 7 + i));
+            trozos.push(adornoDeEst(numero * 7 + i, mes, adornos === 0));
+            adornos++;
         }
     });
     soltarMonton();
+    // Las baldas cortas, también con el suyo (al final).
+    if (!adornos && cosas.length >= 2) {
+        trozos.push(adornoDeEst(numero * 7, mes, true));
+    }
     return trozos.join("");
 }
 
@@ -546,7 +557,9 @@ function clasesDeFormatoEst(c) {
     return ` est-formato-${formato} est-tipo-${c.tipo === "música" ? "musica" : c.tipo === "cómic" ? "comic" : c.tipo}` + (formato === "juego" && plataforma ? ` est-plataforma-${plataforma}` : "");
 }
 
-function lomoDeEst(c) {
+// «inclinado»: apoyado en el de al lado, bien inclinado (pedido con
+// «como»); sin pedirlo, uno de cada nueve libros se apoya un poco.
+function lomoDeEst(c, inclinado) {
     const h = huellaEst(c.titulo + c.de);
     const formato = formatoDeEst(c);
     // Los libros varían mucho; las cajas son todas casi iguales (como de
@@ -559,13 +572,14 @@ function lomoDeEst(c) {
     }[formato];
     const tono = (h >> 10) % 6;           // seis pieles (los libros)
     const adorno = (h >> 13) % 5;         // y cinco dibujos de lomo
-    const apoyado = formato === "libro" && (h >> 17) % 9 === 0;  // uno de cada nueve, inclinado
-    const fondo = formato === "libro" ? fondoSeguroEst(rutaDeImagenEst(c.original.portada)) : "";
+    const apoyado = !inclinado && formato === "libro" && (h >> 17) % 9 === 0;  // uno de cada nueve, un poco
+    // Con portada, el lomo sale de ella: una tira de la portada, de arriba
+    // abajo (en la hoja, --portada); sin portada, la piel con su dibujito.
+    const fondo = fondoSeguroEst(rutaDeImagenEst(c.original.portada));
     const estilo = `width:${ancho}px;height:${alto}%` +
-        (fondo ? `;background-image:url('${escapeEst(fondo)}')` : "");
-    const clases = formato === "libro"
-        ? ` est-tono-${tono} est-dibujo-${adorno}${fondo ? " con-portada" : ""}${apoyado ? " est-apoyado" : ""}`
-        : "";
+        (fondo ? `;--portada:url('${escapeEst(fondo)}');--tira:${20 + (h % 61)}%` : "");
+    const clases = (formato === "libro" && !fondo ? ` est-tono-${tono} est-dibujo-${adorno}` : "") +
+        (fondo ? " con-portada" : "") + (apoyado ? " est-apoyado" : "") + (inclinado ? " est-inclinado" : "");
     const tipo = tipoDeEst(c.tipo);
     return (
         '<li class="est-hueco">' +
@@ -602,35 +616,50 @@ function deFrenteDeEst(c) {
 function tumbadoDeEst(c) {
     const h = huellaEst(c.titulo + "tumbado");
     const formato = formatoDeEst(c);
+    const fondo = fondoSeguroEst(rutaDeImagenEst(c.original.portada));
     const [ancho, alto] = formato === "libro" ? [92 + (h % 38), 20 + ((h >> 6) % 9)]
         : formato === "vinilo" ? [150, 10] : [122, 17];
     return (
         "<li>" +
-        `<button class="est-libro est-tumbado${clasesDeFormatoEst(c)}${formato === "libro" ? " est-tono-" + (h % 6) : ""}"` +
+        `<button class="est-libro est-tumbado${clasesDeFormatoEst(c)}` +
+        `${fondo ? " con-portada" : formato === "libro" ? " est-tono-" + (h % 6) : ""}"` +
         ` type="button" data-est-ficha="${c.indice}"` +
-        ` style="width:${ancho}px;height:${alto}px"` +
+        ` style="width:${ancho}px;height:${alto}px` +
+        `${fondo ? `;--portada:url('${escapeEst(fondo)}');--tira:${20 + (h % 61)}%` : ""}"` +
         ` aria-label="${escapeEst(nombreParaLeerEst(c))}" title="${escapeEst(c.titulo)}">` +
         `<span class="est-tumbado-texto" aria-hidden="true">${escapeEst(c.titulo)}</span>` +
         "</button></li>"
     );
 }
 
-// Los adornos: los del JSON si hay; si no, los de serie. Son decoración:
-// el lector de pantalla se los salta, salvo que tengan su alt escrito.
-function adornoDeEst(n) {
-    if (EST.adornos.length) {
-        const a = EST.adornos[n % EST.adornos.length];
-        const alto = Math.max(15, Math.min(100, parseInt(a.alto, 10) || 45));
-        const alt = (a.alt || "").toString().trim();
-        return (
-            `<li class="est-hueco est-hueco-adorno"${alt ? "" : ' aria-hidden="true"'}>` +
-            `<img class="est-adorno" src="${escapeEst(rutaDeImagenEst(a.imagen))}" alt="${escapeEst(alt)}"` +
-            ` style="height:${alto}%" loading="lazy" decoding="async" data-est-adorno>` +
-            "</li>"
-        );
+// Los adornos: los míos (los de "adornos" del JSON que valen para ese mes:
+// sin «mes», todos los meses) y, si no hay o pido mezclarlos
+// («mezclarAdornos»), los dibujos de serie, uno y uno. Son decoración: el
+// lector de pantalla se los salta, salvo que tengan su alt escrito. El
+// primero de cada balda, si hay alguno solo para ese mes, es de esos (la
+// calabaza de octubre sale siempre en octubre).
+function adornoDeEst(n, mes, primero) {
+    const mios = EST.adornos.filter((a) => !a.mes || Number(a.mes) === mes + 1);
+    const delMes = mios.filter((a) => a.mes);
+    if (primero && delMes.length) {
+        return adornoMioEst(delMes[n % delMes.length]);
+    }
+    if (mios.length && !(EST.mezclarAdornos && n % 2)) {
+        return adornoMioEst(mios[Math.floor(EST.mezclarAdornos ? n / 2 : n) % mios.length]);
     }
     const dibujo = EST_ADORNOS_DE_SERIE[n % EST_ADORNOS_DE_SERIE.length];
     return `<li class="est-hueco est-hueco-adorno" aria-hidden="true">${dibujo}</li>`;
+}
+
+function adornoMioEst(a) {
+    const alto = Math.max(15, Math.min(100, parseInt(a.alto, 10) || 45));
+    const alt = (a.alt || "").toString().trim();
+    return (
+        `<li class="est-hueco est-hueco-adorno"${alt ? "" : ' aria-hidden="true"'}>` +
+        `<img class="est-adorno" src="${escapeEst(rutaDeImagenEst(a.imagen))}" alt="${escapeEst(alt)}"` +
+        ` style="height:${alto}%" loading="lazy" decoding="async" data-est-adorno>` +
+        "</li>"
+    );
 }
 
 // Curiosidades dibujadas aquí, planas y con su trazo oscuro, como en una

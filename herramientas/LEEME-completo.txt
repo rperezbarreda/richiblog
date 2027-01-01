@@ -2460,14 +2460,24 @@
   Debajo, «De qué va» ("sinopsis") y «Lo que pienso» ("resena").
 
   LAS BALDAS (desde el 01-01-2027), como una estantería de verdad: la
-  mayoría de canto (el lomo, con el título en vertical; con portada, la
-  portada de fondo), algunos de frente (los que tienen portada y son de
-  4,5 o más o los recomiendo) y los «tumbados» en montones. «como»
-  manda si está puesto. Entre medias, adornos: los de "adornos" del JSON
-  ({imagen, alt, alto}; en el editor, «Los adornos de las baldas», que
-  guarda los gifs animados como WebP animado en
+  mayoría de canto (el lomo, con el título en vertical), algunos de
+  frente (los que tienen portada y son de 4,5 o más o los recomiendo),
+  los «tumbados» en pilas (con el lomo de lado; varios seguidos hacen
+  una columna) y los «inclinados», apoyados en el de al lado. «como»
+  manda si está puesto (lomo, portada, tumbado o inclinado).
+  CON PORTADA, EL LOMO SALE DE ELLA: una tira de la portada de arriba
+  abajo (cada uno, una parte distinta), con la luz de un lomo y el
+  título en una etiqueta oscura; tumbado, la tira va de lado. Vale para
+  libros, pelis, juegos (con su banda encima) y discos. Entre medias, adornos: los de "adornos" del JSON
+  ({imagen, alt, alto, mes}; en el editor, «Los adornos de las baldas»:
+  el botón «＋ Subir imágenes» sube varias de una vez, se ven en
+  galería y, pulsando una, dices qué es, cuánto ocupa y si sale solo un
+  mes; los gifs animados se guardan como WebP animado en
   imagenes/estanteria/adornos/) o, si no hay, los ocho dibujos de serie
-  en SVG (los de arriba).
+  en SVG (los de arriba). Con "mezclarAdornos": true salen los tuyos y
+  los de serie, uno y uno. Los de un mes salen siempre en la balda de
+  ese mes (el primer adorno es uno de ellos), y toda balda de dos o más
+  cosas lleva al menos un adorno.
   Con «menos movimiento» pedido, los gifs se quedan quietos. El ancho y
   el alto de cada lomo salen de su título: no bailan al recargar.
 

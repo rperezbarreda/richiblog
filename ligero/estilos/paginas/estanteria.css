@@ -704,18 +704,6 @@
     height: 16px;
     background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'><path d='M2 9c0-5 3.5-7 7-7s7 2 7 7z' fill='%23f2cbdc'/><path d='M7 9h4l.5 7h-5z' fill='%23efe6dc'/><circle cx='6' cy='6' r='1' fill='%236e2f5e'/><circle cx='11' cy='5' r='1.2' fill='%236e2f5e'/></svg>") center / contain no-repeat;
 }
-.est-lomo-libro.con-portada {
-    background-position: center;
-    background-size: cover;
-}
-.est-lomo-libro.con-portada .est-lomo-texto {
-    padding: 8px 3px;
-    border: 1.5px solid var(--linea);
-    border-radius: 2px;
-    color: var(--laton-texto);
-    background: var(--oro-claro);
-    text-shadow: none;
-}
 .est-lomo-libro.est-apoyado {
     margin-left: 14px;
     transform: rotate(-6deg);
@@ -1182,6 +1170,52 @@
 .est-estrellas-grandes {
     font-size: 1.5rem;
     letter-spacing: 3px;
+}
+.est-lomo-libro.con-portada {
+    background-image:
+        linear-gradient(90deg, rgb(0 0 0 / 40%), rgb(255 255 255 / 10%) 18%, transparent 42%, rgb(0 0 0 / 32%)),
+        var(--portada);
+    background-position: 0 0, var(--tira) center;
+    background-size: 100% 100%, auto 100%;
+    background-repeat: no-repeat;
+}
+.est-lomo-libro.con-portada .est-lomo-texto {
+    padding: 8px 2px;
+    border: 0;
+    border-radius: 2px;
+    color: #fff;
+    background: rgb(0 0 0 / 58%);
+    text-shadow: none;
+}
+.est-tumbado.con-portada {
+    background-image:
+        linear-gradient(180deg, rgb(255 255 255 / 10%), transparent 40%, rgb(0 0 0 / 36%)),
+        var(--portada);
+    background-position: 0 0, center var(--tira);
+    background-size: 100% 100%, 100% auto;
+    background-repeat: no-repeat;
+}
+.est-tumbado.con-portada .est-tumbado-texto {
+    padding: 1px 6px;
+    border-radius: 2px;
+    color: #fff;
+    background: rgb(0 0 0 / 58%);
+    text-shadow: none;
+}
+.est-lomo-libro.est-inclinado {
+    margin-left: calc(var(--alto-balda) * 0.2);
+    transform: rotate(-13deg);
+    transform-origin: bottom left;
+}
+.est-lomo-libro.est-inclinado:hover,
+.est-lomo-libro.est-inclinado:focus-visible {
+    transform: rotate(-13deg) translateY(-8px);
+}
+@media (prefers-reduced-motion: reduce) {
+    .est-lomo-libro.est-inclinado:hover,
+    .est-lomo-libro.est-inclinado:focus-visible {
+        transform: rotate(-13deg);
+    }
 }
 .modal-estanteria .modal-ventana {
     width: min(50rem, 100%);

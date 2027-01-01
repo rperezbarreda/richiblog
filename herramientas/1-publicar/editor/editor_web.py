@@ -1865,8 +1865,11 @@ def colecciones():
                            ayuda="Sale también en la página de recomendaciones, con lo que cuentas."),
                          C("como", "Cómo está en la balda", "elegir", vacio="quitar",
                            opciones=[["lomo", "de canto (se ve el lomo)"], ["portada", "de frente (se ve la portada)"],
-                                     ["tumbado", "tumbado, en un montón"]],
-                           ayuda="Vacío: de frente si tiene portada y es de 4,5 o más o lo recomiendas; si no, de canto."),
+                                     ["tumbado", "tumbado, en pila (el lomo de lado)"],
+                                     ["inclinado", "inclinado, apoyado en el de al lado"]],
+                           ayuda="Vacío: de frente si tiene portada y es de 4,5 o más o lo recomiendas; si no, de canto."
+                                 " Con portada, el lomo sale de ella (una tira de la portada). Los tumbados seguidos"
+                                 " hacen una pila."),
                          C("progreso", "Por dónde vas (%)", "numero", minimo=0, maximo=100, vacio="nulo",
                            ayuda="Para lo que está en curso. Vacío: sin barra."),
                          C("sinopsis", "De qué va (sinopsis)", "largo", vacio="quitar",
@@ -1885,13 +1888,24 @@ def colecciones():
                            ayuda="Solo si el título no está en español: «en», «ja»… (para el lector de pantalla)."),
                      ]},
                     {"id": "adornos", "camino": ["adornos"], "titulo": "Los adornos de las baldas",
-                     "nombre_de": "alt", "detalle": ["alto"], "campos": [
+                     "ayuda": "Tus propias imágenes o gifs para poner entre los libros (una calabaza en octubre,"
+                              " un gato, una planta…). Sube varias de una vez con el botón; luego pulsa una para"
+                              " decir qué es, cuánto ocupa y si sale solo un mes. Si no hay ninguna, salen los"
+                              " dibujos de serie; para mezclar las tuyas con ellos, la casilla de «Cómo se ve la"
+                              " librería». Mejor con fondo transparente (PNG, GIF o WebP).",
+                     "foto_de": "imagen", "subir_varias": {"campo": "imagen", "sitio": "estanteria-adornos"},
+                     "nombre_de": "alt", "detalle": ["mes"], "campos": [
                          C("imagen", "Imagen o gif", "imagen", sitio="estanteria-adornos", obligatorio=True,
                            ayuda="Mejor con fondo transparente (PNG o GIF). Los gifs animados siguen moviéndose."),
                          C("alt", "Qué es", vacio="quitar",
                            ayuda="Vacío: el lector de pantalla se lo salta (es adorno). Escríbelo solo si importa."),
                          C("alto", "Cuánto ocupa de la balda (%)", "numero", minimo=15, maximo=100, vacio="quitar",
                            ayuda="Vacío: 45%. Un libro de pie es de 76 a 100."),
+                         C("mes", "Solo en un mes", "elegir", vacio="quitar",
+                           opciones=[[str(n), m] for n, m in enumerate(
+                               ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                                "septiembre", "octubre", "noviembre", "diciembre"], 1)],
+                           ayuda="Vacío: todos los meses. Con un mes, sale solo en la balda de ese mes (la calabaza, en octubre)."),
                      ]},
                     {"id": "aspecto", "tipo": "objeto", "camino": [], "titulo": "Cómo se ve la librería", "campos": [
                          C("madera", "Color de la madera", "elegir", vacio="quitar",
@@ -1900,6 +1914,8 @@ def colecciones():
                                      ["blanca", "Blanca (pintada)"], ["rosa", "Rosa palo (pintada)"],
                                      ["salvia", "Verde salvia (pintada)"]],
                            ayuda="El mueble de la página de la estantería (en los temas de alto contraste y terminal no cambia)."),
+                         C("mezclarAdornos", "Mezclar mis adornos con los dibujos de serie", "si-no", vacio="quitar",
+                           ayuda="Sin marcar, si has subido adornos salen solo los tuyos."),
                          C("sinTemporadas", "Quitar los adornos de cada mes", "si-no", vacio="quitar",
                            ayuda="De serie cada mes lleva lo suyo: nieve en enero, corazones en febrero, flores en"
                                  " primavera, luciérnagas en verano, hojas en septiembre y noviembre, telarañas en"
