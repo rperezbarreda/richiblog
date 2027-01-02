@@ -1,6 +1,21 @@
 {
     "cosas": [
         {
+            "titulo": "Battle Royale (2000)",
+            "tipo": "peli",
+            "estado": "terminado",
+            "empezado": "02-01-2027",
+            "terminado": "02-01-2027",
+            "nota": "3",
+            "orden": 1,
+            "como": "tumbado",
+            "resena": "Creo que es la primera peli \"gore\" por así decirlo que vi de peque y me impactó muchísimo, pero pff, ha envejecido fatal. La recordaba muchísimo mejor, pero es una japonesada basta. A ratos es super exagerado lo absurdo de las situaciones, pero aun así está entretenida.",
+            "portada": "/imagenes/estanteria/battle-royale-2000-2.webp",
+            "alt": "Poster de la película Battle Royale",
+            "enlace": "https://www.imdb.com/title/tt0266308/",
+            "enlaceTexto": "IMDb"
+        },
+        {
             "titulo": "El Gigante Enterrado",
             "de": "Kazuo Ishiguro",
             "tipo": "libro",
@@ -25,5 +40,7 @@
             "enlaceTexto": "IMDb",
             "resena": "Un caballero debe ser valeroso.\n\nLa peli de mi infancia, me la veo sin falta todos los años. Súper disfrutona y de momento el cgi ha envejecido muy muy bien.\n\nFray Gilberto MVP"
         }
-    ]
+    ],
+    "adornos": [],
+    "retos": []
 }
